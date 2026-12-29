@@ -178,21 +178,21 @@ export function renderSeoPageHtml(page, baseUrl) {
   } : null;
 
   const tableHtml = page.comparisonRows ? `
-    <div class="overflow-x-auto rounded-xl border border-[#dfe3ec] dark:border-[#2b3344] bg-white dark:bg-[#1b212c] my-6">
+    <div class="overflow-x-auto rounded-2xl border border-[#E5DDD0] dark:border-[#35302A] bg-white dark:bg-[#221F1B] my-6 shadow-sm">
       <table class="w-full text-left border-collapse text-sm">
         <thead>
-          <tr class="border-b border-[#dfe3ec] dark:border-[#2b3344] bg-[#f1f3f7] dark:bg-[#161b24]">
+          <tr class="border-b border-[#E5DDD0] dark:border-[#35302A] bg-[#F3ECE0] dark:bg-[#1D1A17]">
             <th class="py-3 px-4 font-semibold">Dimension</th>
             <th class="py-3 px-4 font-semibold">Traditional Option</th>
-            <th class="py-3 px-4 font-semibold text-[#2554c7] dark:text-[#5b8af5]">Worksample Lab</th>
+            <th class="py-3 px-4 font-semibold text-[#1B4338] dark:text-[#59B394]">Worksample Lab</th>
           </tr>
         </thead>
         <tbody>
           ${page.comparisonRows.map(([k, a, b]) => `
-            <tr class="border-b last:border-0 border-[#e7ebf2] dark:border-[#252c3b]">
+            <tr class="border-b last:border-0 border-[#ECE5D8] dark:border-[#2D2823]">
               <td class="py-3 px-4 font-medium">${k}</td>
-              <td class="py-3 px-4 text-[#5c6478] dark:text-[#9aa4b8]">${a}</td>
-              <td class="py-3 px-4 font-medium">${b}</td>
+              <td class="py-3 px-4 text-[#625A52] dark:text-[#ACA397]">${a}</td>
+              <td class="py-3 px-4 font-semibold">${b}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -201,13 +201,13 @@ export function renderSeoPageHtml(page, baseUrl) {
   ` : '';
 
   const faqHtml = page.faqs?.length ? `
-    <section class="space-y-4 pt-6 border-t border-[#dfe3ec] dark:border-[#2b3344]">
-      <h2 class="text-lg font-semibold">Frequently Asked Questions</h2>
+    <section class="space-y-4 pt-6 border-t border-[#E5DDD0] dark:border-[#35302A]">
+      <h2 class="font-display text-xl font-semibold">Frequently Asked Questions</h2>
       <div class="space-y-3">
         ${page.faqs.map(([q, a]) => `
-          <div class="rounded-xl p-4 bg-white dark:bg-[#1b212c] border border-[#dfe3ec] dark:border-[#2b3344] space-y-1">
+          <div class="rounded-2xl p-4 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h3 class="text-sm font-semibold">${q}</h3>
-            <p class="text-sm text-[#5c6478] dark:text-[#9aa4b8] leading-relaxed">${a}</p>
+            <p class="text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">${a}</p>
           </div>
         `).join('')}
       </div>
@@ -228,54 +228,60 @@ export function renderSeoPageHtml(page, baseUrl) {
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
-    .font-display { font-family: "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.025em; }
+    body { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+    .font-display { font-family: "Fraunces", Georgia, Cambria, serif; letter-spacing: -0.02em; }
   </style>
   ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>` : ''}
 </head>
-<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#0b0f17] dark:text-[#f8fafc] antialiased">
+<body class="bg-[#FAF6EF] text-[#1E1B18] dark:bg-[#141210] dark:text-[#F6F1E8] antialiased">
   <div class="max-w-3xl mx-auto px-5 py-8 space-y-8">
-    <header class="flex items-center justify-between pb-4 border-b border-[#e2e8f0] dark:border-[#243045]">
-      <a href="/" class="flex items-center gap-2.5 font-display font-bold text-base">
-        <span class="w-8 h-8 rounded-lg bg-[#0f172a] dark:bg-[#3b82f6] text-white flex items-center justify-center text-xs font-extrabold">WL</span>
+    <header class="flex items-center justify-between pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        <svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0">
+          <rect x="2" y="2" width="13" height="13" rx="3.5" fill="#D4623B"/>
+          <circle cx="23.5" cy="8.5" r="6.5" fill="#D99B26"/>
+          <path d="M2 20 C2 18 3.5 17 5.5 17 H26.5 C28.5 17 30 18.5 30 20.5 V26.5 C30 28.5 28.5 30 26.5 30 H5.5 C3.5 30 2 28.5 2 26.5 Z" fill="#1B4338"/>
+          <circle cx="10" cy="23.5" r="2.5" fill="#FAF6EF"/>
+          <rect x="16" y="21.5" width="9" height="4" rx="2" fill="#FAF6EF" fill-opacity="0.85"/>
+        </svg>
         <span>Worksample Lab</span>
       </a>
-      <a href="${page.ctaHref}" class="px-3.5 py-2 rounded-lg bg-[#2563eb] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+      <a href="${page.ctaHref}" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
     </header>
 
     <main class="space-y-6">
       <div class="space-y-3">
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">${page.h1}</h1>
-        <p class="text-base text-[#475569] dark:text-[#94a3b8] leading-relaxed">${page.subtitle}</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">${page.h1}</h1>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">${page.subtitle}</p>
         <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-xl bg-[#2563eb] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
-          <a href="/" class="inline-block px-4 py-3 rounded-xl bg-[#f1f5f9] dark:bg-[#1e293b] text-[#0f172a] dark:text-[#f8fafc] border border-[#e2e8f0] dark:border-[#243045] text-xs font-semibold hover:opacity-90">View Sample Report</a>
+          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-full bg-[#D4623B] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
+          <a href="/" class="inline-block px-4 py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-semibold hover:opacity-90">View Sample Report</a>
         </div>
       </div>
 
       ${tableHtml}
 
-      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#1e293b] dark:text-[#cbd5e1]">
+      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#2C2723] dark:text-[#E2D9CC]">
         ${page.bodyHtml}
       </article>
 
       ${faqHtml}
 
-      <section class="rounded-2xl p-6 bg-[#0f172a] text-white border border-[#1e293b] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section class="rounded-3xl p-6 sm:p-7 bg-[#1B4338] text-[#FAF6EF] border border-[#245446] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-display text-xl font-bold">See what your brain does best.</h2>
-          <p class="text-xs text-slate-300 mt-1">10 short timed puzzles (~15 min), zero signup. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
+          <h2 class="font-display text-2xl font-semibold">Find work that fits how your mind actually works.</h2>
+          <p class="text-xs text-[#C7DBD2] mt-1">10 short timed puzzles (~15 min), zero signup. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
         </div>
-        <a href="${page.ctaHref}" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold shrink-0 hover:bg-slate-100">${page.ctaLabel}</a>
+        <a href="${page.ctaHref}" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold shrink-0 hover:bg-white">${page.ctaLabel}</a>
       </section>
     </main>
 
-    <footer class="pt-6 border-t border-[#e2e8f0] dark:border-[#243045] text-xs text-[#475569] dark:text-[#94a3b8] space-y-3">
+    <footer class="pt-6 border-t border-[#E5DDD0] dark:border-[#35302A] text-xs text-[#625A52] dark:text-[#ACA397] space-y-3">
       <div class="flex flex-wrap gap-x-3 gap-y-1.5">
-        <a href="/" class="font-semibold text-[#0f172a] dark:text-[#f8fafc] hover:underline">Home &amp; Sample Report</a>
+        <a href="/" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Home &amp; Sample Report</a>
         <a href="/johnson-oconnor-alternative" class="hover:underline">In-Person Alternative</a>
         <a href="/youscience-alternative" class="hover:underline">YouScience Alternative</a>
         <a href="/highlands-ability-battery-alternative" class="hover:underline">Highlands Alternative</a>

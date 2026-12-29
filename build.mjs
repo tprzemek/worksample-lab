@@ -54,6 +54,19 @@ html = html.replace(
 fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'index.html'), html, 'utf8');
 
+// Copy bespoke archetype illustrations to worker/public/img/ and root img/
+const srcImgDir = path.join(__dirname, 'src', 'assets', 'img');
+if (fs.existsSync(srcImgDir)) {
+  const pubImgDir = path.join(outDir, 'img');
+  const rootImgDir = path.join(__dirname, 'img');
+  fs.mkdirSync(pubImgDir, { recursive: true });
+  fs.mkdirSync(rootImgDir, { recursive: true });
+  for (const file of fs.readdirSync(srcImgDir)) {
+    fs.copyFileSync(path.join(srcImgDir, file), path.join(pubImgDir, file));
+    fs.copyFileSync(path.join(srcImgDir, file), path.join(rootImgDir, file));
+  }
+}
+
 // 4. Generate all static SEO/GEO comparison & free micro-tool pages
 for (const page of SEO_PAGES) {
   const pageHtml = renderSeoPageHtml(page, BASE_URL);

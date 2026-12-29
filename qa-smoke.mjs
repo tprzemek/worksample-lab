@@ -42,6 +42,18 @@ for (const f of seoFiles) {
 }
 console.log(`   ✓ All ${seoFiles.length} static SEO/GEO pages generated`);
 
+// Verify all 4 inclusive Archetype illustrations exist
+const imgFiles = [
+  'spatial-inventor.jpg',
+  'precision-builder.jpg',
+  'idea-strategist.jpg',
+  'abstract-specialist.jpg'
+];
+for (const img of imgFiles) {
+  assert.ok(fs.existsSync(path.join(pubDir, 'img', img)), `Missing archetype illustration img/${img}`);
+}
+console.log(`   ✓ All ${imgFiles.length} inclusive Archetype illustrations bundled`);
+
 // 2. Test Worker API endpoints with an in-memory KV + ASSETS mock
 console.log('2. Testing Cloudflare Worker API routes...');
 const kvMap = new Map();
