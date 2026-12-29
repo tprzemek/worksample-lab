@@ -2945,10 +2945,144 @@
 
               ${buildResultShowcase()}
 
-              <details class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                <summary class="cursor-pointer font-medium hover:text-[var(--foreground)] select-none">What does ${vis.label} measure?</summary>
-                <p class="pt-2">${mod.whatItMeasures}</p>
-              </details>
+              ${(() => {
+                const EXPLAINERS = {
+                  sv: {
+                    hook: 'Can you picture objects moving and unfolding in 3D inside your head — or do you naturally think in words, systems, and ideas?',
+                    lowTitle: 'Abstract Thinker',
+                    lowDesc: 'You reason through concepts, language, money, and human dynamics without needing physical blueprints.',
+                    highTitle: '3D Spatial Visualizer',
+                    highDesc: 'You mentally rotate objects, rooms, and mechanisms in 3D effortlessly from flat sketches.',
+                    secretLabel: 'Why both sides win',
+                    secret: 'High scorers build the physical world (buildings, surgery, robotics); abstract thinkers steer markets, law, strategy, and teams.'
+                  },
+                  ir: {
+                    hook: 'How fast does your brain spot the hidden link tying scattered clues together under time pressure?',
+                    lowTitle: 'Evidence-First Builder',
+                    lowDesc: 'You prefer checking facts carefully and proving a theory step-by-step before locking in a conclusion.',
+                    highTitle: 'Rapid Diagnostician',
+                    highDesc: 'You sense the unifying pattern behind messy symptoms or clues in seconds — even with incomplete data.',
+                    secretLabel: 'Real-world edge',
+                    secret: 'Fast synthesis fuels consulting, ER triage, and troubleshooting; deliberate verification prevents costly mistakes in research and engineering.'
+                  },
+                  ar: {
+                    hook: 'Do you instinctively snap messy constraints into one clean order, or navigate fluidly through open-ended ambiguity?',
+                    lowTitle: 'Fluid Navigator',
+                    lowDesc: 'You improvise smoothly when rules are unclear — energized by discovery, storytelling, and creative pivots.',
+                    highTitle: 'Systems Architect',
+                    highDesc: 'You love untangling dependencies and arranging complex parts into an airtight sequence or hierarchy.',
+                    secretLabel: 'Real-world edge',
+                    secret: 'Architects turn chaos into blueprints; fluid navigators spot breakthroughs before a formal playbook even exists.'
+                  },
+                  id: {
+                    hook: 'How rapidly does your mind fire off fresh angles — and does your brain stay locked on target or branch everywhere?',
+                    lowTitle: 'Convergent Focus',
+                    lowDesc: 'Calm, laser-focused execution without distracting side-ideas pulling you off critical steps.',
+                    highTitle: 'High-Velocity Ideator',
+                    highDesc: 'A nonstop faucet of angles, metaphors, and possibilities — you spark momentum in any brainstorm.',
+                    secretLabel: 'Real-world secret',
+                    secret: 'High idea flow needs a creative or strategic outlet or routine work feels suffocating; convergent focus is gold in aviation, surgery, and audit.'
+                  },
+                  gr: {
+                    hook: 'How effortlessly do your eyes fly across dense numbers, codes, and tables without losing accuracy?',
+                    lowTitle: 'Big-Picture Focus',
+                    lowDesc: 'Heavy clerical checking drains your battery fast — you do better work designing, leading, or building.',
+                    highTitle: 'Speed-Accuracy Scanner',
+                    highDesc: 'Spreadsheets, code diffs, and tiny number swaps jump straight off the page at high speed.',
+                    secretLabel: 'Smart career hack',
+                    secret: 'If perceptual speed is low, lean heavily on software checks, linters, and automation so paperwork never steals your best energy.'
+                  },
+                  ns: {
+                    hook: 'Do mathematical relationships jump out intuitively from raw numbers, or do you prefer qualitative and human signals?',
+                    lowTitle: 'Qualitative Thinker',
+                    lowDesc: 'You read people, stories, visuals, and context naturally — using math as a tool rather than a playground.',
+                    highTitle: 'Quantitative Modeler',
+                    highDesc: 'Trends, ratios, and hidden numerical rules click quickly without needing tedious rote calculation.',
+                    secretLabel: 'Real-world edge',
+                    secret: 'Number patterns power data science, economics, and trading — while qualitative fluency drives leadership, design, and communication.'
+                  },
+                  sil: {
+                    hook: 'How quickly do unfamiliar terms and foreign vocabulary stick on first exposure?',
+                    lowTitle: 'First-Principles Learner',
+                    lowDesc: 'Rote flashcards bore you — you remember new ideas permanently once you understand how the mechanism works.',
+                    highTitle: 'Rapid Word Encoder',
+                    highDesc: 'New languages, medical terms, and legal jargon stick quickly through sound and verbal hooks.',
+                    secretLabel: 'Learning cheat code',
+                    secret: 'High encoders fly through language and med/law vocab; first-principles learners learn fastest via diagrams, experiments, and mental models.'
+                  },
+                  md: {
+                    hook: 'How sharply does your mind photograph visual layouts and catch tiny discrepancies on sight?',
+                    lowTitle: 'Concept-Anchored Memory',
+                    lowDesc: 'You remember the meaning and logic of what you saw rather than exact pixel-level layouts.',
+                    highTitle: 'Photographic & Inspection Eye',
+                    highDesc: 'Proportions, spatial layouts, and tiny visual flaws stick in your head and pop out instantly.',
+                    secretLabel: 'Real-world edge',
+                    secret: 'A sharp visual eye powers UI/UX craft, architecture, radiology, film editing, and high-precision quality inspection.'
+                  },
+                  fo: {
+                    hook: 'Does your motivation come from imagining distant multi-year possibilities, or from hitting crisp, tangible wins right now?',
+                    lowTitle: 'Milestone-Driven Executor',
+                    lowDesc: 'You light up when results are visible, immediate, and real — fast feedback keeps your drive high.',
+                    highTitle: 'Long-Range Visionary',
+                    highDesc: 'You naturally keep distant futures alive in your head, staying motivated across 3–5 year journeys.',
+                    secretLabel: 'Real-world secret',
+                    secret: 'Great teams pair Visionaries (who chart the 5-year horizon) with Milestone Executors (who ship wins every single week).'
+                  },
+                  wa: {
+                    hook: 'Two superpowers measured together: how you naturally collaborate with others, plus how sharply your vocabulary amplifies every aptitude.',
+                    lowTitle: 'Independent Specialist',
+                    lowDesc: 'Happiest owning a hard craft end-to-end — deep focus, technical or artistic mastery, zero committee bloat.',
+                    highTitle: 'Team Generalist',
+                    highDesc: 'Reads the room instinctively — energized by rallying people, advising clients, and steering cross-functional teams.',
+                    secretLabel: 'Why Vocabulary Is Your Force Multiplier',
+                    secret: 'Unlike fixed cognitive wiring, vocabulary is trainable at any age — and across a century of aptitude research, it is the #1 skill that turns raw talent into real-world career impact.'
+                  },
+                  aud: {
+                    hook: 'Can your ear catch micro-shifts in musical pitch and remember exact note patterns on replay?',
+                    lowTitle: 'Visual / Logical Channel',
+                    lowDesc: 'Your brain prefers learning and creating through visual, spatial, or analytical channels over fine pitch.',
+                    highTitle: 'Precision Ear',
+                    highDesc: 'Subtle tuning shifts, vocal nuance, and melodic changes stand out clearly to your ear.',
+                    secretLabel: 'Real-world edge',
+                    secret: 'Fine tonal perception supports music production, acoustics, sound design, spoken-language accents, and vocal coaching.'
+                  }
+                };
+                const ex = EXPLAINERS[modId];
+                if (!ex) return '';
+                const onLow = clamped <= 45;
+                const onHigh = clamped >= 55;
+                return `
+                  <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden group">
+                    <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 text-xs font-semibold text-[var(--foreground)] select-none hover:bg-[var(--secondary)] transition-colors">
+                      <span>How ${vis.label} works &mdash; both sides explained</span>
+                      <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Tap to expand &#9662;</span>
+                    </summary>
+                    <div class="p-4 pt-3 border-t border-[var(--border)] space-y-3.5 bg-[var(--card)]">
+                      <p class="text-xs sm:text-[13px] text-[var(--foreground)] font-medium leading-relaxed">${ex.hook}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="rounded-xl p-3.5 border space-y-1.5 ${onLow ? 'ring-2 ring-[var(--primary)]' : ''}" style="background: ${onLow ? `var(${vis.bg})` : 'var(--content)'}; border-color: ${onLow ? `var(${vis.fg})` : 'var(--border)'}">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-display text-sm font-bold text-[var(--foreground)]">${ex.lowTitle}</span>
+                            ${onLow ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-white" style="background: var(${vis.fg})">YOU</span>` : `<span class="text-[10px] font-mono text-[var(--muted-foreground)]">Lower pole</span>`}
+                          </div>
+                          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${ex.lowDesc}</p>
+                        </div>
+                        <div class="rounded-xl p-3.5 border space-y-1.5 ${onHigh ? 'ring-2 ring-[var(--primary)]' : ''}" style="background: ${onHigh ? `var(${vis.bg})` : 'var(--content)'}; border-color: ${onHigh ? `var(${vis.fg})` : 'var(--border)'}">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-display text-sm font-bold text-[var(--foreground)]">${ex.highTitle}</span>
+                            ${onHigh ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-white" style="background: var(${vis.fg})">YOU</span>` : `<span class="text-[10px] font-mono text-[var(--muted-foreground)]">Higher pole</span>`}
+                          </div>
+                          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${ex.highDesc}</p>
+                        </div>
+                      </div>
+                      <div class="rounded-xl px-3.5 py-2.5 text-xs leading-relaxed flex items-start gap-2.5" style="background: var(--cat-speed-bg); border: 1px solid color-mix(in srgb, var(--cat-speed) 25%, var(--border))">
+                        <span class="font-mono font-bold uppercase text-[10px] px-1.5 py-0.5 rounded text-white shrink-0 mt-0.5" style="background: var(--cat-speed)">Tip</span>
+                        <div class="text-[var(--foreground)]"><strong class="font-semibold">${ex.secretLabel}:</strong> <span class="text-[var(--muted-foreground)]">${ex.secret}</span></div>
+                      </div>
+                    </div>
+                  </details>
+                `;
+              })()}
             </div>
           </div>
 
