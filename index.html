@@ -1069,6 +1069,16 @@
       addFormOpen: false,
       editingProfileId: null,
       compareExcludedIds: new Set(),
+      careerFilter: {
+        query: '',
+        category: 'all',
+        sort: 'fit',
+        minPay: 0,
+        outlook: 'all',
+        workStyle: 'all',
+        strongFitOnly: false,
+        limit: 8
+      },
       profiles: [],
       activeProfileId: null
     };
@@ -4618,6 +4628,51 @@
     // =========================================================================
     // 10. APTITUDE PATTERN SYNTHESIS & PROFILE REPORT
     // =========================================================================
+    const CAREER_CATEGORIES = [
+      { id: 'all', label: 'All Fields' },
+      { id: 'tech', label: 'Tech & AI' },
+      { id: 'business', label: 'Business & Finance' },
+      { id: 'design', label: 'Design & Creative' },
+      { id: 'engineering', label: 'Engineering & Built' },
+      { id: 'health', label: 'Health & Science' },
+      { id: 'law', label: 'Law, Policy & People' }
+    ];
+
+    function careerCategoryOf(domain = '') {
+      const d = domain.toLowerCase();
+      if (d.includes('technology') || d.includes('analytics') || d.includes('interactive media')) return 'tech';
+      if (d.includes('finance') || d.includes('strategy') || d.includes('leadership') || d.includes('assurance') || d.includes('growth & relationships') || d.includes('human resources')) return 'business';
+      if (d.includes('design') || d.includes('creative') || d.includes('visual') || d.includes('media') || d.includes('music')) return 'design';
+      if (d.includes('engineering') || d.includes('built') || d.includes('precision operations') || d.includes('logistics')) return 'engineering';
+      if (d.includes('medicine') || d.includes('health') || d.includes('science') && !d.includes('social science')) return 'health';
+      return 'law';
+    }
+
+    function parseSalaryRange(salaryStr = '') {
+      const nums = (salaryStr.match(/\d+/g) || []).map(Number);
+      if (nums.length >= 2) {
+        return { low: nums[0], high: nums[1], mid: Math.round((nums[0] + nums[1]) / 2), isVariable: false };
+      }
+      if (nums.length === 1) {
+        return { low: nums[0], high: nums[0], mid: nums[0], isVariable: false };
+      }
+      return { low: 0, high: 0, mid: 0, isVariable: true };
+    }
+
+    function outlookRankOf(outlook = '') {
+      const o = outlook.toLowerCase();
+      if (o.includes('much faster')) return 3;
+      if (o.includes('faster')) return 2;
+      if (o.includes('self-directed')) return 1.5;
+      return 1;
+    }
+
+    function workStyleOf(profile = {}) {
+      if ((profile.wa || 0) > 0) return 'team';
+      if ((profile.wa || 0) < 0) return 'solo';
+      return 'hybrid';
+    }
+
     function scoreCareers(scores) {
       return CAREERS.map(c => {
         let weightedSum = 0, weightTotal = 0;
@@ -4646,8 +4701,21 @@
           }
         }
         const matchPct = weightTotal > 0 ? clamp(Math.round(((weightedSum / weightTotal) + 1) * 46 + 8), 18, 98) : 50;
-        return { ...c, matchPct, hits: hits.slice(0, 3), friction: friction.slice(0, 2), unusedHighs: unusedHighs.slice(0, 2) };
-      }).sort((a, b) => b.matchPct - a.matchPct);
+        const salaryRange = parseSalaryRange(c.salary);
+        return {
+          ...c,
+          matchPct,
+          hits: hits.slice(0, 3),
+          friction: friction.slice(0, 2),
+          unusedHighs: unusedHighs.slice(0, 2),
+          category: careerCategoryOf(c.domain),
+          salaryRange,
+          outlookRank: outlookRankOf(c.outlook),
+          workStyle: workStyleOf(c.profile)
+        };
+      })
+      .sort((a, b) => (b.matchPct - a.matchPct) || (b.salaryRange.mid - a.salaryRange.mid))
+      .map((c, idx) => ({ ...c, rank: idx + 1 }));
     }
 
     function generatePatternInsights(scores) {
@@ -5104,13 +5172,51 @@
         </div>
       ` : '';
 
-      const restCareersHtml = rankedCareers.slice(1, 7).map((c, idx) => `
+      const cf = state.careerFilter;
+
+      const matchesNonCategoryFilters = (c) => {
+        if (cf.query) {
+          const q = cf.query.trim().toLowerCase();
+          const hay = `${c.title} ${c.domain} ${c.summary} ${c.relatedRoles || ''} ${(c.hits || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (cf.minPay > 0 && (c.salaryRange.isVariable || c.salaryRange.mid < cf.minPay)) return false;
+        if (cf.outlook === 'fast' && c.outlookRank < 2) return false;
+        if (cf.outlook === 'fastest' && c.outlookRank < 3) return false;
+        if (cf.workStyle !== 'all' && c.workStyle !== cf.workStyle) return false;
+        if (cf.strongFitOnly && c.matchPct < 75) return false;
+        return true;
+      };
+
+      const getFilteredSortedCareers = () => {
+        const list = rankedCareers.filter(c => {
+          if (cf.category !== 'all' && c.category !== cf.category) return false;
+          return matchesNonCategoryFilters(c);
+        });
+        if (cf.sort === 'pay') {
+          list.sort((a, b) => (b.salaryRange.mid - a.salaryRange.mid) || (b.salaryRange.high - a.salaryRange.high) || (b.matchPct - a.matchPct));
+        } else if (cf.sort === 'growth') {
+          list.sort((a, b) => (b.outlookRank - a.outlookRank) || (b.matchPct - a.matchPct) || (b.salaryRange.mid - a.salaryRange.mid));
+        } else if (cf.sort === 'value') {
+          const valScore = (x) => x.matchPct * 0.68 + (Math.min(x.salaryRange.mid, 260) / 260) * 32;
+          list.sort((a, b) => valScore(b) - valScore(a));
+        } else {
+          list.sort((a, b) => a.rank - b.rank);
+        }
+        return list;
+      };
+
+      const workStyleLabel = (ws) => ws === 'team' ? 'Team-Facing' : ws === 'solo' ? 'Deep Solo Focus' : 'Flexible Style';
+
+      const renderCareerCardHtml = (c) => `
         <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition-colors">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span class="font-mono font-bold text-[var(--primary)]">#${idx + 2}</span>
+                  ${c.rank === 1
+                    ? `<span class="font-mono font-bold px-2 py-0.5 rounded-full text-[#FAF6EF]" style="background: var(--forest)">#1 Top Fit</span>`
+                    : `<span class="font-mono font-bold text-[var(--primary)]">#${c.rank}</span>`}
                   <span class="text-[var(--muted-foreground)]">${esc(c.domain)}</span>
                   ${c.salary ? `<span class="font-mono font-semibold px-2 py-0.5 rounded-full" style="background: var(--forest-soft); color: var(--success)">${esc(c.salary)}</span>` : ''}
                 </div>
@@ -5124,11 +5230,22 @@
               </div>
             </div>
 
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
+              ${c.outlookRank >= 3
+                ? `<span class="px-2 py-0.5 rounded-full" style="background: var(--cat-logic-bg); color: var(--cat-logic)">&#8599; Much faster growth</span>`
+                : c.outlookRank >= 2
+                  ? `<span class="px-2 py-0.5 rounded-full" style="background: var(--cat-speed-bg); color: var(--cat-speed)">&#8599; Faster growth</span>`
+                  : c.outlook
+                    ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">${esc(c.outlook)}</span>`
+                    : ''}
+              <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${workStyleLabel(c.workStyle)}</span>
+            </div>
+
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(c.summary)}</p>
 
             ${c.hits.length ? `
               <div class="flex flex-wrap gap-1.5">
-                ${c.hits.map(h => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background: var(--cat-spatial-bg); color: var(--cat-spatial)">${esc(h)}</span>`).join('')}
+                ${c.hits.map(h => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background: var(--cat-spatial-bg); color: var(--cat-spatial)">&#10003; ${esc(h)}</span>`).join('')}
               </div>
             ` : ''}
           </div>
@@ -5142,7 +5259,7 @@
             <div class="text-[11px] text-[var(--muted-foreground)]">Related roles: ${esc(c.relatedRoles || c.onet)}</div>
           </div>
         </div>
-      `).join('');
+      `;
 
       app.innerHTML = `
         ${renderHeader()}
@@ -5323,13 +5440,64 @@
             </div>
 
             <div class="space-y-4">
-              <div>
-                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">More Top Career &amp; Salary Matches</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Ranked across 42 career &amp; role profiles — rewarding both your high peaks and your natural opposite-pole assets.</p>
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">Explore All ${rankedCareers.length} Career &amp; Salary Matches</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Filter by field, typical U.S. pay, growth outlook, and work style — or sort to find your personal sweet spot.</p>
+                </div>
+                <div id="career-results-summary" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${restCareersHtml}
+
+              <div class="card-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                  <div class="md:col-span-7 relative">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="career-search-input" type="search" value="${esc(cf.query)}" placeholder="Search roles, skills, or titles (e.g., product, finance, surgeon, design)..."
+                      class="w-full pl-10 pr-3.5 py-2.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:border-[var(--primary)]" />
+                  </div>
+                  <div class="md:col-span-5 flex items-center gap-2">
+                    <label for="career-sort-select" class="text-[11px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] shrink-0">Sort</label>
+                    <select id="career-sort-select" class="flex-1 px-3.5 py-2.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+                      <option value="fit" ${cf.sort === 'fit' ? 'selected' : ''}>Best Aptitude Fit</option>
+                      <option value="value" ${cf.sort === 'value' ? 'selected' : ''}>Best Fit &times; Pay Sweet Spot</option>
+                      <option value="pay" ${cf.sort === 'pay' ? 'selected' : ''}>Highest Typical U.S. Pay</option>
+                      <option value="growth" ${cf.sort === 'growth' ? 'selected' : ''}>Fastest Job Growth</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="career-category-pills" class="flex flex-wrap gap-1.5"></div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[var(--card-border)]">
+                  <select id="career-pay-select" aria-label="Minimum typical pay" class="px-3 py-1.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+                    <option value="0" ${cf.minPay === 0 ? 'selected' : ''}>Any Pay</option>
+                    <option value="100" ${cf.minPay === 100 ? 'selected' : ''}>$100K+ Typical</option>
+                    <option value="140" ${cf.minPay === 140 ? 'selected' : ''}>$140K+ Typical</option>
+                    <option value="180" ${cf.minPay === 180 ? 'selected' : ''}>$180K+ Typical</option>
+                  </select>
+
+                  <select id="career-outlook-select" aria-label="Job growth outlook" class="px-3 py-1.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+                    <option value="all" ${cf.outlook === 'all' ? 'selected' : ''}>Any Growth</option>
+                    <option value="fast" ${cf.outlook === 'fast' ? 'selected' : ''}>Faster Growth+</option>
+                    <option value="fastest" ${cf.outlook === 'fastest' ? 'selected' : ''}>Much Faster Only</option>
+                  </select>
+
+                  <select id="career-workstyle-select" aria-label="Work style" class="px-3 py-1.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+                    <option value="all" ${cf.workStyle === 'all' ? 'selected' : ''}>Any Work Style</option>
+                    <option value="team" ${cf.workStyle === 'team' ? 'selected' : ''}>Team-Facing</option>
+                    <option value="solo" ${cf.workStyle === 'solo' ? 'selected' : ''}>Deep Solo Focus</option>
+                    <option value="hybrid" ${cf.workStyle === 'hybrid' ? 'selected' : ''}>Flexible / Hybrid</option>
+                  </select>
+
+                  <button type="button" id="career-strong-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors"></button>
+
+                  <button type="button" id="career-reset-filters" class="hidden ml-auto px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--primary)] hover:bg-[var(--secondary)] transition-colors">
+                    Reset filters
+                  </button>
+                </div>
               </div>
+
+              <div id="career-explorer-results" class="space-y-4"></div>
             </div>
           ` : ''}
           ${renderLegalFooter()}
@@ -5337,6 +5505,147 @@
       `;
 
       bindHeaderNav();
+
+      const updateCareerExplorer = () => {
+        const pillsEl = document.getElementById('career-category-pills');
+        const resultsEl = document.getElementById('career-explorer-results');
+        const summaryEl = document.getElementById('career-results-summary');
+        const strongBtn = document.getElementById('career-strong-toggle');
+        const resetBtn = document.getElementById('career-reset-filters');
+        if (!pillsEl || !resultsEl) return;
+
+        // Live per-category counts respecting all non-category filters
+        const nonCatMatched = rankedCareers.filter(matchesNonCategoryFilters);
+        const catCounts = { all: nonCatMatched.length };
+        nonCatMatched.forEach(c => { catCounts[c.category] = (catCounts[c.category] || 0) + 1; });
+
+        pillsEl.innerHTML = CAREER_CATEGORIES.map(cat => {
+          const active = cf.category === cat.id;
+          const cnt = catCounts[cat.id] || 0;
+          return `
+            <button type="button" data-career-cat="${cat.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors border ${
+              active
+                ? 'bg-[var(--forest)] text-[#FAF6EF] border-[var(--forest)] shadow-sm'
+                : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+            } ${!active && cnt === 0 ? 'opacity-45' : ''}">
+              <span>${cat.label}</span>
+              <span class="font-mono text-[10px] ${active ? 'text-[#F3D192]' : 'text-[var(--muted-foreground)]'}">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+
+        pillsEl.querySelectorAll('[data-career-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cf.category = btn.getAttribute('data-career-cat') || 'all';
+            cf.limit = 8;
+            updateCareerExplorer();
+          });
+        });
+
+        if (strongBtn) {
+          strongBtn.textContent = cf.strongFitOnly ? '✓ Strong Fit (75%+)' : 'Strong Fit Only (75%+)';
+          strongBtn.className = `px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+            cf.strongFitOnly
+              ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm'
+              : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+          }`;
+        }
+
+        const isFiltered = Boolean(cf.query.trim() || cf.category !== 'all' || cf.sort !== 'fit' || cf.minPay > 0 || cf.outlook !== 'all' || cf.workStyle !== 'all' || cf.strongFitOnly);
+        if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
+
+        const filtered = getFilteredSortedCareers();
+        const visible = filtered.slice(0, cf.limit);
+
+        if (summaryEl) {
+          summaryEl.textContent = filtered.length === 0
+            ? `0 of ${rankedCareers.length} roles match`
+            : `Showing ${visible.length} of ${filtered.length} matching role${filtered.length === 1 ? '' : 's'}`;
+        }
+
+        if (filtered.length === 0) {
+          resultsEl.innerHTML = `
+            <div class="card-surface rounded-3xl p-8 text-center space-y-3">
+              <div class="font-display text-lg font-semibold text-[var(--foreground)]">No roles match that exact filter combination</div>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Try lowering the pay threshold, broadening the field, or clearing the search query to discover adjacent paths.</p>
+              <button type="button" id="career-empty-reset" class="btn-primary px-5 py-2 rounded-full text-xs font-semibold">Reset All Filters</button>
+            </div>
+          `;
+          const emptyReset = document.getElementById('career-empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetCareerFilters);
+          return;
+        }
+
+        const remaining = filtered.length - visible.length;
+        resultsEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${visible.map(renderCareerCardHtml).join('')}
+          </div>
+          ${remaining > 0 || (filtered.length > 8 && visible.length > 8) ? `
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              ${remaining > 0 ? `
+                <button type="button" id="career-show-more" class="btn-secondary px-5 py-2.5 rounded-full text-xs font-semibold">
+                  Show ${Math.min(10, remaining)} More Roles &darr;
+                </button>
+                <button type="button" id="career-show-all" class="btn-forest px-5 py-2.5 rounded-full text-xs font-semibold">
+                  Show All ${filtered.length} Matches
+                </button>
+              ` : `
+                <button type="button" id="career-show-less" class="btn-secondary px-5 py-2.5 rounded-full text-xs font-semibold">
+                  Collapse to Top 8 &uarr;
+                </button>
+              `}
+            </div>
+          ` : ''}
+        `;
+
+        const moreBtn = document.getElementById('career-show-more');
+        if (moreBtn) moreBtn.addEventListener('click', () => { cf.limit += 10; updateCareerExplorer(); });
+        const allBtn = document.getElementById('career-show-all');
+        if (allBtn) allBtn.addEventListener('click', () => { cf.limit = rankedCareers.length; updateCareerExplorer(); });
+        const lessBtn = document.getElementById('career-show-less');
+        if (lessBtn) lessBtn.addEventListener('click', () => { cf.limit = 8; updateCareerExplorer(); });
+      };
+
+      const resetCareerFilters = () => {
+        cf.query = '';
+        cf.category = 'all';
+        cf.sort = 'fit';
+        cf.minPay = 0;
+        cf.outlook = 'all';
+        cf.workStyle = 'all';
+        cf.strongFitOnly = false;
+        cf.limit = 8;
+        const si = document.getElementById('career-search-input');
+        const ss = document.getElementById('career-sort-select');
+        const ps = document.getElementById('career-pay-select');
+        const os = document.getElementById('career-outlook-select');
+        const ws = document.getElementById('career-workstyle-select');
+        if (si) si.value = '';
+        if (ss) ss.value = 'fit';
+        if (ps) ps.value = '0';
+        if (os) os.value = 'all';
+        if (ws) ws.value = 'all';
+        updateCareerExplorer();
+      };
+
+      if (doneCore > 0) {
+        updateCareerExplorer();
+        const searchIn = document.getElementById('career-search-input');
+        if (searchIn) searchIn.addEventListener('input', (e) => { cf.query = e.target.value; cf.limit = 12; updateCareerExplorer(); });
+        const sortSel = document.getElementById('career-sort-select');
+        if (sortSel) sortSel.addEventListener('change', (e) => { cf.sort = e.target.value; updateCareerExplorer(); });
+        const paySel = document.getElementById('career-pay-select');
+        if (paySel) paySel.addEventListener('change', (e) => { cf.minPay = Number(e.target.value) || 0; cf.limit = 12; updateCareerExplorer(); });
+        const outSel = document.getElementById('career-outlook-select');
+        if (outSel) outSel.addEventListener('change', (e) => { cf.outlook = e.target.value; cf.limit = 12; updateCareerExplorer(); });
+        const wsSel = document.getElementById('career-workstyle-select');
+        if (wsSel) wsSel.addEventListener('change', (e) => { cf.workStyle = e.target.value; cf.limit = 12; updateCareerExplorer(); });
+        const strongToggle = document.getElementById('career-strong-toggle');
+        if (strongToggle) strongToggle.addEventListener('click', () => { cf.strongFitOnly = !cf.strongFitOnly; cf.limit = 12; updateCareerExplorer(); });
+        const resetBtn = document.getElementById('career-reset-filters');
+        if (resetBtn) resetBtn.addEventListener('click', resetCareerFilters);
+      }
 
       app.querySelectorAll('[data-profile-demo-pick]').forEach(btn => {
         btn.addEventListener('click', () => {
