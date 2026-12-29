@@ -1914,11 +1914,11 @@
           if (clamped >= 70) {
             title = 'Sharp Visual Memory & Inspection Eye';
             takeaway = 'You hold visual proportions in mind and catch subtle differences others walk right past.';
-            tags = ['Design', 'Architecture', 'UI Craft', 'Diagnostics', 'Quality Inspection'];
+            tags = ['UI/UX Designer', 'Architect', 'Radiologist', 'Film Editor', 'Quality Inspector'];
           } else {
             title = 'Concept-First Thinker';
             takeaway = 'You anchor memory in meaning, language, and logic rather than raw visual snapshots.';
-            tags = ['Strategy', 'Writing', 'Advisory', 'Systems Thinking'];
+            tags = ['Management Consultant', 'Speechwriter', 'Executive Coach', 'Policy Analyst'];
           }
         } else if (modId === 'sv') {
           const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
@@ -1929,15 +1929,15 @@
           if (clamped >= 70) {
             title = 'Natural 3D Spatial Visualizer';
             takeaway = 'You mentally fold, rotate, and track physical structure effortlessly in three dimensions.';
-            tags = ['Architecture', 'Engineering', 'Product Design', 'Robotics', 'Surgery'];
+            tags = ['Architect', 'Robotics Engineer', 'Orthopedic Surgeon', 'Industrial Designer', 'Civil Engineer'];
           } else if (clamped >= 35) {
             title = 'Flexible Visual–Abstract Bridge';
             takeaway = 'Comfortable working with diagrams and physical layouts without being boxed into purely spatial roles.';
-            tags = ['Product Management', 'UX Design', 'Tech Strategy', 'Consulting'];
+            tags = ['Product Manager', 'UX Designer', 'Solutions Architect', 'Technical Consultant'];
           } else {
             title = 'Abstract & Conceptual Orientation';
             takeaway = 'Your mind works naturally with ideas, language, markets, and people rather than physical machinery.';
-            tags = ['Law', 'Business Strategy', 'Writing', 'Finance', 'Leadership'];
+            tags = ['Corporate Attorney', 'Investment Strategist', 'Journalist / Author', 'Economist', 'Executive Director'];
           }
         } else if (modId === 'ir') {
           const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
@@ -1948,11 +1948,11 @@
           if (clamped >= 70) {
             title = 'Rapid Diagnostic Synthesizer';
             takeaway = 'You sense the hidden thread connecting scattered facts fast under time pressure.';
-            tags = ['Consulting', 'Medical Diagnosis', 'Troubleshooting', 'Investigative Work', 'Strategy'];
+            tags = ['Strategy Consultant', 'ER Diagnostician', 'Cybersecurity Analyst', 'Investigative Journalist', 'VC Investor'];
           } else {
             title = 'Evidence-First Builder';
             takeaway = 'You prefer testing hypotheses carefully with solid evidence rather than rushing to early leaps.';
-            tags = ['Deep Research', 'Engineering', 'Compliance', 'Quality Systems'];
+            tags = ['Clinical Researcher', 'Aerospace Engineer', 'Quality Auditor', 'Lab Scientist'];
           }
         } else if (modId === 'ar') {
           const acc = r.total ? Math.round((r.exactMatches / r.total) * 100) : clamped;
@@ -1963,11 +1963,11 @@
           if (clamped >= 70) {
             title = 'Systematic Logic Architect';
             takeaway = 'You untangle messy constraints and organize complex ideas into clean, airtight sequences.';
-            tags = ['Software Architecture', 'Law', 'Systems Design', 'Research', 'Operations'];
+            tags = ['Software Architect', 'Trial Lawyer', 'Supply Chain Planner', 'Research Scientist', 'Systems Engineer'];
           } else {
             title = 'Fluid & Intuitive Navigator';
             takeaway = 'You move naturally through open-ended ambiguity rather than rigid step-by-step templates.';
-            tags = ['Creative Direction', 'Exploration', 'Client Discovery', 'Entrepreneurship'];
+            tags = ['Creative Director', 'Startup Founder', 'Brand Strategist', 'Executive Recruiter'];
           }
         } else if (modId === 'id') {
           metrics.push(
@@ -1978,15 +1978,15 @@
           if (clamped >= 70) {
             title = 'High-Velocity Idea Generator';
             takeaway = 'Fresh angles and creative connections flow rapidly — give this energy an active creative or strategic outlet.';
-            tags = ['Entrepreneurship', 'Creative Direction', 'Writing', 'Teaching', 'Product Innovation'];
+            tags = ['Startup Founder', 'Creative Director', 'Screenwriter / Author', 'Advertising Copywriter', 'Professor / Educator'];
           } else if (clamped >= 35) {
             title = 'Balanced Ideator & Finisher';
             takeaway = 'You brainstorm easily when needed while staying anchored to the goal right in front of you.';
-            tags = ['Product Management', 'Advisory', 'Team Leadership', 'Operations'];
+            tags = ['Product Manager', 'Client Partner', 'Operations Lead', 'Business Advisor'];
           } else {
             title = 'Laser-Sharp Convergent Focus';
             takeaway = 'A prized asset in high-precision fields where calm, disciplined execution beats tangential brainstorming.';
-            tags = ['Engineering', 'Finance & Audit', 'Aviation', 'Medicine', 'Precision Craft'];
+            tags = ['Commercial Pilot', 'Surgeon', 'Financial Auditor', 'Structural Engineer', 'Precision Machinist'];
           }
         } else if (modId === 'gr') {
           const total = (r.correct || 0) + (r.errors || 0);
@@ -1999,11 +1999,11 @@
           if (clamped >= 70) {
             title = 'High-Speed Detail Accuracy';
             takeaway = 'Dense tables, codes, and symbol checks feel effortless — you spot tiny discrepancies at speed.';
-            tags = ['Accounting', 'Code Review', 'QA & Testing', 'Data Ops', 'Financial Analysis'];
+            tags = ['Forensic Accountant', 'QA Automation Engineer', 'Air Traffic Controller', 'Financial Analyst', 'Copy Editor'];
           } else {
             title = 'Big-Picture & Hands-On Focus';
             takeaway = 'Dense clerical checking drains energy — automate proofing and invest your energy in bigger problems.';
-            tags = ['Strategy', 'Hands-On Building', 'People Leadership', 'Creative Work'];
+            tags = ['Brand Strategist', 'Custom Woodworker', 'Team Coach', 'Creative Producer'];
           }
         } else if (modId === 'ns') {
           const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
@@ -2014,11 +2014,11 @@
           if (clamped >= 70) {
             title = 'Strong Quantitative Pattern Intuition';
             takeaway = 'You instinctively spot the mathematical rules and relationships hidden inside raw numbers.';
-            tags = ['Data Science', 'Quantitative Finance', 'Economics', 'Algorithms', 'Actuarial'];
+            tags = ['Data Scientist', 'Quant Trader', 'Actuary', 'Economist', 'ML Engineer'];
           } else {
             title = 'Qualitative & Structural Lean';
             takeaway = 'Numbers are learnable tools, while verbal, visual, or human-centered thinking feels more natural.';
-            tags = ['Design', 'Communications', 'Management', 'Human Sciences'];
+            tags = ['UX Researcher', 'PR Director', 'Clinical Therapist', 'Art Director'];
           }
         } else if (modId === 'sil') {
           const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
@@ -2029,11 +2029,11 @@
           if (clamped >= 70) {
             title = 'Rapid Verbal & Terminology Encoding';
             takeaway = 'You absorb unfamiliar words and specialized jargon quickly — a huge edge in knowledge-dense fields.';
-            tags = ['Languages', 'Medicine', 'Law', 'Linguistics', 'Technical Onboarding'];
+            tags = ['Diplomatic Interpreter', 'Physician', 'Patent Attorney', 'Pharmacologist', 'Linguist'];
           } else {
             title = 'First-Principles Learner';
             takeaway = 'You retain new material best by grasping how the system works underneath rather than rote memorization.';
-            tags = ['Engineering', 'Systems Design', 'Strategy', 'Applied Science'];
+            tags = ['Mechanical Engineer', 'Software Developer', 'Systems Strategist', 'Physicist'];
           }
         } else if (modId === 'fo') {
           metrics.push(
@@ -2043,15 +2043,15 @@
           if (clamped >= 70) {
             title = 'Long-Range Visionary Horizon';
             takeaway = 'Your mind naturally keeps distant possibilities alive, sustaining drive through multi-year projects.';
-            tags = ['Founding Ventures', 'Long-Term Strategy', 'R&D', 'Investing', 'Policy'];
+            tags = ['Startup Founder', 'Venture Investor', 'Urban Planner', 'R&D Director', 'Chief Strategy Officer'];
           } else if (clamped >= 35) {
             title = 'Balanced Horizon Planner';
             takeaway = 'You see the bigger picture ahead while staying energized by clear near-term checkpoints.';
-            tags = ['Product Leadership', 'Project Delivery', 'Operations', 'Advisory'];
+            tags = ['Product Lead', 'Construction PM', 'Operations Director', 'Management Advisor'];
           } else {
             title = 'Milestone-Driven Executor';
             takeaway = 'You thrive on tangible, immediate wins and fast feedback loops rather than distant abstractions.';
-            tags = ['Tactical Ops', 'Emergency & Clinical', 'Sales', 'Hands-On Craft'];
+            tags = ['ER Physician / Paramedic', 'Commercial Pilot', 'Live Event Producer', 'Account Executive', 'Executive Chef', 'Incident Commander'];
           }
         } else if (modId === 'wa') {
           const vScore = extraSave?.vocab?.score ?? prof.scores.vocab?.score;
@@ -2062,15 +2062,15 @@
           if (clamped >= 60) {
             title = 'Team Generalist Orientation';
             takeaway = 'You naturally attune to shared group context — leadership and cross-functional work feel energizing.';
-            tags = ['Leadership', 'Client Advisory', 'Sales', 'Cross-Functional PM', 'Coaching'];
+            tags = ['VP of Sales', 'General Manager', 'Client Partner', 'Cross-Functional PM', 'Executive Coach'];
           } else if (clamped <= 40) {
             title = 'Independent Specialist Orientation';
             takeaway = 'You do your finest work with deep autonomy to master a craft, research domain, or technical discipline.';
-            tags = ['Deep Craft', 'Research', 'Architecture', 'Engineering', 'Solo Creation'];
+            tags = ['Principal Engineer', 'Research Scientist', 'Surgeon', 'Architect', 'Master Artisan'];
           } else {
             title = 'Versatile Bridge Orientation';
             takeaway = 'Comfortable toggling between focused solo deep-work and collaborative group leadership.';
-            tags = ['Tech Lead', 'Principal IC', 'Consulting', 'Founder'];
+            tags = ['Engineering Manager', 'Principal Consultant', 'Startup Co-Founder', 'Product Architect'];
           }
         } else if (modId === 'aud') {
           const pAcc = Math.round(((r.pitchCorrect || 0) / 6) * 100);
@@ -2082,11 +2082,11 @@
           if (clamped >= 70) {
             title = 'Fine Auditory & Tonal Precision';
             takeaway = 'Your ear detects subtle frequency shifts and melodic patterns accurately.';
-            tags = ['Music', 'Sound Design', 'Acoustic Engineering', 'Spoken Languages', 'Audio Production'];
+            tags = ['Film Composer', 'Mastering Engineer', 'Acoustic Architect', 'Voice Coach', 'Music Producer'];
           } else {
             title = 'Visual & Logical Primary Channel';
             takeaway = 'Your strongest natural channels likely flow through spatial, verbal, or analytical work rather than pitch.';
-            tags = ['Visual Design', 'Systems', 'Strategy', 'Writing'];
+            tags = ['Product Designer', 'Software Engineer', 'Financial Strategist', 'Editorial Writer'];
           }
         }
 
