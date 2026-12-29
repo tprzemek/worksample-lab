@@ -1,0 +1,152 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import worker from './worker/src/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// 1. Run build.mjs
+console.log('1. Running build.mjs...');
+execSync('node build.mjs', { cwd: __dirname, stdio: 'inherit' });
+
+const pubDir = path.join(__dirname, 'worker', 'public');
+const indexHtml = fs.readFileSync(path.join(pubDir, 'index.html'), 'utf8');
+assert.ok(indexHtml.includes('Worksample Lab'), 'index.html missing brand title');
+assert.ok(indexHtml.includes('Software & Systems Architect'), 'index.html missing expanded O*NET catalog');
+assert.ok(indexHtml.includes('$132K–$195K'), 'index.html missing BLS salary range');
+assert.ok(indexHtml.includes('wl-cloud-bar'), 'index.html missing cloud runtime');
+assert.ok(!indexHtml.includes('gstatic.com/antigravity'), 'index.html must not contain internal gstatic URL');
+
+// Verify all inline scripts compile cleanly
+for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  new Function(m[1]);
+}
+console.log('   ✓ All bundled inline scripts passed JS syntax check');
+
+// Verify all 8 SEO pages exist
+const seoFiles = [
+  'johnson-oconnor-alternative.html',
+  'youscience-alternative.html',
+  'highlands-ability-battery-alternative.html',
+  'aptitude-test-vs-personality-test.html',
+  'family-aptitude-test.html',
+  'free-paper-folding-test.html',
+  'free-idea-fluency-test.html',
+  'free-number-series-test.html'
+];
+for (const f of seoFiles) {
+  assert.ok(fs.existsSync(path.join(pubDir, f)), `Missing SEO page ${f}`);
+}
+console.log(`   ✓ All ${seoFiles.length} static SEO/GEO pages generated`);
+
+// 2. Test Worker API endpoints with an in-memory KV + ASSETS mock
+console.log('2. Testing Cloudflare Worker API routes...');
+const kvMap = new Map();
+const env = {
+  PUBLIC_URL: 'https://worksamplelab.com',
+  VIP_HOST_CODE: 'FamilyTest2026!',
+  STRIPE_WEBHOOK_SECRET: 'whsec_test_secret_12345',
+  STORE: {
+    async get(k) { return kvMap.has(k) ? kvMap.get(k) : null; },
+    async put(k, v) { kvMap.set(k, v); }
+  },
+  ASSETS: {
+    async fetch(req) {
+      const u = new URL(req.url);
+      const rel = u.pathname === '/' ? 'index.html' : u.pathname.replace(/^\//, '');
+      const fp = path.join(pubDir, rel);
+      if (fs.existsSync(fp)) {
+        return new Response(fs.readFileSync(fp, 'utf8'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+      return new Response('Not Found', { status: 404 });
+    }
+  }
+};
+
+async function req(p, opts = {}) {
+  return worker.fetch(new Request(`https://worksamplelab.com${p}`, opts), env);
+}
+
+// /api/info
+const infoRes = await req('/api/info');
+assert.equal(infoRes.status, 200);
+const info = await infoRes.json();
+assert.equal(info.mode, 'worker');
+assert.equal(info.tiers.length, 3);
+assert.equal(info.tiers[1].price, '$49');
+console.log('   ✓ GET /api/info OK (3 lifetime tiers)');
+
+// /api/vip-login
+const badVip = await req('/api/vip-login', { method: 'POST', body: JSON.stringify({ code: 'wrong' }) });
+assert.equal(badVip.status, 403);
+const goodVip = await req('/api/vip-login', { method: 'POST', body: JSON.stringify({ code: 'FamilyTest2026!' }) });
+assert.equal(goodVip.status, 200);
+const vipJson = await goodVip.json();
+assert.ok(vipJson.token.startsWith('vip_'));
+const vipStatus = await (await req('/api/pass/status', { headers: { 'X-Pass-Token': vipJson.token } })).json();
+assert.equal(vipStatus.tier, 'vip');
+console.log('   ✓ POST /api/vip-login & GET /api/pass/status OK');
+
+// /api/stripe-webhook HMAC verification & /api/pass/claim
+const payload = JSON.stringify({
+  type: 'checkout.session.completed',
+  data: { object: { id: 'cs_test_999', metadata: { tier: 'family' }, customer_details: { email: 'dad@example.com' } } }
+});
+const ts = String(Math.floor(Date.now() / 1000));
+const enc = new TextEncoder();
+const key = await crypto.subtle.importKey('raw', enc.encode(env.STRIPE_WEBHOOK_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}.${payload}`));
+const sigHex = [...new Uint8Array(sigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+const badWh = await req('/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': `t=${ts},v1=deadbeef` }, body: payload });
+assert.equal(badWh.status, 400);
+const goodWh = await req('/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': `t=${ts},v1=${sigHex}` }, body: payload });
+assert.equal(goodWh.status, 200);
+
+const claim = await (await req('/api/pass/claim?session_id=cs_test_999')).json();
+assert.equal(claim.ok, true);
+assert.equal(claim.pass.tier, 'family');
+assert.equal(claim.pass.aiCreditsRemaining, 60);
+assert.ok(claim.pass.code.startsWith('WL-'));
+console.log(`   ✓ Stripe HMAC webhook + instant /api/pass/claim OK (minted ${claim.pass.code})`);
+
+// QR Family Sync Room
+const room = await (await req('/api/family/create', { method: 'POST', body: JSON.stringify({ label: 'Smith Family' }) })).json();
+assert.equal(room.ok, true);
+assert.equal(room.code.length, 6);
+await req(`/api/family/${room.code}/sync`, { method: 'POST', body: JSON.stringify({ id: 'm1', name: 'Mom', scores: { sv: { score: 82 }, id: { score: 77 } } }) });
+await req(`/api/family/${room.code}/sync`, { method: 'POST', body: JSON.stringify({ id: 'm2', name: 'Maya', scores: { sv: { score: 34 }, id: { score: 89 } } }) });
+const pulled = await (await req(`/api/family/${room.code}`)).json();
+assert.equal(pulled.members.length, 2);
+console.log(`   ✓ QR Family Sync Room OK (code ${room.code}, 2 members synced)`);
+
+// Anonymized Empirical Norms
+await req('/api/norms/submit', { method: 'POST', body: JSON.stringify({ moduleId: 'sv', score: 84 }) });
+await req('/api/norms/submit', { method: 'POST', body: JSON.stringify({ moduleId: 'sv', score: 42 }) });
+const norms = await (await req('/api/norms/stats')).json();
+assert.equal(norms.modules.sv.count, 2);
+console.log('   ✓ Anonymized empirical norm histogram OK');
+
+// Waitlist & VIP export
+await req('/api/waitlist', { method: 'POST', body: JSON.stringify({ email: 'parent@example.com', archetype: 'Spatial Inventor' }) });
+const unauthExp = await req('/api/waitlist/export?vip=nope');
+assert.equal(unauthExp.status, 401);
+const exp = await (await req('/api/waitlist/export?vip=FamilyTest2026!')).json();
+assert.equal(exp.emails.length, 1);
+console.log('   ✓ Waitlist capture & VIP export OK');
+
+// SEO & AI Discovery endpoints
+const robots = await (await req('/robots.txt')).text();
+assert.ok(robots.includes('Content-signal: search=yes'));
+const sitemap = await (await req('/sitemap.xml')).text();
+assert.ok(sitemap.includes('/johnson-oconnor-alternative'));
+const llms = await (await req('/llms.txt')).text();
+assert.ok(llms.includes('# Worksample Lab'));
+const seoPage = await req('/johnson-oconnor-alternative');
+assert.equal(seoPage.status, 200);
+assert.ok((await seoPage.text()).includes('Affordable Online Alternative'));
+console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, static pages) OK');
+
+console.log('\nALL QA SMOKE TESTS PASSED!');

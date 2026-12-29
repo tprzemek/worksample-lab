@@ -1,0 +1,48 @@
+name = "worksample-lab"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+
+# Bind your custom domain when ready (keep at top level, before [vars]):
+# routes = [
+#   { pattern = "worksamplelab.com", custom_domain = true },
+#   { pattern = "www.worksamplelab.com", custom_domain = true }
+# ]
+
+# Static site + SEO pages generated automatically by `node ../build.mjs`
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = [
+  "/",
+  "/api/*",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/johnson-oconnor-alternative",
+  "/johnson-oconnor-alternative/",
+  "/youscience-alternative",
+  "/youscience-alternative/",
+  "/highlands-ability-battery-alternative",
+  "/highlands-ability-battery-alternative/",
+  "/aptitude-test-vs-personality-test",
+  "/aptitude-test-vs-personality-test/",
+  "/family-aptitude-test",
+  "/family-aptitude-test/",
+  "/free-paper-folding-test",
+  "/free-paper-folding-test/",
+  "/free-idea-fluency-test",
+  "/free-idea-fluency-test/",
+  "/free-number-series-test",
+  "/free-number-series-test/"
+]
+
+# Single KV namespace for Lifetime Passes, QR Family Sync Rooms, Email Captures, and Anonymized Norm Histograms
+# Create with: npx wrangler kv namespace create STORE
+[[kv_namespaces]]
+binding = "STORE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+PUBLIC_URL = "https://worksamplelab.com"
+GEMINI_MODEL = "gemini-2.5-flash"

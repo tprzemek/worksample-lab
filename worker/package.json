@@ -1,0 +1,16 @@
+{
+  "name": "worksample-lab-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Cloudflare Workers + KV + Stripe + Gemini backend for Worksample Lab",
+  "scripts": {
+    "build": "node ../build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
