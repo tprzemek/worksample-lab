@@ -5,7 +5,7 @@ import { CAREERS_CATALOG } from './src/careers-onet.js';
 import { SEO_PAGES, renderSeoPageHtml } from './src/seo-pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BASE_URL = (process.env.PUBLIC_URL || 'https://worksamplelab.com').replace(/\/+$/, '');
+const BASE_URL = (process.env.PUBLIC_URL || 'https://worksample-lab.tprapps.workers.dev').replace(/\/+$/, '');
 
 const outDir = path.join(__dirname, 'worker', 'public');
 fs.mkdirSync(outDir, { recursive: true });
