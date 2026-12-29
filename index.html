@@ -2346,26 +2346,37 @@
     // =========================================================================
     function renderTestIntro(mod, instructionsHtml, practiceHtml, onBegin) {
       const idx = MODULES.findIndex(m => m.id === mod.id) + 1;
+      const isCore = !mod.optional;
+      const coreNum = CORE_IDS.indexOf(mod.id) + 1;
       const prof = getCurrentProfile();
+      const vis = MODULE_VISUALS[mod.id] || { label: mod.name, cat: mod.cluster, fg: '--primary', bg: '--secondary', blurb: mod.shortDesc, svg: '' };
       app.innerHTML = `
         ${renderHeader()}
         <section class="animate-in max-w-2xl mx-auto space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <button id="btn-back-bench" class="btn-ghost px-2.5 py-1 rounded-lg text-xs">&larr; Test Bench</button>
-            <div class="flex items-center gap-3 text-xs font-mono text-[var(--muted-foreground)]">
-              <span class="flex items-center gap-1.5 text-[var(--foreground)] font-sans font-medium">
+            <button id="btn-back-bench" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-medium">&larr; All Puzzles</button>
+            <div class="flex items-center gap-2.5 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1.5 text-[var(--foreground)] font-medium">
                 <span class="w-2 h-2 rounded-full" style="background: var(${prof.colorVar})"></span>
                 ${esc(prof.name)}
               </span>
               <span>&middot;</span>
-              <span>Worksample ${idx}/${MODULES.length} &middot; ${mod.durationLabel}</span>
+              <span class="font-mono">${isCore ? `Puzzle ${coreNum} of ${CORE_IDS.length}` : 'Optional Bonus'} &middot; ${mod.durationLabel}</span>
             </div>
           </div>
 
-          <div class="card-surface rounded-xl p-6 space-y-5">
-            <div class="space-y-1">
-              <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">${mod.code} &middot; ${mod.worksample}</div>
-              <h2 class="text-xl font-semibold tracking-tight text-[var(--foreground)]">${mod.name}</h2>
+          <div class="card-surface rounded-2xl p-6 space-y-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background: var(${vis.bg}); color: var(${vis.fg})">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${vis.svg}</svg>
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider" style="color: var(${vis.fg})">
+                  ${isCore ? `Puzzle ${coreNum} of ${CORE_IDS.length}` : 'Bonus Puzzle'} &middot; Ready to Start
+                </div>
+                <h1 class="font-display text-2xl font-bold tracking-tight text-[var(--foreground)]">${vis.label}</h1>
+                <div class="text-xs text-[var(--muted-foreground)]">${mod.name} &middot; ${mod.durationLabel}</div>
+              </div>
             </div>
 
             <div class="text-sm text-[var(--foreground)] space-y-2 leading-relaxed">
@@ -2373,15 +2384,15 @@
             </div>
 
             ${practiceHtml ? `
-              <div class="subtle-surface rounded-lg p-4 space-y-2">
-                <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Calibration Example</div>
+              <div class="subtle-surface rounded-xl p-4 space-y-2">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Example</div>
                 ${practiceHtml}
               </div>
             ` : ''}
 
-            <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
-              <span class="text-xs text-[var(--muted-foreground)]">Recording for <strong>${esc(prof.name)}</strong>. Timer starts on Begin.</span>
-              <button id="btn-begin-test" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-medium">Begin Worksample</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
+              <span class="text-xs text-[var(--muted-foreground)]">Timer starts when you click <strong>Start</strong>.</span>
+              <button id="btn-begin-test" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-semibold">Start ${isCore ? `Puzzle ${coreNum}` : 'Bonus Puzzle'} &rarr;</button>
             </div>
           </div>
         </section>
@@ -2402,50 +2413,113 @@
       saveState();
 
       const mod = MODULES.find(m => m.id === modId);
+      const vis = MODULE_VISUALS[modId] || { label: mod.name, cat: mod.cluster, fg: '--primary', bg: '--secondary', blurb: mod.shortDesc, svg: '' };
+      const doneCore = completedCoreCount(prof.scores);
       const nextCore = CORE_IDS.find(id => !prof.scores[id]);
+      const nextMod = nextCore ? MODULES.find(m => m.id === nextCore) : null;
+      const nextVis = nextCore ? (MODULE_VISUALS[nextCore] || { label: nextMod.name, cat: nextMod.cluster, fg: '--primary', bg: '--secondary', blurb: nextMod.shortDesc, svg: '' }) : null;
+      const nextNum = nextCore ? CORE_IDS.indexOf(nextCore) + 1 : null;
       const band = bandOf(clamped);
+
+      const stepPills = CORE_IDS.map((id, i) => {
+        const done = !!prof.scores[id];
+        const isCurrent = id === modId;
+        const bg = isCurrent ? 'var(--success)' : done ? 'var(--primary)' : 'var(--border)';
+        return `<div title="Puzzle ${i + 1}" class="h-1.5 flex-1 rounded-full transition-colors" style="background:${bg}"></div>`;
+      }).join('');
 
       app.innerHTML = `
         ${renderHeader()}
-        <section class="animate-in max-w-2xl mx-auto space-y-5">
-          <div class="card-surface rounded-xl p-6 space-y-5">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Saved to ${esc(prof.name)} &middot; ${mod.code} Complete</div>
-                <h2 class="text-xl font-semibold text-[var(--foreground)] mt-0.5">${mod.name}</h2>
+        <section class="animate-in max-w-2xl mx-auto space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold flex items-center gap-1.5" style="color: var(--success)">
+                <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 1 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4z" clip-rule="evenodd"/></svg>
+                Puzzle Finished &mdash; Results Saved for ${esc(prof.name)}
+              </span>
+              <span class="font-mono text-[var(--muted-foreground)]">${doneCore}/${CORE_IDS.length} core done</span>
+            </div>
+            <div class="flex gap-1">${stepPills}</div>
+          </div>
+
+          <div class="card-surface rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)]" style="background: color-mix(in srgb, var(--success) 8%, var(--card))">
+              <div class="space-y-1">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider" style="color: var(--success)">
+                  Your Performance Summary
+                </div>
+                <h1 class="font-display text-2xl font-bold tracking-tight text-[var(--foreground)]">${vis.label} &mdash; Done!</h1>
+                <div class="text-xs text-[var(--muted-foreground)]">${mod.name}</div>
               </div>
-              <div class="text-right">
-                <div class="text-2xl font-bold font-mono tabular-nums text-[var(--foreground)]">${modId === 'wa' ? (clamped >= 55 ? 'Generalist' : clamped <= 45 ? 'Specialist' : 'Balanced') : clamped}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${modId === 'wa' ? `${clamped}% Generalist Pole` : `${band.label} Band`}</div>
+              <div class="px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-right shrink-0">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Your Score</div>
+                <div class="text-2xl font-extrabold font-mono tabular-nums text-[var(--foreground)] leading-tight">
+                  ${modId === 'wa' ? (clamped >= 55 ? 'Generalist' : clamped <= 45 ? 'Specialist' : 'Balanced') : `${clamped}<span class="text-sm font-medium text-[var(--muted-foreground)]">/99</span>`}
+                </div>
+                <div class="text-[11px] font-semibold" style="color:${band.tone}">${modId === 'wa' ? `${clamped}% Generalist Pole` : `${band.label} Band`}</div>
               </div>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
-                <span>${mod.lowPole}</span>
-                <span>${mod.highPole}</span>
+            <div class="p-6 space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-medium text-[var(--muted-foreground)]">
+                  <span>${mod.lowPole}</span>
+                  <span>${mod.highPole}</span>
+                </div>
+                <div class="h-3 rounded-full progress-track relative">
+                  <div class="h-full rounded-full" style="width:${clamped}%; background:${band.tone}"></div>
+                </div>
               </div>
-              <div class="h-3 rounded-full progress-track relative">
-                <div class="h-full rounded-full" style="width:${clamped}%; background:${band.tone}"></div>
-              </div>
-            </div>
 
-            <div class="subtle-surface rounded-lg p-4 space-y-1.5 text-sm">
-              ${summaryLines.map(l => `<div class="text-[var(--foreground)]">${l}</div>`).join('')}
-            </div>
-
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${mod.whatItMeasures}</p>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
-              <div class="flex items-center gap-2">
-                <button id="btn-to-bench" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">Test Bench</button>
-                <button id="btn-retake" class="btn-ghost px-3 py-2 rounded-lg text-xs">Retake</button>
+              <div class="subtle-surface rounded-xl p-4 space-y-1.5 text-sm">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] pb-0.5">How You Did</div>
+                ${summaryLines.map(l => `<div class="text-[var(--foreground)]">${l}</div>`).join('')}
               </div>
-              <div class="flex items-center gap-2">
-                ${nextCore ? `<button id="btn-next-mod" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">Next: ${MODULES.find(m=>m.id===nextCore).name} &rarr;</button>` : ''}
-                ${!nextCore || completedCoreCount(prof.scores) >= 3 ? `<button id="btn-go-profile" class="${nextCore ? 'btn-secondary' : 'btn-primary'} px-4 py-2 rounded-lg text-xs font-medium">View ${esc(prof.name)}'s Profile</button>` : ''}
-              </div>
+
+              <details class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <summary class="cursor-pointer font-medium hover:text-[var(--foreground)] select-none">What does ${vis.label} measure?</summary>
+                <p class="pt-2">${mod.whatItMeasures}</p>
+              </details>
             </div>
+          </div>
+
+          ${nextCore ? `
+            <div class="showcase-dark rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white/10 text-white">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${nextVis.svg}</svg>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Up Next &middot; Puzzle ${nextNum} of ${CORE_IDS.length} &middot; ${nextMod.durationLabel}</div>
+                  <div class="font-display text-lg font-bold text-white">${nextVis.label}</div>
+                  <div class="text-xs text-slate-300">${nextVis.blurb}</div>
+                </div>
+              </div>
+              <button id="btn-next-mod" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-bold shrink-0 transition-colors">
+                Start Next Puzzle &rarr;
+              </button>
+            </div>
+          ` : `
+            <div class="showcase-dark rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">All ${CORE_IDS.length} Core Puzzles Complete!</div>
+                <div class="font-display text-lg font-bold text-white">${esc(prof.name)}'s Full Aptitude Report is Ready</div>
+                <div class="text-xs text-slate-300">See your radar map, pattern insights, and top O*NET&reg; career matches.</div>
+              </div>
+              <button id="btn-go-profile" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-bold shrink-0 transition-colors">
+                View Full Report &rarr;
+              </button>
+            </div>
+          `}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <div class="flex items-center gap-2">
+              <button id="btn-to-bench" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">&larr; All Puzzles</button>
+              <button id="btn-retake" class="btn-ghost px-3 py-2 rounded-lg text-xs">Retake ${vis.label}</button>
+            </div>
+            ${nextCore && doneCore >= 3 ? `
+              <button id="btn-go-profile" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">View Report So Far (${doneCore}/${CORE_IDS.length}) &rarr;</button>
+            ` : ''}
           </div>
         </section>
       `;
