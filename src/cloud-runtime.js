@@ -136,21 +136,21 @@
     const { bar } = ensurePortalRoot();
     const passLabel = passState.active
       ? (passState.tier === 'vip'
-          ? 'VIP Unlocked'
+          ? 'VIP Pass Active'
           : `${(passState.tier || 'Pass').toUpperCase()} · ${passState.aiCreditsRemaining} AI turns`)
-      : (apiInfo.stripeEnabled ? 'Unlock All 11 Tests ($29+)' : 'Open Beta · Unlock / VIP');
+      : (apiInfo.stripeEnabled ? 'Unlock Full Suite ($29+)' : 'Beta Access · VIP / Pass');
 
     bar.innerHTML = `
       <div class="subtle-surface rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
-          <span class="w-2 h-2 rounded-full" style="background: ${passState.active ? 'var(--success)' : 'var(--primary)'}"></span>
-          <span>${passState.active ? `Active Pass: <strong class="text-[var(--foreground)] font-mono">${escHtml(passState.code || 'VIP')}</strong>` : (apiInfo.stripeEnabled ? '3 Free Worksamples included &middot; One-time Lifetime Unlock' : 'Cloud Sync &amp; AI Ready')}</span>
-          ${activeRoomCode ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-mono text-[var(--foreground)]">Room: ${escHtml(activeRoomCode)}</span>` : ''}
+          <span class="w-2 h-2 rounded-full" style="background: ${passState.active ? 'var(--success)' : 'var(--chart-2)'}"></span>
+          <span>${passState.active ? `Active Pass: <strong class="text-[var(--foreground)] font-mono">${escHtml(passState.code || 'VIP')}</strong>` : (apiInfo.stripeEnabled ? 'Try 3 puzzles free &middot; One-time Lifetime Pass for full results' : 'Open Family Beta &middot; All 11 puzzles unlocked free')}</span>
+          ${activeRoomCode ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-mono text-[var(--foreground)]">Family Room: ${escHtml(activeRoomCode)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">QR Family Sync</button>` : ''}
-          ${apiInfo.managedAI ? `<button id="wl-open-counselor" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">AI Counselor</button>` : ''}
-          <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : 'btn-primary'} px-3 py-1 rounded-lg text-xs font-medium">${passLabel}</button>
+          ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">Family QR Sync</button>` : ''}
+          ${apiInfo.managedAI ? `<button id="wl-open-counselor" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">AI Career Guide</button>` : ''}
+          <button id="wl-open-pass" class="${passState.active || !apiInfo.stripeEnabled ? 'btn-secondary' : 'btn-primary'} px-3 py-1 rounded-lg text-xs font-medium">${passLabel}</button>
         </div>
       </div>
     `;

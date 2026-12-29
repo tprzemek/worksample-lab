@@ -8,6 +8,9 @@
   <meta property="og:title" content="Worksample Lab — Performance-Based Cognitive Aptitude Battery" />
   <meta property="og:description" content="Timed cognitive worksamples (not personality quizzes) to uncover natural aptitudes, career patterns, and family cognitive complementarity." />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     (function(){
@@ -18,51 +21,51 @@
   </script>
   <style>
     :root {
-      --background: #f8f9fb;
-      --content: #f1f3f7;
+      --background: #faf8f5;
+      --content: #f3f0ea;
       --card: #ffffff;
-      --sidebar: #f4f5f8;
-      --border: #dfe3ec;
-      --card-border: #e7ebf2;
-      --foreground: #141824;
-      --muted-foreground: #5c6478;
-      --placeholder: #8a93a6;
-      --primary: #2554c7;
+      --sidebar: #f6f4ef;
+      --border: #e4dfd5;
+      --card-border: #ece8df;
+      --foreground: #181a20;
+      --muted-foreground: #5c616e;
+      --placeholder: #8a8f9c;
+      --primary: #214eb8;
       --primary-foreground: #ffffff;
-      --secondary: #eef1f7;
-      --secondary-foreground: #1e2433;
-      --accent: #2554c7;
-      --link: #2554c7;
+      --secondary: #efece5;
+      --secondary-foreground: #20242f;
+      --accent: #214eb8;
+      --link: #214eb8;
       --success: #15803d;
       --warning: #b45309;
       --error: #dc2626;
-      --chart-1: #2554c7;
-      --chart-2: #0f766e;
+      --chart-1: #214eb8;
+      --chart-2: #0d7468;
       --chart-3: #b45309;
       --chart-4: #be185d;
       --chart-5: #4338ca;
       --chart-6: #0369a1;
     }
     html.dark {
-      --background: #0f1218;
-      --content: #161b24;
-      --card: #1b212c;
-      --sidebar: #141821;
-      --border: #2b3344;
-      --card-border: #252c3b;
-      --foreground: #f1f4f9;
-      --muted-foreground: #9aa4b8;
-      --placeholder: #6e788c;
-      --primary: #5b8af5;
+      --background: #101217;
+      --content: #171a22;
+      --card: #1d212b;
+      --sidebar: #14171f;
+      --border: #2c3242;
+      --card-border: #262c3a;
+      --foreground: #f2f4f8;
+      --muted-foreground: #9ca4b6;
+      --placeholder: #6e7688;
+      --primary: #6390f7;
       --primary-foreground: #0b101d;
-      --secondary: #222938;
-      --secondary-foreground: #e6ebf4;
-      --accent: #5b8af5;
-      --link: #7da4fb;
+      --secondary: #242a38;
+      --secondary-foreground: #e8ecf5;
+      --accent: #6390f7;
+      --link: #7fa6fb;
       --success: #22c55e;
       --warning: #f59e0b;
       --error: #ef4444;
-      --chart-1: #5b8af5;
+      --chart-1: #6390f7;
       --chart-2: #2dd4bf;
       --chart-3: #f59e0b;
       --chart-4: #f472b6;
@@ -70,7 +73,11 @@
       --chart-6: #38bdf8;
     }
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-display {
+      font-family: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+      letter-spacing: -0.02em;
     }
 
     * { box-sizing: border-box; }
@@ -78,7 +85,7 @@
       background: var(--background);
       color: var(--foreground);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       margin: 0;
       padding: 0;
     }
@@ -86,6 +93,10 @@
     .card-surface {
       background: var(--card);
       border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(20, 24, 36, 0.04), 0 10px 28px -18px rgba(20, 24, 36, 0.12);
+    }
+    html.dark .card-surface {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px -18px rgba(0, 0, 0, 0.45);
     }
     .subtle-surface {
       background: var(--content);
@@ -94,9 +105,9 @@
     .btn-primary {
       background: var(--primary);
       color: var(--primary-foreground);
-      transition: opacity 150ms ease, transform 120ms ease;
+      transition: opacity 150ms ease, transform 120ms ease, box-shadow 150ms ease;
     }
-    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.93; box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--primary) 45%, transparent); }
     .btn-primary:active:not(:disabled) { transform: scale(0.99); }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-secondary {
@@ -1038,6 +1049,7 @@
       activeModuleId: null,
       guidedMode: false,
       demoMode: false,
+      demoProfileIndex: 0,
       compareDemoMode: false,
       addFormOpen: false,
       editingProfileId: null,
@@ -1270,7 +1282,7 @@
     ];
 
     function getActiveScores() {
-      if (state.demoMode) return DEMO_FAMILY_PROFILES[0].scores;
+      if (state.demoMode) return DEMO_FAMILY_PROFILES[state.demoProfileIndex || 0].scores;
       return getCurrentScores();
     }
 
@@ -1755,16 +1767,18 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-0.5">
               <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-semibold text-xs tracking-tight">WL</div>
-                <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">Worksample Lab</h1>
+                <button data-nav="home" class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-semibold text-xs tracking-tight hover:opacity-90">WL</button>
+                <div>
+                  <button data-nav="home" class="text-base sm:text-lg font-display font-semibold tracking-tight text-[var(--foreground)] hover:opacity-80 text-left block leading-tight">Worksample Lab</button>
+                  <p class="text-xs text-[var(--muted-foreground)]">Find what comes naturally &mdash; solo or with your whole family</p>
+                </div>
               </div>
-              <p class="text-xs text-[var(--muted-foreground)]">Performance-based cognitive aptitude battery &middot; Multi-examinee family memory</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg subtle-surface">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(${prof.colorVar})"></span>
-                <label for="hdr-profile-select" class="sr-only">Active Examinee</label>
+                <label for="hdr-profile-select" class="sr-only">Active Profile</label>
                 <select id="hdr-profile-select" class="bg-transparent text-xs font-medium text-[var(--foreground)] focus:outline-none cursor-pointer pr-1">
                   ${profileOptions}
                 </select>
@@ -1772,8 +1786,8 @@
               </div>
 
               <nav class="flex items-center gap-1">
-                ${navBtn('home', 'Test Bench', `${doneCount}/${CORE_IDS.length}`)}
-                ${navBtn('profile', 'Profile')}
+                ${navBtn('home', 'Puzzles', `${doneCount}/${CORE_IDS.length}`)}
+                ${navBtn('profile', 'Report')}
                 ${navBtn('compare', 'Family', `${state.profiles.length}`)}
                 <button id="hdr-theme-toggle" title="Toggle light/dark theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]" aria-label="Toggle theme">${document.documentElement.classList.contains('dark') ? '☀' : '☾'}</button>
               </nav>
@@ -1786,17 +1800,39 @@
 
     function renderLegalFooter() {
       return `
-        <footer class="pt-4 mt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-2 leading-relaxed">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-[var(--foreground)]">
-            <span>Worksample Lab &middot; Public Beta</span>
-            <span class="text-[var(--muted-foreground)] font-normal">&middot; Ages 14+ recommended &middot; 100% local browser storage</span>
+        <footer class="pt-6 mt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-5 leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-[var(--card-border)]">
+            <div class="space-y-1.5">
+              <div class="font-semibold text-[var(--foreground)]">Guides &amp; Comparisons</div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+                <a href="/johnson-oconnor-alternative" class="hover:text-[var(--foreground)] hover:underline">In-Person Testing Alternative</a>
+                <a href="/youscience-alternative" class="hover:text-[var(--foreground)] hover:underline">YouScience Alternative</a>
+                <a href="/highlands-ability-battery-alternative" class="hover:text-[var(--foreground)] hover:underline">Highlands Alternative</a>
+                <a href="/aptitude-test-vs-personality-test" class="hover:text-[var(--foreground)] hover:underline">Aptitude vs. Personality Quiz</a>
+                <a href="/family-aptitude-test" class="hover:text-[var(--foreground)] hover:underline">Family Aptitude Guide</a>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-[var(--foreground)]">Free Single-Puzzle Mini-Tests</div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+                <a href="/free-paper-folding-test" class="hover:text-[var(--foreground)] hover:underline">3D Paper Folding (2 min)</a>
+                <a href="/free-idea-fluency-test" class="hover:text-[var(--foreground)] hover:underline">90-Second Idea Fluency</a>
+                <a href="/free-number-series-test" class="hover:text-[var(--foreground)] hover:underline">Number Series (2 min)</a>
+              </div>
+            </div>
           </div>
-          <p>
-            <strong>Research Background &amp; Independence:</strong> Worksample Lab is an independent, original assessment inspired by over a century of published psychometric worksample research (including spatial, inductive, associative, and fluency testing pioneered by researchers such as Alfred Binet, Clark Hull, and Johnson O'Connor). It is <strong>not affiliated with, endorsed by, or derived from proprietary test items or scoring norms</strong> of any third-party foundation or testing organization.
-          </p>
-          <p>
-            <strong>Scope &amp; Beta Norms Notice:</strong> Scores represent a 0&ndash;99 <em>Relative Aptitude Index (Beta)</em> calibrated to task benchmarks rather than clinically normed population percentiles. Designed strictly for personal career discovery, education, and family exploration &mdash; <strong>not</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Occupational exploration references use O*NET&reg; taxonomy terminology (O*NET&reg; is a trademark of USDOL/ETA).
-          </p>
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-[var(--foreground)]">
+              <span>Worksample Lab &middot; Public Beta</span>
+              <span class="text-[var(--muted-foreground)] font-normal">&middot; Ages 14+ recommended &middot; 100% local browser storage</span>
+            </div>
+            <p>
+              <strong>Research Background &amp; Independence:</strong> Worksample Lab is an independent, original assessment inspired by over a century of published psychometric worksample research (including spatial, inductive, associative, and fluency testing pioneered by researchers such as Alfred Binet, Clark Hull, and Johnson O'Connor). It is <strong>not affiliated with, endorsed by, or derived from proprietary test items or scoring norms</strong> of any third-party foundation or testing organization.
+            </p>
+            <p>
+              <strong>Scope &amp; Beta Norms Notice:</strong> Scores represent a 0&ndash;99 <em>Relative Aptitude Index (Beta)</em> calibrated to task benchmarks rather than clinically normed population percentiles. Designed strictly for personal career discovery, education, and family exploration &mdash; <strong>not</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Occupational exploration references use O*NET&reg; taxonomy terminology (O*NET&reg; is a trademark of USDOL/ETA).
+            </p>
+          </div>
         </footer>
       `;
     }
@@ -1861,7 +1897,7 @@
     }
 
     // =========================================================================
-    // 7. HOME VIEW — LABORATORY TEST BENCH
+    // 7. HOME VIEW — PERSONAL WELCOME, LIVE SAMPLE REPORT & TEST BENCH
     // =========================================================================
     function renderHome() {
       const prof = getCurrentProfile();
@@ -1870,6 +1906,43 @@
       const pct = Math.round((doneCore / CORE_IDS.length) * 100);
       const nextTodo = CORE_IDS.find(id => !scores[id]) || CORE_IDS[0];
       const isEditingActive = state.editingProfileId === prof.id;
+      const isDefaultName = /^Person 1$/i.test((prof.name || '').trim());
+
+      // Live interactive Sample Report preview data
+      const sampleIdx = state.demoProfileIndex || 0;
+      const sampleProf = DEMO_FAMILY_PROFILES[sampleIdx] || DEMO_FAMILY_PROFILES[0];
+      const sampleCareers = scoreCareers(sampleProf.scores).slice(0, 3);
+      const sampleInsights = generatePatternInsights(sampleProf.scores);
+      const sampleTopTraits = MODULES
+        .filter(m => m.id !== 'wa' && !m.optional && sampleProf.scores[m.id])
+        .map(m => ({ name: m.name, code: m.code, score: sampleProf.scores[m.id].score }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+      const sampleTabsHtml = DEMO_FAMILY_PROFILES.map((d, i) => {
+        const active = i === sampleIdx;
+        return `
+          <button data-home-sample="${i}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
+            active
+              ? 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-sm'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background: var(${d.colorVar})"></span>
+            <span>${esc(d.name)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const heroHeadline = doneCore >= CORE_IDS.length
+        ? `${esc(prof.name)}'s aptitude map is ready.`
+        : doneCore > 0
+          ? `Welcome back, ${esc(prof.name)}.`
+          : isDefaultName
+            ? `Discover what your mind does effortlessly.`
+            : `Ready when you are, ${esc(prof.name)}.`;
+
+      const heroSubcopy = doneCore > 0
+        ? `You've finished ${doneCore} of ${CORE_IDS.length} short puzzles. Pick up right where you left off, or jump into your report anytime to see your emerging pattern.`
+        : `Personality quizzes only echo how you describe yourself today. Here, you'll play 10 short, puzzle-like challenges (~15 min total) that reveal how you naturally think — whether you build in 3D, spot hidden patterns, spark fresh ideas, or organize complex systems.`;
 
       const familyPills = state.profiles.map(p => {
         const cnt = completedCoreCount(p.scores);
@@ -1908,7 +1981,7 @@
             <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
               <span class="text-xs text-[var(--muted-foreground)]">${m.worksample}</span>
               <button data-start-mod="${m.id}" class="text-xs font-medium px-3 py-1.5 rounded-lg ${res ? 'btn-secondary' : 'btn-primary'}">
-                ${res ? 'Retake' : 'Start'}
+                ${res ? 'Retake' : 'Try Puzzle'}
               </button>
             </div>
           </div>
@@ -1917,79 +1990,189 @@
 
       app.innerHTML = `
         ${renderHeader()}
-        <section class="animate-in space-y-6">
-          <div class="subtle-surface rounded-xl p-4 space-y-3">
+        <section class="animate-in space-y-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 space-y-5 pt-1 sm:pt-3">
+              <div class="space-y-3">
+                <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.14] text-[var(--foreground)]">
+                  ${heroHeadline}
+                </h1>
+                <p class="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-relaxed">
+                  ${heroSubcopy}
+                </p>
+              </div>
+
+              ${isDefaultName && doneCore === 0 ? `
+                <form id="home-quickstart-form" class="card-surface rounded-2xl p-4 space-y-3">
+                  <label for="home-quickstart-name" class="block text-xs font-medium text-[var(--foreground)]">
+                    Make it yours — what should we call you? <span class="font-normal text-[var(--muted-foreground)]">(optional, stays on this device)</span>
+                  </label>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="home-quickstart-name" type="text" maxlength="40" placeholder="Your first name (e.g., Sam, Maya, Dad)"
+                      class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+                    <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shrink-0">
+                      Start Puzzle 1 &rarr;
+                    </button>
+                  </div>
+                </form>
+              ` : `
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button id="btn-guided" class="btn-primary px-5 py-3 rounded-xl text-sm font-semibold">
+                    ${doneCore === 0 ? 'Start Puzzle 1 &rarr;' : doneCore < CORE_IDS.length ? `Continue Puzzle ${doneCore + 1} of ${CORE_IDS.length} &rarr;` : `Open ${esc(prof.name)}'s Full Report &rarr;`}
+                  </button>
+                  ${doneCore >= 3 && doneCore < CORE_IDS.length ? `
+                    <button id="btn-open-own-report" class="btn-secondary px-4 py-3 rounded-xl text-sm font-medium">
+                      View Report So Far
+                    </button>
+                  ` : ''}
+                  <button id="btn-hero-add-fam" class="btn-secondary px-4 py-3 rounded-xl text-sm font-medium">
+                    + Add Family Member
+                  </button>
+                </div>
+              `}
+
+              <div class="grid grid-cols-3 gap-3 pt-1 border-t border-[var(--card-border)]">
+                <div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">~15 min</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">10 short puzzles, pause anytime</div>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">Whole family</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Ages 14+ &middot; compare side by side</div>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">Zero signup</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Saved privately in your browser</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="card-surface rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Live Sample Report</div>
+                    <div class="text-sm font-semibold text-[var(--foreground)]">${esc(sampleProf.name)} &mdash; ${esc(sampleProf.note)}</div>
+                  </div>
+                  <div class="flex items-center gap-1 p-1 rounded-xl subtle-surface">
+                    ${sampleTabsHtml}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-5">
+                    ${renderRadarSVG(sampleProf.scores, sampleProf.colorVar)}
+                  </div>
+                  <div class="sm:col-span-7 space-y-3">
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Top Natural Strengths</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${sampleTopTraits.map(t => `
+                          <span class="chip px-2 py-0.5 rounded-md text-xs font-medium">${esc(t.name)} <span class="font-mono opacity-80">${t.score}</span></span>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Top Matched Paths (O*NET&reg;)</div>
+                      <div class="space-y-1.5">
+                        ${sampleCareers.map(c => `
+                          <div class="subtle-surface rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0">
+                              <div class="font-medium text-[var(--foreground)] truncate">${esc(c.title)}</div>
+                              ${c.salary ? `<div class="text-[11px] text-[var(--muted-foreground)]">${esc(c.salary)}</div>` : ''}
+                            </div>
+                            <span class="font-mono tabular-nums font-semibold text-[var(--foreground)] shrink-0">${c.matchPct}%</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                ${sampleInsights[0] ? `
+                  <div class="subtle-surface rounded-xl px-3.5 py-2.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                    <strong class="text-[var(--foreground)]">${esc(sampleInsights[0].title)}:</strong> ${esc(sampleInsights[0].body)}
+                  </div>
+                ` : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
+                  <button id="btn-open-sample-full" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold">
+                    Explore ${esc(sampleProf.name)}'s Full Report &rarr;
+                  </button>
+                  <button id="btn-open-family-demo" class="btn-ghost px-3 py-2 rounded-lg text-xs font-medium">
+                    Compare All 3 Family Profiles &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtle-surface rounded-2xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="w-2.5 h-2.5 rounded-full" style="background: var(${prof.colorVar})"></span>
-                <span class="text-[var(--muted-foreground)]">Currently testing as:</span>
+                <span class="text-[var(--muted-foreground)]">Active profile:</span>
                 <strong class="text-[var(--foreground)] text-sm">${esc(prof.name)}</strong>
                 ${prof.note ? `<span class="text-[var(--muted-foreground)]">(${esc(prof.note)})</span>` : ''}
-                <button id="btn-inline-rename" class="btn-ghost px-2 py-0.5 rounded text-xs underline">Rename</button>
+                <button id="btn-inline-rename" class="btn-ghost px-2 py-0.5 rounded text-xs underline">Edit name</button>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <button id="btn-bench-add" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">+ Add Family Member</button>
-                ${state.profiles.length >= 2 ? `<button id="btn-go-family" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">Compare Family &rarr;</button>` : ''}
+                ${state.profiles.length >= 2 ? `<button id="btn-go-family" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">Compare Family (${state.profiles.length}) &rarr;</button>` : ''}
               </div>
             </div>
 
             ${isEditingActive ? `
               <form id="bench-rename-form" class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
-                <input id="bench-rename-name" type="text" required maxlength="40" value="${esc(prof.name)}" placeholder="Name"
+                <input id="bench-rename-name" type="text" required maxlength="40" value="${esc(prof.name)}" placeholder="First name"
                   class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
-                <input id="bench-rename-note" type="text" maxlength="60" value="${esc(prof.note)}" placeholder="Note (e.g., Dad, Age 16)"
+                <input id="bench-rename-note" type="text" maxlength="60" value="${esc(prof.note)}" placeholder="Role or note (e.g., Mom, Age 16)"
                   class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
                 <button type="submit" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">Save</button>
                 <button type="button" id="bench-rename-cancel" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs">Cancel</button>
               </form>
-            ` : `
+            ` : state.profiles.length > 1 ? `
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 ${familyPills}
               </div>
-            `}
-          </div>
-
-          <div class="card-surface rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div class="space-y-2 max-w-2xl">
-              <h2 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Discover what comes naturally to ${esc(prof.name)}</h2>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                Instead of asking self-report personality questions, Worksample Lab measures how you actually solve timed, puzzle-like <strong>worksamples</strong> across spatial, reasoning, fluency, perceptual, memory, and associative channels. There are no "good" or "bad" scores — your pattern of peaks and opposite poles reveals where work feels effortless.
+            ` : `
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Testing with a partner, teen, or parent? Add everyone's name here — or scan a QR room code above — to see how your minds complement each other.
               </p>
-              <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
-                <span>10 core worksamples (~15 min)</span>
-                <span>&middot;</span>
-                <span>1 optional audio test</span>
-                <span>&middot;</span>
-                <span>Saved privately in this browser</span>
+            `}
+
+            ${doneCore > 0 ? `
+              <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium text-[var(--foreground)]">${esc(prof.name)}'s Progress</span>
+                  <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${doneCore} / ${CORE_IDS.length} puzzles (${pct}%)</span>
+                </div>
+                <div class="h-2 rounded-full progress-track">
+                  <div class="h-full rounded-full progress-fill" style="width:${pct}%"></div>
+                </div>
               </div>
-            </div>
-            <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0 min-w-[205px]">
-              <button id="btn-guided" class="btn-primary px-4 py-2.5 rounded-lg text-sm font-medium text-center">
-                ${doneCore === 0 ? 'Start Guided Battery' : doneCore < CORE_IDS.length ? `Continue Battery (${doneCore}/${CORE_IDS.length})` : `View ${esc(prof.name)}'s Profile`}
-              </button>
-              <button id="btn-preview-demo" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium text-center">
-                ${doneCore >= 3 ? `Open ${esc(prof.name)}'s Profile` : 'Preview Sample Report'}
-              </button>
-            </div>
+            ` : ''}
           </div>
 
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[var(--foreground)]">${esc(prof.name)}'s Core Battery Progress</span>
-              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${doneCore} / ${CORE_IDS.length} completed (${pct}%)</span>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 class="font-display text-xl font-semibold tracking-tight text-[var(--foreground)]">The 10-Puzzle Suite</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Follow the guided sequence for the smoothest pace, or jump straight into any puzzle that sparks your curiosity.</p>
+              </div>
+              <button id="btn-bench-guided" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-medium">
+                ${doneCore === 0 ? 'Play Guided Order &rarr;' : doneCore < CORE_IDS.length ? `Resume Next Puzzle &rarr;` : `Open ${esc(prof.name)}'s Report &rarr;`}
+              </button>
             </div>
-            <div class="h-2 rounded-full progress-track">
-              <div class="h-full rounded-full progress-fill" style="width:${pct}%"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${moduleCards}
             </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${moduleCards}
           </div>
 
           <div class="subtle-surface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
             <p>
-              <strong class="text-[var(--foreground)]">Family memory tip:</strong> All profiles auto-save locally in this browser. Visit the <strong>Family</strong> tab anytime to back up everyone's profiles to a single JSON file, import results taken on another device, or compare aptitudes side by side.
+              <strong class="text-[var(--foreground)]">Private by design:</strong> Every profile saves automatically in this browser with no account required. Open the <strong>Family</strong> tab anytime to export a JSON backup or compare everyone side by side.
             </p>
             ${doneCore > 0 || scores.aud ? `<button id="btn-reset-all" class="btn-ghost px-3 py-1.5 rounded-lg text-xs shrink-0 border border-[var(--border)]">Reset ${esc(prof.name)}'s Scores</button>` : ''}
           </div>
@@ -1999,16 +2182,55 @@
 
       bindHeaderNav();
 
+      const qsForm = document.getElementById('home-quickstart-form');
+      if (qsForm) {
+        qsForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const entered = (document.getElementById('home-quickstart-name')?.value || '').trim();
+          if (entered) {
+            prof.name = entered.slice(0, 40);
+            saveState();
+          }
+          navigate('test', nextTodo, true);
+        });
+      }
+
+      app.querySelectorAll('[data-home-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.demoProfileIndex = Number(btn.getAttribute('data-home-sample')) || 0;
+          renderHome();
+        });
+      });
+
+      const openSampleFull = document.getElementById('btn-open-sample-full');
+      if (openSampleFull) {
+        openSampleFull.addEventListener('click', () => {
+          state.demoMode = true;
+          navigate('profile');
+        });
+      }
+
+      const openFamilyDemo = document.getElementById('btn-open-family-demo');
+      if (openFamilyDemo) {
+        openFamilyDemo.addEventListener('click', () => {
+          state.compareDemoMode = true;
+          navigate('compare');
+        });
+      }
+
       app.querySelectorAll('[data-pill-switch]').forEach(btn => {
         btn.addEventListener('click', () => switchProfile(btn.getAttribute('data-pill-switch')));
       });
 
-      document.getElementById('btn-bench-add').addEventListener('click', () => {
+      const openAddDrawer = () => {
         state.addFormOpen = true;
         render();
         const inp = document.getElementById('hdr-new-name');
         if (inp) inp.focus();
-      });
+      };
+      document.getElementById('btn-bench-add').addEventListener('click', openAddDrawer);
+      const heroAdd = document.getElementById('btn-hero-add-fam');
+      if (heroAdd) heroAdd.addEventListener('click', openAddDrawer);
 
       const goFam = document.getElementById('btn-go-family');
       if (goFam) goFam.addEventListener('click', () => navigate('compare'));
@@ -2036,19 +2258,26 @@
         });
       }
 
-      document.getElementById('btn-guided').addEventListener('click', () => {
+      const runGuided = () => {
         if (doneCore >= CORE_IDS.length) {
           state.demoMode = false;
           navigate('profile');
         } else {
           navigate('test', nextTodo, true);
         }
-      });
+      };
+      const btnGuided = document.getElementById('btn-guided');
+      if (btnGuided) btnGuided.addEventListener('click', runGuided);
+      const btnBenchGuided = document.getElementById('btn-bench-guided');
+      if (btnBenchGuided) btnBenchGuided.addEventListener('click', runGuided);
 
-      document.getElementById('btn-preview-demo').addEventListener('click', () => {
-        state.demoMode = doneCore < 3;
-        navigate('profile');
-      });
+      const btnOwnReport = document.getElementById('btn-open-own-report');
+      if (btnOwnReport) {
+        btnOwnReport.addEventListener('click', () => {
+          state.demoMode = false;
+          navigate('profile');
+        });
+      }
 
       app.querySelectorAll('[data-start-mod]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3668,7 +3897,8 @@
       return insights;
     }
 
-    function renderRadarSVG(scores) {
+    function renderRadarSVG(scores, colorVar = '--chart-1') {
+      const tone = `var(${colorVar || '--chart-1'})`;
       const axes = [
         { label: '3D Spatial', val: scores.sv?.score ?? 50, has: !!scores.sv },
         { label: 'Diagnostic', val: scores.ir?.score ?? 50, has: !!scores.ir },
@@ -3711,14 +3941,14 @@
         if (!ax.has) return '';
         const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
         const r = (ax.val / 100) * R;
-        return `<circle cx="${(cx + Math.cos(a)*r).toFixed(1)}" cy="${(cy + Math.sin(a)*r).toFixed(1)}" r="3.8" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.5" />`;
+        return `<circle cx="${(cx + Math.cos(a)*r).toFixed(1)}" cy="${(cy + Math.sin(a)*r).toFixed(1)}" r="3.8" fill="${tone}" stroke="var(--card)" stroke-width="1.5" />`;
       }).join('');
 
       return `
         <svg viewBox="0 0 290 270" class="w-full max-w-[290px] mx-auto">
           ${rings}
           ${spokes}
-          <polygon points="${polyPts}" fill="color-mix(in srgb, var(--chart-1) 24%, transparent)" stroke="var(--chart-1)" stroke-width="2" />
+          <polygon points="${polyPts}" fill="color-mix(in srgb, ${tone} 24%, transparent)" stroke="${tone}" stroke-width="2" />
           ${dots}
         </svg>
       `;
@@ -3797,11 +4027,23 @@
     }
 
     function renderProfile() {
-      const prof = state.demoMode ? DEMO_FAMILY_PROFILES[0] : getCurrentProfile();
+      const sampleIdx = state.demoProfileIndex || 0;
+      const prof = state.demoMode ? (DEMO_FAMILY_PROFILES[sampleIdx] || DEMO_FAMILY_PROFILES[0]) : getCurrentProfile();
       const scores = getActiveScores();
       const doneCore = completedCoreCount(scores);
       const rankedCareers = scoreCareers(scores);
       const insights = generatePatternInsights(scores);
+
+      const demoSwitcherHtml = DEMO_FAMILY_PROFILES.map((d, i) => `
+        <button data-profile-demo-pick="${i}" class="px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 ${
+          i === sampleIdx
+            ? 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-sm'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }">
+          <span class="w-2 h-2 rounded-full" style="background: var(${d.colorVar})"></span>
+          <span>${esc(d.name)}</span>
+        </button>
+      `).join('');
 
       const barsHtml = MODULES.map(m => {
         const entry = scores[m.id];
@@ -3841,10 +4083,10 @@
         <div class="subtle-surface rounded-xl p-4 space-y-2">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <div class="text-xs text-[var(--muted-foreground)]">${esc(c.domain)}${c.salary ? ` &middot; <strong class="text-[var(--foreground)]">${esc(c.salary)}</strong>` : ''}${c.outlook ? ` &middot; ${esc(c.outlook)}` : ''}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${esc(c.domain)}${c.salary ? ` &middot; <span class="font-medium text-[var(--foreground)]">${esc(c.salary)}</span>` : ''}</div>
               <h4 class="text-sm font-semibold text-[var(--foreground)]">${idx + 1}. ${esc(c.title)}</h4>
             </div>
-            <span class="font-mono tabular-nums text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${c.matchPct}% fit</span>
+            <span class="font-mono tabular-nums text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0">${c.matchPct}% fit</span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(c.summary)}</p>
           ${c.hits.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${c.hits.map(h => `<span class="chip px-2 py-0.5 rounded text-xs">${esc(h)}</span>`).join('')}</div>` : ''}
@@ -3858,18 +4100,23 @@
         <section class="animate-in space-y-6">
           ${state.demoMode ? `
             <div class="subtle-surface rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-[var(--primary)]">
-              <div class="text-xs text-[var(--foreground)]">
-                <strong>Viewing Sample Profile ("Alex — Spatial Inventor").</strong> Complete worksamples under your own profile to generate your personal aptitude pattern.
+              <div class="space-y-1">
+                <div class="text-xs text-[var(--foreground)]">
+                  <strong>Viewing Sample Report ("${esc(prof.name)} — ${esc(prof.note)}").</strong> Switch sample personas or complete puzzles under your own profile.
+                </div>
+                <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                  ${demoSwitcherHtml}
+                </div>
               </div>
-              <button id="btn-exit-demo" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">Return to ${esc(getCurrentProfile().name)}</button>
+              <button id="btn-exit-demo" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium shrink-0">Back to ${esc(getCurrentProfile().name)}</button>
             </div>
           ` : doneCore === 0 ? `
             <div class="card-surface rounded-xl p-6 text-center space-y-3">
-              <h2 class="text-base font-semibold text-[var(--foreground)]">No worksamples completed yet for ${esc(prof.name)}</h2>
-              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Complete at least 3 worksamples to begin generating ${esc(prof.name)}'s aptitude pattern, switch to another family member above, or inspect a sample report.</p>
+              <h2 class="font-display text-lg font-semibold text-[var(--foreground)]">No puzzles completed yet for ${esc(prof.name)}</h2>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">Complete at least 3 puzzles to begin building ${esc(prof.name)}'s personal aptitude report, switch to another family member above, or explore a full sample report.</p>
               <div class="flex justify-center gap-2.5 pt-1">
-                <button id="btn-start-first" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">Start ${esc(prof.name)}'s Battery</button>
-                <button id="btn-load-demo" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">Preview Sample Report</button>
+                <button id="btn-start-first" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium">Start ${esc(prof.name)}'s Puzzles</button>
+                <button id="btn-load-demo" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">Explore Sample Report</button>
               </div>
             </div>
           ` : ''}
@@ -3879,12 +4126,12 @@
               <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
                   <span class="w-3 h-3 rounded-full" style="background: var(${prof.colorVar})"></span>
-                  <h2 class="text-lg font-semibold tracking-tight text-[var(--foreground)]">${esc(prof.name)}'s Aptitude Pattern Synthesis</h2>
+                  <h1 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">${esc(prof.name)}'s Aptitude Pattern Report</h1>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)]">${prof.note ? `${esc(prof.note)} &middot; ` : ''}Based on ${doneCore} of ${CORE_IDS.length} core worksamples${scores.aud ? ' + Auditory' : ''}${scores.vocab ? ` &middot; Vocabulary Multiplier: ${scores.vocab.score}` : ''}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">${prof.note ? `${esc(prof.note)} &middot; ` : ''}Based on ${doneCore} of ${CORE_IDS.length} core puzzles${scores.aud ? ' + Auditory' : ''}${scores.vocab ? ` &middot; Vocabulary Multiplier: ${scores.vocab.score}` : ''}</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-copy-md" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-medium">Copy Profile Dossier (Markdown)</button>
+                <button id="btn-copy-md" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-medium">Copy Report (Markdown)</button>
                 <button id="btn-dl-json" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">Export ${esc(prof.name)} JSON</button>
                 ${!state.demoMode && doneCore < CORE_IDS.length ? `<button id="btn-finish-rest" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium">Finish Remaining (${CORE_IDS.length - doneCore})</button>` : ''}
               </div>
@@ -3902,7 +4149,7 @@
               <div class="space-y-5">
                 <div class="card-surface rounded-xl p-5 space-y-2">
                   <h3 class="text-sm font-semibold text-[var(--foreground)]">Aptitude Constellation</h3>
-                  ${renderRadarSVG(scores)}
+                  ${renderRadarSVG(scores, prof.colorVar)}
                 </div>
 
                 <div class="card-surface rounded-xl p-5 space-y-2">
@@ -3942,6 +4189,13 @@
       `;
 
       bindHeaderNav();
+
+      app.querySelectorAll('[data-profile-demo-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.demoProfileIndex = Number(btn.getAttribute('data-profile-demo-pick')) || 0;
+          renderProfile();
+        });
+      });
 
       const exitDemo = document.getElementById('btn-exit-demo');
       if (exitDemo) exitDemo.addEventListener('click', () => { state.demoMode = false; navigate('home'); });
@@ -5052,21 +5306,21 @@ if (typeof module !== 'undefined') module.exports = QR;
     const { bar } = ensurePortalRoot();
     const passLabel = passState.active
       ? (passState.tier === 'vip'
-          ? 'VIP Unlocked'
+          ? 'VIP Pass Active'
           : `${(passState.tier || 'Pass').toUpperCase()} · ${passState.aiCreditsRemaining} AI turns`)
-      : (apiInfo.stripeEnabled ? 'Unlock All 11 Tests ($29+)' : 'Open Beta · Unlock / VIP');
+      : (apiInfo.stripeEnabled ? 'Unlock Full Suite ($29+)' : 'Beta Access · VIP / Pass');
 
     bar.innerHTML = `
       <div class="subtle-surface rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
-          <span class="w-2 h-2 rounded-full" style="background: ${passState.active ? 'var(--success)' : 'var(--primary)'}"></span>
-          <span>${passState.active ? `Active Pass: <strong class="text-[var(--foreground)] font-mono">${escHtml(passState.code || 'VIP')}</strong>` : (apiInfo.stripeEnabled ? '3 Free Worksamples included &middot; One-time Lifetime Unlock' : 'Cloud Sync &amp; AI Ready')}</span>
-          ${activeRoomCode ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-mono text-[var(--foreground)]">Room: ${escHtml(activeRoomCode)}</span>` : ''}
+          <span class="w-2 h-2 rounded-full" style="background: ${passState.active ? 'var(--success)' : 'var(--chart-2)'}"></span>
+          <span>${passState.active ? `Active Pass: <strong class="text-[var(--foreground)] font-mono">${escHtml(passState.code || 'VIP')}</strong>` : (apiInfo.stripeEnabled ? 'Try 3 puzzles free &middot; One-time Lifetime Pass for full results' : 'Open Family Beta &middot; All 11 puzzles unlocked free')}</span>
+          ${activeRoomCode ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-mono text-[var(--foreground)]">Family Room: ${escHtml(activeRoomCode)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">QR Family Sync</button>` : ''}
-          ${apiInfo.managedAI ? `<button id="wl-open-counselor" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">AI Counselor</button>` : ''}
-          <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : 'btn-primary'} px-3 py-1 rounded-lg text-xs font-medium">${passLabel}</button>
+          ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">Family QR Sync</button>` : ''}
+          ${apiInfo.managedAI ? `<button id="wl-open-counselor" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">AI Career Guide</button>` : ''}
+          <button id="wl-open-pass" class="${passState.active || !apiInfo.stripeEnabled ? 'btn-secondary' : 'btn-primary'} px-3 py-1 rounded-lg text-xs font-medium">${passLabel}</button>
         </div>
       </div>
     `;

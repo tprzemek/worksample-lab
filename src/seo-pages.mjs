@@ -226,53 +226,64 @@ export function renderSeoPageHtml(page, baseUrl) {
   <meta property="og:description" content="${page.description}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif; }
+    .font-display { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+  </style>
   ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>` : ''}
 </head>
-<body class="bg-[#f8f9fb] text-[#141824] dark:bg-[#0f1218] dark:text-[#f1f4f9] antialiased font-sans">
+<body class="bg-[#faf8f5] text-[#181a20] dark:bg-[#101217] dark:text-[#f2f4f8] antialiased">
   <div class="max-w-3xl mx-auto px-5 py-8 space-y-8">
-    <header class="flex items-center justify-between pb-4 border-b border-[#dfe3ec] dark:border-[#2b3344]">
-      <a href="/" class="flex items-center gap-2.5 font-semibold text-base">
-        <span class="w-7 h-7 rounded-md bg-[#2554c7] text-white flex items-center justify-center text-xs">WL</span>
+    <header class="flex items-center justify-between pb-4 border-b border-[#e4dfd5] dark:border-[#2c3242]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-base">
+        <span class="w-8 h-8 rounded-lg bg-[#214eb8] text-white flex items-center justify-center text-xs font-sans">WL</span>
         <span>Worksample Lab</span>
       </a>
-      <a href="${page.ctaHref}" class="px-3.5 py-1.5 rounded-lg bg-[#2554c7] text-white text-xs font-medium hover:opacity-90">Start Free Test</a>
+      <a href="${page.ctaHref}" class="px-3.5 py-2 rounded-lg bg-[#214eb8] text-white text-xs font-semibold hover:opacity-90">Try Free Puzzles &rarr;</a>
     </header>
 
     <main class="space-y-6">
       <div class="space-y-3">
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">${page.h1}</h1>
-        <p class="text-base text-[#5c6478] dark:text-[#9aa4b8]">${page.subtitle}</p>
-        <div class="pt-2">
-          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-xl bg-[#2554c7] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
+        <h1 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight">${page.h1}</h1>
+        <p class="text-base text-[#5c616e] dark:text-[#9ca4b6] leading-relaxed">${page.subtitle}</p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-xl bg-[#214eb8] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
+          <a href="/" class="inline-block px-4 py-3 rounded-xl bg-[#efece5] dark:bg-[#242a38] text-[#181a20] dark:text-[#f2f4f8] text-xs font-medium hover:opacity-90">See Live Sample Report</a>
         </div>
       </div>
 
       ${tableHtml}
 
-      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#252c3b] dark:text-[#d7deec]">
+      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#252a36] dark:text-[#d7deec]">
         ${page.bodyHtml}
       </article>
 
       ${faqHtml}
 
-      <section class="rounded-xl p-6 bg-white dark:bg-[#1b212c] border border-[#dfe3ec] dark:border-[#2b3344] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section class="rounded-2xl p-6 bg-white dark:bg-[#1d212b] border border-[#e4dfd5] dark:border-[#2c3242] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-base font-semibold">Ready to discover your natural aptitude pattern?</h2>
-          <p class="text-xs text-[#5c6478] dark:text-[#9aa4b8] mt-1">Try 3 timed worksamples free with zero signup. Solo Lifetime $29 · Family Pack (up to 6) $49.</p>
+          <h2 class="font-display text-lg font-semibold">Ready to see how your mind works?</h2>
+          <p class="text-xs text-[#5c616e] dark:text-[#9ca4b6] mt-1">10 short timed puzzles (~15 min), zero signup, saved privately in your browser. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
         </div>
-        <a href="${page.ctaHref}" class="px-4 py-2.5 rounded-lg bg-[#2554c7] text-white text-xs font-semibold shrink-0 hover:opacity-90">${page.ctaLabel}</a>
+        <a href="${page.ctaHref}" class="px-4 py-2.5 rounded-xl bg-[#214eb8] text-white text-xs font-semibold shrink-0 hover:opacity-90">${page.ctaLabel}</a>
       </section>
     </main>
 
-    <footer class="pt-6 border-t border-[#dfe3ec] dark:border-[#2b3344] text-xs text-[#5c6478] dark:text-[#9aa4b8] space-y-2">
-      <div class="flex flex-wrap gap-3">
-        <a href="/" class="hover:underline">Test Bench</a>
+    <footer class="pt-6 border-t border-[#e4dfd5] dark:border-[#2c3242] text-xs text-[#5c616e] dark:text-[#9ca4b6] space-y-3">
+      <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+        <a href="/" class="font-medium text-[#181a20] dark:text-[#f2f4f8] hover:underline">Home &amp; Sample Report</a>
         <a href="/johnson-oconnor-alternative" class="hover:underline">In-Person Alternative</a>
         <a href="/youscience-alternative" class="hover:underline">YouScience Alternative</a>
+        <a href="/highlands-ability-battery-alternative" class="hover:underline">Highlands Alternative</a>
+        <a href="/aptitude-test-vs-personality-test" class="hover:underline">Aptitude vs. Personality</a>
         <a href="/family-aptitude-test" class="hover:underline">Family Aptitude Test</a>
         <a href="/free-paper-folding-test" class="hover:underline">Free Paper Folding Test</a>
         <a href="/free-idea-fluency-test" class="hover:underline">Free Idea Fluency Test</a>
+        <a href="/free-number-series-test" class="hover:underline">Free Number Series Test</a>
       </div>
       <p>Worksample Lab is an independent, original cognitive worksample battery for personal career discovery and education (ages 14+; not for employment screening). O*NET&reg; is a trademark of USDOL/ETA.</p>
     </footer>
