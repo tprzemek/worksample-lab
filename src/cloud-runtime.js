@@ -161,11 +161,16 @@
 
   function decorateLockedButtons() {
     if (!apiInfo.stripeEnabled || passState.active) return;
-    document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(btn => {
-      const modId = btn.getAttribute('data-start-mod') || btn.getAttribute('data-jump-mod');
-      if (isModuleLocked(modId) && !btn.dataset.wlLocked) {
-        btn.dataset.wlLocked = '1';
-        btn.textContent = 'Unlock';
+    document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(el => {
+      const modId = el.getAttribute('data-start-mod') || el.getAttribute('data-jump-mod');
+      if (isModuleLocked(modId) && !el.dataset.wlLocked) {
+        el.dataset.wlLocked = '1';
+        const cta = el.querySelector('[data-mod-cta]');
+        if (cta) {
+          cta.textContent = 'Unlock';
+        } else if (el.tagName === 'BUTTON') {
+          el.textContent = 'Unlock';
+        }
       }
     });
   }

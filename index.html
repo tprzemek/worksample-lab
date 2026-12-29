@@ -1091,6 +1091,7 @@
       guidedMode: false,
       demoMode: false,
       demoProfileIndex: 0,
+      homeShowcaseTab: 'auto', // 'auto' | 'self' | 'demo'
       compareDemoMode: false,
       addFormOpen: false,
       editingProfileId: null,
@@ -1937,68 +1938,227 @@
     }
 
     // =========================================================================
-    // 7. HOME VIEW — VISUAL-FIRST HERO, LIVE SAMPLE SHOWCASE & PUZZLE GRID
+    // 7. HOME VIEW — DYNAMIC LIVE HERO, AUTO-LIVE REPORT & ILLUSTRATED TILES
     // =========================================================================
     const MODULE_VISUALS = {
-      sv:  { label: 'Paper Folding',  cat: 'Spatial', fg: '--cat-spatial', bg: '--cat-spatial-bg', blurb: 'Unfold paper & predict hole punches.',    svg: '<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><circle cx="10" cy="14" r="1.5" fill="currentColor" stroke="none"/>' },
-      ir:  { label: 'Concept Links',  cat: 'Logic',   fg: '--cat-logic',   bg: '--cat-logic-bg',   blurb: 'Find the hidden thread linking 3 words.', svg: '<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8l3 7M16 8l-3 7M8.2 7h7.6"/>' },
-      ar:  { label: 'Logic Order',    cat: 'Logic',   fg: '--cat-logic',   bg: '--cat-logic-bg',   blurb: 'Sort clues into one exact sequence.',     svg: '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="1.8"/><circle cx="15" cy="18" r="1.8"/>' },
-      id:  { label: 'Idea Sprint',    cat: 'Ideas',   fg: '--cat-ideas',   bg: '--cat-ideas-bg',   blurb: 'Rapid-fire ideas in a 90s burst.',        svg: '<path d="M12 3v3M12 18v3M4.9 6.5l2.3 1.7M16.8 15.8l2.3 1.7M4.9 17.5l2.3-1.7M16.8 8.2l2.3-1.7"/><circle cx="12" cy="12" r="3"/>' },
-      gr:  { label: 'Symbol Speed',   cat: 'Speed',   fg: '--cat-speed',   bg: '--cat-speed-bg',   blurb: 'Spot matching number pairs fast.',        svg: '<path d="M13 3L5 14h6l-1 7 9-11h-6z"/>' },
-      ns:  { label: 'Number Patterns',cat: 'Logic',   fg: '--cat-logic',   bg: '--cat-logic-bg',   blurb: 'Crack the rule behind each sequence.',    svg: '<path d="M4 17l5-6 4 3 7-8"/><path d="M15 6h5v5"/>' },
-      sil: { label: 'Word Memory',    cat: 'Memory',  fg: '--cat-speed',   bg: '--cat-speed-bg',   blurb: 'Learn & recall new word pairs.',          svg: '<rect x="4" y="5" width="11" height="14" rx="2"/><path d="M9 5V3h9a2 2 0 0 1 2 2v12h-2"/>' },
-      md:  { label: 'Visual Recall',  cat: 'Spatial', fg: '--cat-spatial', bg: '--cat-spatial-bg', blurb: 'Redraw flashed shapes & spot diffs.',     svg: '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>' },
-      fo:  { label: 'Future Horizon', cat: 'Ideas',   fg: '--cat-ideas',   bg: '--cat-ideas-bg',   blurb: 'Spot possibilities in abstract forms.',   svg: '<path d="M3 16h18"/><path d="M6 16a6 6 0 0 1 12 0"/><path d="M12 4v3M6.3 7.3l2 2M17.7 7.3l-2 2"/>' },
-      wa:  { label: 'Work Style',     cat: 'Style',   fg: '--cat-style',   bg: '--cat-style-bg',   blurb: 'Specialist vs. team generalist + vocab.', svg: '<circle cx="12" cy="12" r="8"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"/>' },
-      aud: { label: 'Pitch & Melody', cat: 'Audio',   fg: '--cat-style',   bg: '--cat-style-bg',   blurb: 'Optional: hear pitch & note shifts.',     svg: '<path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 12v0" stroke-linecap="round"/>' }
+      sv: {
+        label: 'Paper Folding', cat: 'Spatial', fg: '--cat-spatial', bg: '--cat-spatial-bg',
+        blurb: 'Unfold paper & predict hole punches.',
+        svg: '<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><circle cx="10" cy="14" r="1.5" fill="currentColor" stroke="none"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <rect x="28" y="14" width="52" height="56" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="54" y1="14" x2="54" y2="70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M72 42 H44 M44 42 l6-5 M44 42 l6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M98 42 h18 m-5-4 5 4-5 4" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="132" y="14" width="76" height="56" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="170" y1="14" x2="170" y2="70" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+          <circle cx="152" cy="42" r="7" fill="currentColor"/>
+          <circle cx="188" cy="42" r="7" fill="currentColor"/>
+        </svg>`
+      },
+      ir: {
+        label: 'Concept Links', cat: 'Logic', fg: '--cat-logic', bg: '--cat-logic-bg',
+        blurb: 'Find the hidden thread linking 3 words.',
+        svg: '<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8l3 7M16 8l-3 7M8.2 7h7.6"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <path d="M62 24 L178 24 L120 64 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="62" cy="24" r="9" fill="currentColor"/>
+          <circle cx="178" cy="24" r="9" fill="currentColor"/>
+          <circle cx="120" cy="64" r="9" fill="currentColor"/>
+          <circle cx="38" cy="56" r="5" fill="currentColor" fill-opacity="0.22"/>
+          <circle cx="120" cy="18" r="5" fill="currentColor" fill-opacity="0.22"/>
+          <circle cx="202" cy="56" r="5" fill="currentColor" fill-opacity="0.22"/>
+        </svg>`
+      },
+      ar: {
+        label: 'Logic Order', cat: 'Logic', fg: '--cat-logic', bg: '--cat-logic-bg',
+        blurb: 'Sort clues into one exact sequence.',
+        svg: '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="1.8"/><circle cx="15" cy="18" r="1.8"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <rect x="26" y="44" width="36" height="24" rx="6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="76" y="34" width="36" height="34" rx="6" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="126" y="24" width="36" height="44" rx="6" fill="currentColor" fill-opacity="0.52" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="176" y="14" width="36" height="54" rx="6" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>
+          <text x="44" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1</text>
+          <text x="94" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">2</text>
+          <text x="144" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--card)">3</text>
+          <text x="194" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="var(--card)">4</text>
+        </svg>`
+      },
+      id: {
+        label: 'Idea Sprint', cat: 'Ideas', fg: '--cat-ideas', bg: '--cat-ideas-bg',
+        blurb: 'Rapid-fire ideas in a 90s burst.',
+        svg: '<path d="M12 3v3M12 18v3M4.9 6.5l2.3 1.7M16.8 15.8l2.3 1.7M4.9 17.5l2.3-1.7M16.8 8.2l2.3-1.7"/><circle cx="12" cy="12" r="3"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <circle cx="120" cy="42" r="14" fill="currentColor"/>
+          <circle cx="120" cy="42" r="24" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <path d="M120 10 v7 M120 67 v7 M84 42 h-14 M170 42 h-14 M94 22 l-9-7 M155 62 l-9-7 M94 62 l-9 7 M155 22 l-9 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="26" y="22" width="38" height="14" rx="7" fill="currentColor" fill-opacity="0.18"/>
+          <rect x="176" y="48" width="42" height="14" rx="7" fill="currentColor" fill-opacity="0.18"/>
+          <rect x="174" y="18" width="32" height="12" rx="6" fill="currentColor" fill-opacity="0.12"/>
+        </svg>`
+      },
+      gr: {
+        label: 'Symbol Speed', cat: 'Speed', fg: '--cat-speed', bg: '--cat-speed-bg',
+        blurb: 'Spot matching number pairs fast.',
+        svg: '<path d="M13 3L5 14h6l-1 7 9-11h-6z"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <rect x="22" y="24" width="82" height="36" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="136" y="24" width="82" height="36" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+          <text x="63" y="47" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="currentColor">748291</text>
+          <text x="177" y="47" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="currentColor">748921</text>
+          <path d="M123 22 l-9 18 h7 l-2 16 11-20 h-7 z" fill="currentColor"/>
+        </svg>`
+      },
+      ns: {
+        label: 'Number Patterns', cat: 'Logic', fg: '--cat-logic', bg: '--cat-logic-bg',
+        blurb: 'Crack the rule behind each sequence.',
+        svg: '<path d="M4 17l5-6 4 3 7-8"/><path d="M15 6h5v5"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <path d="M30 62 Q 86 56, 126 40 T 206 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="34" cy="61" r="6" fill="var(--card)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="88" cy="52" r="6" fill="var(--card)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="144" cy="36" r="6" fill="var(--card)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="202" cy="19" r="9" fill="currentColor"/>
+          <text x="202" y="23" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--card)">?</text>
+        </svg>`
+      },
+      sil: {
+        label: 'Word Memory', cat: 'Memory', fg: '--cat-speed', bg: '--cat-speed-bg',
+        blurb: 'Learn & recall new word pairs.',
+        svg: '<rect x="4" y="5" width="11" height="14" rx="2"/><path d="M9 5V3h9a2 2 0 0 1 2 2v12h-2"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <rect x="32" y="22" width="70" height="40" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="138" y="22" width="70" height="40" rx="9" fill="currentColor"/>
+          <text x="67" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Bridge</text>
+          <text x="173" y="46" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--card)">TRELON</text>
+          <path d="M107 42 h26 m-5-4 5 4-5 4 m-16-8 -5 4 5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      md: {
+        label: 'Visual Recall', cat: 'Spatial', fg: '--cat-spatial', bg: '--cat-spatial-bg',
+        blurb: 'Redraw flashed shapes & spot diffs.',
+        svg: '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <rect x="74" y="10" width="92" height="64" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M96 24 L144 24 L120 60 L96 42 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="96" cy="24" r="3.5" fill="currentColor"/><circle cx="120" cy="24" r="2.5" fill="currentColor" fill-opacity="0.3"/><circle cx="144" cy="24" r="3.5" fill="currentColor"/>
+          <circle cx="96" cy="42" r="3.5" fill="currentColor"/><circle cx="120" cy="42" r="2.5" fill="currentColor" fill-opacity="0.3"/><circle cx="144" cy="42" r="2.5" fill="currentColor" fill-opacity="0.3"/>
+          <circle cx="96" cy="60" r="2.5" fill="currentColor" fill-opacity="0.3"/><circle cx="120" cy="60" r="3.5" fill="currentColor"/><circle cx="144" cy="60" r="2.5" fill="currentColor" fill-opacity="0.3"/>
+        </svg>`
+      },
+      fo: {
+        label: 'Future Horizon', cat: 'Ideas', fg: '--cat-ideas', bg: '--cat-ideas-bg',
+        blurb: 'Spot possibilities in abstract forms.',
+        svg: '<path d="M3 16h18"/><path d="M6 16a6 6 0 0 1 12 0"/><path d="M12 4v3M6.3 7.3l2 2M17.7 7.3l-2 2"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <path d="M30 64 Q 120 76 210 56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="82,60 120,16 158,60" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="174" cy="28" r="10" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="120" y1="16" x2="120" y2="66" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+        </svg>`
+      },
+      wa: {
+        label: 'Work Style', cat: 'Style', fg: '--cat-style', bg: '--cat-style-bg',
+        blurb: 'Specialist vs. team generalist + vocab.',
+        svg: '<circle cx="12" cy="12" r="8"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          <circle cx="120" cy="42" r="28" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="120" cy="42" r="20" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+          <polygon points="136,26 126,48 104,58 114,36" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon points="136,26 126,48 114,36" fill="currentColor"/>
+          <circle cx="120" cy="42" r="3" fill="var(--card)"/>
+        </svg>`
+      },
+      aud: {
+        label: 'Pitch & Melody', cat: 'Audio', fg: '--cat-style', bg: '--cat-style-bg',
+        blurb: 'Optional: hear pitch & note shifts.',
+        svg: '<path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 12v0" stroke-linecap="round"/>',
+        art: `<svg viewBox="0 0 240 84" class="w-full h-full" fill="none">
+          ${[[56,22],[74,38],[92,50],[110,28],[128,58],[146,42],[164,30],[182,18]].map(([x,h], i) => `
+            <rect x="${x}" y="${42 - h/2}" width="9" height="${h}" rx="4.5" fill="currentColor" fill-opacity="${i === 4 ? '1' : '0.32'}"/>
+          `).join('')}
+        </svg>`
+      }
     };
 
     function renderHome() {
       const prof = getCurrentProfile();
       const scores = prof.scores;
       const doneCore = completedCoreCount(scores);
+      const remainingCore = Math.max(0, CORE_IDS.length - doneCore);
       const pct = Math.round((doneCore / CORE_IDS.length) * 100);
-      const nextTodo = CORE_IDS.find(id => !scores[id]) || CORE_IDS[0];
+      const nextTodo = CORE_IDS.find(id => !scores[id]) || null;
+      const nextVis = nextTodo ? (MODULE_VISUALS[nextTodo] || { label: MODULES.find(m => m.id === nextTodo)?.name || 'Next Puzzle' }) : null;
       const isEditingActive = state.editingProfileId === prof.id;
       const isDefaultName = /^Person 1$/i.test((prof.name || '').trim());
 
-      // Live interactive Sample Report preview data
-      const sampleIdx = state.demoProfileIndex || 0;
-      const sampleProf = DEMO_FAMILY_PROFILES[sampleIdx] || DEMO_FAMILY_PROFILES[0];
-      const sampleAccentHex = ['#60a5fa', '#34d399', '#fb923c'][sampleIdx] || '#60a5fa';
-      const sampleCareers = scoreCareers(sampleProf.scores).slice(0, 3);
-      const sampleTopTraits = MODULES
-        .filter(m => m.id !== 'wa' && !m.optional && sampleProf.scores[m.id])
-        .map(m => ({ label: (MODULE_VISUALS[m.id]?.label || m.name), score: sampleProf.scores[m.id].score }))
+      // User's own emerging top peaks (for celebrating real progress!)
+      const userTopPeaks = MODULES
+        .filter(m => m.id !== 'wa' && !m.optional && scores[m.id])
+        .map(m => ({ id: m.id, label: (MODULE_VISUALS[m.id]?.label || m.name), score: scores[m.id].score, fg: MODULE_VISUALS[m.id]?.fg || '--primary', bg: MODULE_VISUALS[m.id]?.bg || '--secondary' }))
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
 
-      const sampleTabsHtml = DEMO_FAMILY_PROFILES.map((d, i) => {
-        const active = i === sampleIdx;
-        const dot = ['#60a5fa', '#34d399', '#fb923c'][i] || '#60a5fa';
-        return `
-          <button data-home-sample="${i}" class="px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
-            active
-              ? 'bg-white/15 text-white'
-              : 'text-slate-400 hover:text-white'
+      // Right-hand Midnight Showcase Card: auto-show YOUR LIVE MAP once 3+ core puzzles are done!
+      const canShowSelf = doneCore >= 3;
+      const showingSelf = canShowSelf && (state.homeShowcaseTab === 'self' || state.homeShowcaseTab === 'auto');
+      const sampleIdx = state.demoProfileIndex || 0;
+      const showcaseProf = showingSelf ? prof : (DEMO_FAMILY_PROFILES[sampleIdx] || DEMO_FAMILY_PROFILES[0]);
+      const showcaseAccentHex = showingSelf ? '#38bdf8' : (['#60a5fa', '#34d399', '#fb923c'][sampleIdx] || '#60a5fa');
+      const showcaseCareers = scoreCareers(showcaseProf.scores).slice(0, 3);
+      const showcaseTopTraits = MODULES
+        .filter(m => m.id !== 'wa' && !m.optional && showcaseProf.scores[m.id])
+        .map(m => ({ label: (MODULE_VISUALS[m.id]?.label || m.name), score: showcaseProf.scores[m.id].score }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const showcaseTabsHtml = `
+        ${canShowSelf ? `
+          <button data-home-showcase="self" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+            showingSelf ? 'bg-white text-slate-900' : 'text-slate-300 hover:text-white'
           }">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${dot}"></span>
-            <span>${esc(d.name)}</span>
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${showingSelf ? '#2563eb' : '#38bdf8'}"></span>
+            <span>${isDefaultName ? 'You' : esc(prof.name)}</span>
           </button>
-        `;
-      }).join('');
+        ` : ''}
+        ${DEMO_FAMILY_PROFILES.map((d, i) => {
+          const active = !showingSelf && i === sampleIdx;
+          const dot = ['#60a5fa', '#34d399', '#fb923c'][i] || '#60a5fa';
+          return `
+            <button data-home-sample="${i}" class="px-2 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
+              active ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'
+            }">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${dot}"></span>
+              <span>${esc(d.name)}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
 
+      // Warm, dynamic hero headline — never robotic "Welcome back, Person 1"
       const heroHeadline = doneCore >= CORE_IDS.length
-        ? `${esc(prof.name)}'s report is ready.`
-        : doneCore > 0
-          ? `Welcome back, ${esc(prof.name)}.`
-          : isDefaultName
-            ? `See what your brain does best.`
-            : `Ready to start, ${esc(prof.name)}?`;
+        ? (isDefaultName ? `Your full aptitude map is ready.` : `${esc(prof.name)}'s aptitude map is ready.`)
+        : remainingCore === 1
+          ? (isDefaultName ? `1 puzzle left to finish your map.` : `Almost there, ${esc(prof.name)} — 1 left!`)
+          : doneCore > 0
+            ? (isDefaultName ? `Your strength map is taking shape.` : `Keep going, ${esc(prof.name)}.`)
+            : (isDefaultName ? `See what your brain does best.` : `Ready to start, ${esc(prof.name)}?`);
 
-      const heroSubcopy = doneCore > 0
-        ? `${doneCore} of ${CORE_IDS.length} puzzles done. Continue right where you left off.`
-        : `10 quick brain puzzles in 15 minutes. Real strengths & career matches — zero personality quizzes.`;
+      const heroSubcopy = doneCore >= CORE_IDS.length
+        ? `All ${CORE_IDS.length} core puzzles complete. Explore your career matches or compare with family.`
+        : remainingCore === 1 && nextVis
+          ? `Only ${nextVis.label} left to unlock your complete 10-channel career profile.`
+          : doneCore > 0
+            ? `${doneCore} of ${CORE_IDS.length} puzzles complete — jump straight into ${nextVis ? nextVis.label : 'your next puzzle'}.`
+            : `10 quick brain puzzles in 15 minutes. Real strengths & career matches — zero personality quizzes.`;
+
+      const progressSegmentsHtml = CORE_IDS.map((id, i) => {
+        const done = !!scores[id];
+        const isNext = id === nextTodo;
+        const bg = done ? 'var(--success)' : isNext ? 'var(--primary)' : 'var(--border)';
+        return `<div title="Puzzle ${i + 1}: ${MODULE_VISUALS[id]?.label || ''}" class="h-2 flex-1 rounded-full transition-colors ${isNext ? 'opacity-90' : ''}" style="background:${bg}"></div>`;
+      }).join('');
 
       const familyPills = state.profiles.map(p => {
         const cnt = completedCoreCount(p.scores);
@@ -2018,35 +2178,55 @@
 
       const moduleCards = MODULES.map((m, idx) => {
         const res = scores[m.id];
-        const v = MODULE_VISUALS[m.id] || { label: m.name, cat: m.cluster, fg: '--primary', bg: '--secondary', blurb: m.shortDesc, svg: '' };
-        const rightMeta = res
-          ? `<span class="text-xs font-mono font-semibold tabular-nums px-2 py-0.5 rounded-md" style="color: var(${v.fg}); background: var(${v.bg})">${m.id === 'wa' ? (res.score >= 55 ? 'Generalist' : res.score <= 45 ? 'Specialist' : 'Balanced') : `${res.score}/99`}</span>`
-          : `<span class="text-[11px] font-mono text-[var(--muted-foreground)]">${m.durationLabel}</span>`;
+        const isNext = m.id === nextTodo && doneCore < CORE_IDS.length;
+        const v = MODULE_VISUALS[m.id] || { label: m.name, cat: m.cluster, fg: '--primary', bg: '--secondary', blurb: m.shortDesc, svg: '', art: '' };
+        const band = res ? bandOf(res.score) : null;
+
+        const cornerBadge = res
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[var(--card)] border border-[var(--border)] shadow-sm flex items-center gap-1" style="color: var(--success)">&#10003; ${m.id === 'wa' ? (res.score >= 55 ? 'Generalist' : res.score <= 45 ? 'Specialist' : 'Balanced') : `${res.score}/99`}</span>`
+          : isNext
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-white shadow-sm">Up Next</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[var(--card)]/90 text-[var(--muted-foreground)] border border-[var(--border)]">${m.durationLabel}</span>`;
 
         return `
-          <div class="puzzle-card rounded-2xl p-4 flex flex-col justify-between gap-3.5">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(${v.bg}); color: var(${v.fg})">
-                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.svg}</svg>
+          <div data-start-mod="${m.id}" role="button" tabindex="0" class="puzzle-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer text-left ${isNext ? 'ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--background)]' : ''}">
+            <div>
+              <div class="relative h-24 px-3 pt-2 pb-1 flex items-center justify-center overflow-hidden border-b border-[var(--card-border)]" style="background: var(${v.bg}); color: var(${v.fg})">
+                <div class="w-full h-full flex items-center justify-center">${v.art}</div>
+                <div class="absolute top-2.5 left-2.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--card)]/90 border border-[var(--border)]" style="color: var(${v.fg})">${v.cat}${m.optional ? ' · Bonus' : ''}</span>
+                </div>
+                <div class="absolute top-2.5 right-2.5">
+                  ${cornerBadge}
+                </div>
+              </div>
+
+              <div class="p-4 space-y-2">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-display text-base font-bold text-[var(--foreground)] leading-snug">${v.label}</h3>
+                  <span class="text-[10px] font-mono text-[var(--muted-foreground)]">#${String(idx + 1).padStart(2, '0')}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${v.blurb}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1">
+              ${res ? `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-semibold" style="color: ${m.id === 'wa' ? 'var(--cat-style)' : band.tone}">${m.id === 'wa' ? `${res.score}% Team Pole` : `${band.label} Band`}</span>
+                    <span class="text-[var(--muted-foreground)] font-medium hover:text-[var(--foreground)]">Retake &rarr;</span>
                   </div>
-                  <div>
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(${v.fg})">${v.cat}${m.optional ? ' · Bonus' : ''}</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">${v.label}</h3>
+                  <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${res.score}%; background: var(${v.fg})"></div>
                   </div>
                 </div>
-                ${rightMeta}
-              </div>
-              <p class="text-xs text-[var(--muted-foreground)]">${v.blurb}</p>
-            </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-[var(--card-border)]">
-              <span class="text-[11px] text-[var(--muted-foreground)]">${m.name}</span>
-              <button data-start-mod="${m.id}" class="text-xs font-semibold px-3 py-1.5 rounded-lg ${res ? 'btn-secondary' : 'btn-primary'}">
-                ${res ? 'Retake' : 'Play →'}
-              </button>
+              ` : `
+                <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">${m.name}</span>
+                  <span data-mod-cta class="text-xs font-semibold px-3 py-1 rounded-lg ${isNext ? 'btn-primary' : 'btn-secondary'}">${isNext ? 'Play Now →' : 'Play →'}</span>
+                </div>
+              `}
             </div>
           </div>
         `;
@@ -2056,15 +2236,41 @@
         ${renderHeader()}
         <section class="animate-in space-y-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center pt-1">
-            <div class="lg:col-span-6 space-y-6">
-              <div class="space-y-3">
-                <h1 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[var(--foreground)]">
+            <div class="lg:col-span-6 space-y-5">
+              ${doneCore > 0 ? `
+                <div class="space-y-2 max-w-md">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-mono font-semibold uppercase tracking-wider" style="color: ${doneCore >= CORE_IDS.length ? 'var(--success)' : 'var(--primary)'}">
+                      ${doneCore >= CORE_IDS.length ? 'All 10 Core Puzzles Done' : `${doneCore} of ${CORE_IDS.length} Complete`}
+                    </span>
+                    ${isDefaultName ? `<button id="btn-hero-personalize" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline font-medium">+ Add your name</button>` : `<span class="font-mono text-[var(--muted-foreground)]">${pct}%</span>`}
+                  </div>
+                  <div class="flex gap-1">${progressSegmentsHtml}</div>
+                </div>
+              ` : ''}
+
+              <div class="space-y-2.5">
+                <h1 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-tight leading-[1.05] text-[var(--foreground)]">
                   ${heroHeadline}
                 </h1>
-                <p class="text-base text-[var(--muted-foreground)] leading-relaxed max-w-md">
+                <p class="text-[15px] text-[var(--muted-foreground)] leading-relaxed max-w-md">
                   ${heroSubcopy}
                 </p>
               </div>
+
+              ${doneCore >= 2 && userTopPeaks.length ? `
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Your Sharpest Peaks So Far</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${userTopPeaks.map(t => `
+                      <span class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 border" style="background: var(${t.bg}); color: var(${t.fg}); border-color: color-mix(in srgb, var(${t.fg}) 28%, var(--border))">
+                        <span>${esc(t.label)}</span>
+                        <span class="font-mono font-bold">${t.score}</span>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
 
               ${isDefaultName && doneCore === 0 ? `
                 <form id="home-quickstart-form" class="flex flex-col sm:flex-row gap-2 max-w-md">
@@ -2076,63 +2282,76 @@
                 </form>
               ` : `
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <button id="btn-guided" class="btn-primary px-6 py-3 rounded-xl text-sm font-semibold">
-                    ${doneCore === 0 ? 'Start Puzzle 1 &rarr;' : doneCore < CORE_IDS.length ? `Continue (${doneCore}/${CORE_IDS.length}) &rarr;` : `Open ${esc(prof.name)}'s Report &rarr;`}
+                  <button id="btn-guided" class="btn-primary px-5 py-3 rounded-xl text-sm font-semibold">
+                    ${doneCore === 0
+                      ? 'Start Puzzle 1 &rarr;'
+                      : remainingCore === 1 && nextVis
+                        ? `Finish Last Puzzle: ${nextVis.label} &rarr;`
+                        : doneCore < CORE_IDS.length && nextVis
+                          ? `Next: ${nextVis.label} &rarr;`
+                          : `Open Full Report &rarr;`}
                   </button>
                   ${doneCore >= 3 && doneCore < CORE_IDS.length ? `
-                    <button id="btn-open-own-report" class="btn-secondary px-4 py-3 rounded-xl text-sm font-medium">
-                      View Report
+                    <button id="btn-open-own-report" class="btn-secondary px-4 py-3 rounded-xl text-sm font-semibold">
+                      Open Report
                     </button>
                   ` : ''}
                   <button id="btn-hero-add-fam" class="btn-secondary px-4 py-3 rounded-xl text-sm font-medium">
-                    + Add Family
+                    + Family
                   </button>
                 </div>
               `}
 
-              <div class="grid grid-cols-3 gap-3 pt-2">
-                <div class="flex items-start gap-2">
-                  <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-spatial-bg); color: var(--cat-spatial)">1</span>
-                  <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">10 puzzles</strong><span class="text-[var(--muted-foreground)]">~15 min total</span></div>
+              ${doneCore === 0 ? `
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                  <div class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-spatial-bg); color: var(--cat-spatial)">1</span>
+                    <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">10 puzzles</strong><span class="text-[var(--muted-foreground)]">~15 min total</span></div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-logic-bg); color: var(--cat-logic)">2</span>
+                    <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">Strength map</strong><span class="text-[var(--muted-foreground)]">42 career paths</span></div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-ideas-bg); color: var(--cat-ideas)">3</span>
+                    <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">Family mode</strong><span class="text-[var(--muted-foreground)]">Zero signup</span></div>
+                  </div>
                 </div>
-                <div class="flex items-start gap-2">
-                  <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-logic-bg); color: var(--cat-logic)">2</span>
-                  <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">Strength map</strong><span class="text-[var(--muted-foreground)]">42 career paths</span></div>
-                </div>
-                <div class="flex items-start gap-2">
-                  <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cat-ideas-bg); color: var(--cat-ideas)">3</span>
-                  <div class="text-xs leading-snug"><strong class="block text-[var(--foreground)]">Family mode</strong><span class="text-[var(--muted-foreground)]">Zero signup</span></div>
-                </div>
-              </div>
+              ` : ''}
             </div>
 
             <div class="lg:col-span-6">
               <div class="showcase-dark rounded-2xl p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Sample Report</div>
-                    <div class="font-display text-base font-bold text-white">${esc(sampleProf.name)} <span class="font-sans font-normal text-xs text-slate-400">&middot; ${esc(sampleProf.note)}</span></div>
+                    <div class="text-[10px] font-mono uppercase tracking-widest ${showingSelf ? 'text-sky-400' : 'text-slate-400'}">
+                      ${showingSelf ? `Live Report · ${doneCore}/${CORE_IDS.length} Puzzles` : 'Sample Report'}
+                    </div>
+                    <div class="font-display text-base font-bold text-white">
+                      ${showingSelf ? (isDefaultName ? 'Your Emerging Map' : `${esc(prof.name)}'s Map`) : esc(showcaseProf.name)}
+                      ${!showingSelf && showcaseProf.note ? `<span class="font-sans font-normal text-xs text-slate-400">&middot; ${esc(showcaseProf.note)}</span>` : ''}
+                    </div>
                   </div>
                   <div class="flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
-                    ${sampleTabsHtml}
+                    ${showcaseTabsHtml}
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                   <div class="sm:col-span-6">
-                    ${renderRadarSVG(sampleProf.scores, sampleAccentHex, true)}
+                    ${renderRadarSVG(showcaseProf.scores, showcaseAccentHex, true)}
                   </div>
                   <div class="sm:col-span-6 space-y-3">
                     <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Peak Strengths</div>
                     <div class="space-y-2.5">
-                      ${sampleTopTraits.map(t => `
+                      ${showcaseTopTraits.map(t => `
                         <div class="space-y-1">
                           <div class="flex items-center justify-between text-xs">
                             <span class="text-slate-200 font-medium">${esc(t.label)}</span>
                             <span class="font-mono font-semibold text-white">${t.score}</span>
                           </div>
                           <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                            <div class="h-full rounded-full" style="width:${t.score}%; background:${sampleAccentHex}"></div>
+                            <div class="h-full rounded-full" style="width:${t.score}%; background:${showcaseAccentHex}"></div>
                           </div>
                         </div>
                       `).join('')}
@@ -2143,7 +2362,7 @@
                 <div class="space-y-1.5 pt-1">
                   <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Top Career Matches</div>
                   <div class="grid grid-cols-1 gap-1.5">
-                    ${sampleCareers.map(c => `
+                    ${showcaseCareers.map(c => `
                       <div class="rounded-xl px-3 py-2 bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
                         <span class="font-medium text-white truncate">${esc(c.title)}</span>
                         <div class="flex items-center gap-2 shrink-0">
@@ -2156,11 +2375,11 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-                  <button id="btn-open-sample-full" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold transition-colors">
-                    Full Sample Report &rarr;
+                  <button id="btn-open-showcase-full" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold transition-colors">
+                    ${showingSelf ? 'Open Your Full Report →' : 'Full Sample Report →'}
                   </button>
                   <button id="btn-open-family-demo" class="px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 text-xs font-medium transition-colors">
-                    Family Compare Demo &rarr;
+                    ${state.profiles.length >= 2 ? `Compare Family (${state.profiles.length}) →` : 'Family Compare Demo →'}
                   </button>
                 </div>
               </div>
@@ -2174,7 +2393,7 @@
                 <strong class="text-[var(--foreground)] text-sm">${esc(prof.name)}</strong>
                 ${prof.note ? `<span class="text-[var(--muted-foreground)]">${esc(prof.note)}</span>` : ''}
                 <span class="font-mono text-[var(--muted-foreground)]">&middot; ${doneCore}/${CORE_IDS.length}</span>
-                <button id="btn-inline-rename" class="btn-ghost px-1.5 py-0.5 rounded text-xs underline">Edit</button>
+                <button id="btn-inline-rename" class="btn-ghost px-1.5 py-0.5 rounded text-xs underline">${isDefaultName ? 'Set name' : 'Edit'}</button>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 ${state.profiles.length > 1 ? familyPills : ''}
@@ -2186,19 +2405,13 @@
 
             ${isEditingActive ? `
               <form id="bench-rename-form" class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
-                <input id="bench-rename-name" type="text" required maxlength="40" value="${esc(prof.name)}" placeholder="First name"
+                <input id="bench-rename-name" type="text" required maxlength="40" value="${isDefaultName ? '' : esc(prof.name)}" placeholder="Your first name"
                   class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
-                <input id="bench-rename-note" type="text" maxlength="60" value="${esc(prof.note)}" placeholder="Role (e.g., Mom, Age 16)"
+                <input id="bench-rename-note" type="text" maxlength="60" value="${esc(prof.note)}" placeholder="Role (e.g., Dad, Age 16)"
                   class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
                 <button type="submit" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium">Save</button>
                 <button type="button" id="bench-rename-cancel" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs">Cancel</button>
               </form>
-            ` : ''}
-
-            ${doneCore > 0 ? `
-              <div class="h-1.5 rounded-full progress-track">
-                <div class="h-full rounded-full progress-fill" style="width:${pct}%"></div>
-              </div>
             ` : ''}
           </div>
 
@@ -2209,10 +2422,10 @@
                 <span class="text-xs text-[var(--muted-foreground)]">+ 1 optional audio bonus</span>
               </div>
               <button id="btn-bench-guided" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-                ${doneCore === 0 ? 'Play in Order &rarr;' : doneCore < CORE_IDS.length ? `Resume (${doneCore}/${CORE_IDS.length}) &rarr;` : `Open Report &rarr;`}
+                ${doneCore === 0 ? 'Play in Order &rarr;' : doneCore < CORE_IDS.length && nextVis ? `Up Next: ${nextVis.label} &rarr;` : `Open Report &rarr;`}
               </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${moduleCards}
             </div>
           </div>
@@ -2232,21 +2445,30 @@
             prof.name = entered.slice(0, 40);
             saveState();
           }
-          navigate('test', nextTodo, true);
+          navigate('test', nextTodo || CORE_IDS[0], true);
+        });
+      }
+
+      const heroSelfBtn = app.querySelector('[data-home-showcase="self"]');
+      if (heroSelfBtn) {
+        heroSelfBtn.addEventListener('click', () => {
+          state.homeShowcaseTab = 'self';
+          renderHome();
         });
       }
 
       app.querySelectorAll('[data-home-sample]').forEach(btn => {
         btn.addEventListener('click', () => {
+          state.homeShowcaseTab = 'demo';
           state.demoProfileIndex = Number(btn.getAttribute('data-home-sample')) || 0;
           renderHome();
         });
       });
 
-      const openSampleFull = document.getElementById('btn-open-sample-full');
-      if (openSampleFull) {
-        openSampleFull.addEventListener('click', () => {
-          state.demoMode = true;
+      const openShowcaseFull = document.getElementById('btn-open-showcase-full');
+      if (openShowcaseFull) {
+        openShowcaseFull.addEventListener('click', () => {
+          state.demoMode = !showingSelf;
           navigate('profile');
         });
       }
@@ -2254,7 +2476,7 @@
       const openFamilyDemo = document.getElementById('btn-open-family-demo');
       if (openFamilyDemo) {
         openFamilyDemo.addEventListener('click', () => {
-          state.compareDemoMode = true;
+          state.compareDemoMode = state.profiles.length < 2;
           navigate('compare');
         });
       }
@@ -2276,12 +2498,15 @@
       const goFam = document.getElementById('btn-go-family');
       if (goFam) goFam.addEventListener('click', () => navigate('compare'));
 
-      document.getElementById('btn-inline-rename').addEventListener('click', () => {
+      const openInlineRename = () => {
         state.editingProfileId = isEditingActive ? null : prof.id;
         render();
         const inp = document.getElementById('bench-rename-name');
         if (inp) { inp.focus(); inp.select(); }
-      });
+      };
+      document.getElementById('btn-inline-rename').addEventListener('click', openInlineRename);
+      const heroPers = document.getElementById('btn-hero-personalize');
+      if (heroPers) heroPers.addEventListener('click', openInlineRename);
 
       const rForm = document.getElementById('bench-rename-form');
       if (rForm) {
@@ -2300,7 +2525,7 @@
       }
 
       const runGuided = () => {
-        if (doneCore >= CORE_IDS.length) {
+        if (doneCore >= CORE_IDS.length || !nextTodo) {
           state.demoMode = false;
           navigate('profile');
         } else {
@@ -2320,9 +2545,11 @@
         });
       }
 
-      app.querySelectorAll('[data-start-mod]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          navigate('test', btn.getAttribute('data-start-mod'), false);
+      app.querySelectorAll('[data-start-mod]').forEach(card => {
+        const launch = () => navigate('test', card.getAttribute('data-start-mod'), false);
+        card.addEventListener('click', launch);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); }
         });
       });
 
@@ -5821,11 +6048,16 @@ if (typeof module !== 'undefined') module.exports = QR;
 
   function decorateLockedButtons() {
     if (!apiInfo.stripeEnabled || passState.active) return;
-    document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(btn => {
-      const modId = btn.getAttribute('data-start-mod') || btn.getAttribute('data-jump-mod');
-      if (isModuleLocked(modId) && !btn.dataset.wlLocked) {
-        btn.dataset.wlLocked = '1';
-        btn.textContent = 'Unlock';
+    document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(el => {
+      const modId = el.getAttribute('data-start-mod') || el.getAttribute('data-jump-mod');
+      if (isModuleLocked(modId) && !el.dataset.wlLocked) {
+        el.dataset.wlLocked = '1';
+        const cta = el.querySelector('[data-mod-cta]');
+        if (cta) {
+          cta.textContent = 'Unlock';
+        } else if (el.tagName === 'BUTTON') {
+          el.textContent = 'Unlock';
+        }
       }
     });
   }
