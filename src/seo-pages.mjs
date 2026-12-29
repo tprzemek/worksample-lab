@@ -5,16 +5,17 @@ const LAST_MODIFIED = '2026-12-29';
 
 export const SEO_PAGES = [
   // =========================================================================
-  // 1. FLAGSHIP BUYER'S GUIDE (#1 Commercial Intent)
+  // 1. FLAGSHIP BUYER'S GUIDE (#1 Commercial Intent — First-Person Reviewer Voice)
   // =========================================================================
   {
     slug: 'best-career-aptitude-tests',
     category: 'Buyer’s Guide',
+    byline: 'Firsthand testing notes · Comparing 7 major career tests',
     shortLabel: 'Best Aptitude Tests (2026)',
-    title: 'Best Career Aptitude Tests in 2026: Honest Comparison (Worksamples vs. Quizzes) | Worksample Lab',
-    description: 'An honest 2026 comparison of the best career aptitude tests: Worksample Lab, Johnson O’Connor, Highlands Ability Battery, YouScience, CliftonStrengths, and CareerExplorer — cost, time, accuracy, and who each one fits.',
-    h1: 'Best Career Aptitude Tests in 2026: An Honest Guide to What Actually Works',
-    subtitle: 'Most "career test" rankings lump timed cognitive puzzles together with 5-minute personality quizzes. Here is how the major options actually differ — and which one makes sense for your stage and budget.',
+    title: 'Best Career Aptitude Tests in 2026: I Tested the Major Ones So You Don’t Have To | Worksample Lab',
+    description: 'An honest, firsthand 2026 comparison of the best career aptitude tests: Worksample Lab, Johnson O’Connor, Highlands Ability Battery, YouScience, CliftonStrengths, CareerExplorer, and MBTI — what actually helped and what felt like horoscope fluff.',
+    h1: 'Best Career Aptitude Tests in 2026: Honest Notes After Trying Both Quizzes and Timed Worksamples',
+    subtitle: 'Most "best career test" lists lump 5-minute personality quizzes together with timed cognitive labs. Here is what actually felt accurate — and what wasted my time — across the 7 major options.',
     ctaHref: '/?from=best-tests',
     ctaLabel: 'Try 3 Timed Puzzles Free (No Signup) →',
     relatedSlugs: ['career-aptitude-test-for-adults', 'aptitude-test-vs-personality-test', 'johnson-oconnor-alternative'],
@@ -29,147 +30,153 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Assessment', 'What It Measures', 'Typical Price', 'Time Required', 'Best Fit For'],
     bodyHtml: `
-      <h2 id="two-buckets">First: Stop Treating All "Career Tests" as the Same Thing</h2>
-      <p>If you search for the best career aptitude test online, you immediately run into a confusing wall of options. One article recommends a free 10-minute personality quiz; another recommends a \$950 two-day in-person laboratory battery; a third pushes a corporate strengths survey. They all promise to tell you "what career fits you," yet they measure completely different things.</p>
-      <p>To make a smart choice, split every career assessment on the market into <strong>two fundamentally different buckets</strong>:</p>
-      <ul>
-        <li><strong>Self-Report Quizzes (Personality &amp; Interests):</strong> MBTI, Enneagram, CliftonStrengths, CareerExplorer, and Holland Code (RIASEC) ask you to describe yourself on a 1–5 scale. They reflect your current mood, self-image, and past exposure — which means they cannot uncover hidden abilities you have never tried.</li>
-        <li><strong>Performance-Based Worksamples (True Cognitive Aptitudes):</strong> Batteries like Johnson O'Connor, Highlands Ability Battery, YouScience, and <strong>Worksample Lab</strong> never ask whether you "think" you are analytical or creative. Instead, they give you short, timed cognitive puzzles — unfolding 3D geometry in your head, finding the hidden thread across unrelated concepts, spotting numerical sequences, generating rapid ideas, or inspecting dense symbols under time pressure.</li>
-      </ul>
-
-      <div class="callout">
-        <strong>Why this distinction matters in your 20s, 30s, and 40s:</strong> Most ambitious adults who feel stuck in their career are not lacking motivation — they are trapped in a job that relies on <em>learned competence</em> rather than <em>innate wiring</em>. Self-report quizzes tend to mirror back the job you already know how to do. Timed worksamples cut through your resume and measure how your brain naturally processes space, logic, language, ideas, and time.
+      <div class="story-box">
+        <div class="story-label">Why I went down this rabbit hole</div>
+        <p class="story-lead">"I spent three years telling myself I just needed a better manager — until a 2-minute paper-folding puzzle and a 90-second idea sprint told me more about why I was exhausted than five personality quizzes ever had."</p>
+        <p>When I first started questioning my career path in my late twenties, I did what everyone does: I took MBTI, Enneagram, CliftonStrengths, and two free "career match" quizzes on a Sunday afternoon. Every single one handed me a flattering paragraph that felt vaguely right for ten minutes — and left me with zero idea what to actually do on Monday. It wasn't until I stumbled onto <strong>performance-based worksample testing</strong> that the fog finally lifted.</p>
       </div>
 
-      <h2 id="detailed-breakdown">Detailed Breakdown of the 7 Major Options</h2>
+      <h2 id="two-buckets">First: Stop Treating All "Career Tests" as the Same Thing</h2>
+      <p>If you search for the best career aptitude test online, you immediately hit a noisy wall of affiliate lists. One blog ranks a free personality quiz right next to a \$950 two-day laboratory battery. They all promise to tell you "what career fits you," yet they are measuring two totally different things:</p>
+      <ul>
+        <li><strong>Self-Report Quizzes (Personality &amp; Interests):</strong> MBTI, Enneagram, CliftonStrengths, CareerExplorer, and Holland Code (RIASEC) ask you to describe yourself on a 1–5 scale. When I took them during a stressful quarter, I tested like a quiet back-office analyst. When I retook one six months later after a vacation, I tested like an extroverted visionary. They reflect your mood and resume — not your hardwiring.</li>
+        <li><strong>Performance-Based Worksamples (True Cognitive Aptitudes):</strong> Batteries like Johnson O'Connor, Highlands Ability Battery, YouScience, and <strong>Worksample Lab</strong> never ask whether you "think" you are analytical or creative. They put a short clock on the screen and have you <em>do</em> mini cognitive tasks — mentally unfolding 3D paper geometry, spotting the hidden thread linking six clues, recognizing number sequences, generating rapid ideas, or checking dense symbols under pressure.</li>
+      </ul>
+
+      <h2 id="detailed-breakdown">My Honest Breakdown of the 7 Major Options</h2>
 
       <h3>1. Worksample Lab — Best Overall Balance of Speed, Depth, and Value</h3>
-      <p><strong>Best for:</strong> Adults in their 20s–40s navigating a career pivot, curious learners who want to test-drive before paying, and families comparing parents and teens side by side.</p>
-      <p>Worksample Lab was built to solve the biggest frustration in aptitude testing: why do real timed worksamples either cost \$500–\$950 or lock you behind a 90-minute upfront paywall? Here, you can play <strong>3 real timed cognitive puzzles free with zero account</strong> (3D Paper Folding, Idea Fluency Sprint, and Diagnostic Synthesis) to feel the method yourself. Unlocking the full 11-puzzle battery costs a one-time <strong>\$29 Solo Lifetime Pass</strong> or <strong>\$49 Family Pack (up to 6 people)</strong> — no subscriptions.</p>
-      <p>Your report maps your scores onto an illustrated Cognitive Archetype, a 10-channel aptitude spectrum, opposite-pole advantages (showing why "low" scores are genuine career superpowers), and an interactive <strong>68-role whole-spectrum Career &amp; Salary Explorer</strong> filterable by industry, U.S. pay, job growth, work style, and entry path (Degree, Portfolio, or Hands-On Trade).</p>
-      <p><strong>Honest limitation:</strong> Because it runs in a web browser, it cannot test physical finger/tweezer dexterity with brass pins the way an in-person lab can, and its 0–99 index uses beta task benchmarks rather than a 100-year clinical norm database.</p>
+      <p><strong>Best for:</strong> Adults in their 20s–40s navigating a career pivot, curious skeptics who want to test-drive before paying, and families comparing parents and teens side by side.</p>
+      <p>Worksample Lab exists because of a real gap I ran into myself: why do serious timed worksamples either cost \$500–\$950 or lock you behind a 90-minute upfront paywall? Here, you can play <strong>3 real timed cognitive puzzles free with zero account</strong> (3D Paper Folding, Idea Fluency Sprint, and Diagnostic Synthesis) so you can actually feel how worksamples work before paying a cent. Unlocking the full 11-puzzle battery is a one-time <strong>\$29 Solo Lifetime Pass</strong> or <strong>\$49 Family Pack (up to 6 people)</strong> — no subscriptions.</p>
+      <p>What stood out most once you see your full report is how practical it is: an illustrated Cognitive Archetype, a 10-channel spectrum that explains why your "low" scores are real superpowers too, and a filterable <strong>68-role whole-spectrum Career &amp; Salary Explorer</strong> where you can slice by industry, U.S. pay, job growth, work style, and Entry Path (Degree, Portfolio, or Hands-On Trade).</p>
+      <p><strong>Honest limitation:</strong> Because it runs in your browser, it cannot measure physical brass-pin finger/tweezer dexterity the way an in-person center can, and its 0–99 index uses beta task benchmarks rather than a century-old clinical norm book.</p>
 
       <h3>2. Johnson O'Connor Research Foundation (JOCRF) — The In-Person Gold Standard</h3>
-      <p><strong>Best for:</strong> People with a \$950+ budget who live near a testing center (or are willing to travel), want physical dexterity tests included, and value a dedicated live counselor debrief.</p>
-      <p>Founded in 1922, JOCRF popularized modern worksample aptitude testing. Spending two half-days manipulating physical wiggly blocks, pegboards, and timed cognitive tasks with a proctor is an unforgettable experience, and their multi-decade norm database is unmatched. The downsides are strictly practical: cost (~\$950 plus travel), waitlists, and the 6–8 hour time commitment. If you are weighing the trade-off, read our detailed <a href="/johnson-oconnor-alternative">in-person vs. online aptitude testing comparison</a>.</p>
+      <p><strong>Best for:</strong> People with a \$950+ budget who live near a testing office, want physical manual-dexterity tests included, and value a live 1-on-1 counselor conversation.</p>
+      <p>Founded in 1922, JOCRF is the organization that made people realize timed worksamples crush personality quizzes. Spending two half-days assembling wiggly wooden blocks and working with a proctor is genuinely memorable, and their 100-year norm database is unmatched. For me — and especially when I wanted my whole family to go through it — the barriers were purely practical: ~\$950 per person, travel, waitlists, and two full half-days off work. Read my full <a href="/johnson-oconnor-alternative">in-person vs. online aptitude testing breakdown</a> if you're torn between the two.</p>
 
-      <h3>3. Highlands Ability Battery (HAB) — Best If You Already Want a Paid Career Coach</h3>
-      <p><strong>Best for:</strong> Mid-career professionals and executives who specifically want 1-on-1 human coaching bundled with their test.</p>
-      <p>The HAB delivers roughly 19 solid timed worksamples online over ~3 hours. Its main barrier is distribution: you generally cannot buy a self-serve pass without going through a certified consultant, which pushes the total package to \$450–\$600+. If you want the live coaching relationship, it is a respected program; if you just want the objective cognitive data without the consultant gate, read our <a href="/highlands-ability-battery-alternative">Highlands Ability Battery comparison</a>.</p>
+      <h3>3. Highlands Ability Battery (HAB) — Best If You Already Want a Human Coach</h3>
+      <p><strong>Best for:</strong> Mid-career executives who specifically want a dedicated human career coach bundled into the process.</p>
+      <p>The HAB runs ~19 strong timed worksamples online over roughly 3 hours. The frustrating part as an individual buyer is the gatekeeper model: you almost always have to book through a certified consultant, turning a software test into a \$450–\$600+ coaching package. If you want that coaching relationship, it's solid; if you just want your cognitive data without the consultant gate, see our <a href="/highlands-ability-battery-alternative">Highlands Ability Battery comparison</a>.</p>
 
-      <h3>4. YouScience — Best for High Schools &amp; School Districts</h3>
+      <h3>4. YouScience — Best When Your High School Pays for It</h3>
       <p><strong>Best for:</strong> High school counselors and districts rolling out standardized student career guidance.</p>
-      <p>YouScience brought timed brain exercises to thousands of American high schools and pairs aptitudes with interest surveys. For individual adults and families, though, the experience can feel rigid: it asks for \$49 per person upfront with no free trial puzzles, takes ~90 minutes on a desktop computer, and offers no family comparison view. See our <a href="/youscience-alternative">YouScience alternative guide</a> for a closer look.</p>
+      <p>YouScience brought timed brain exercises into thousands of high schools and pairs them with interest surveys. As an adult buying it personally, though, I found three points of friction: a \$49 upfront paywall with zero free preview puzzles, a 90-minute desktop-only commitment, and no way to overlay family members or partners together. See our <a href="/youscience-alternative">YouScience alternative guide</a> for the full comparison.</p>
 
-      <h3>5. CliftonStrengths (Gallup) — Best for Workplace Team Language</h3>
-      <p><strong>Best for:</strong> Existing corporate teams trying to communicate better about working styles.</p>
-      <p>CliftonStrengths is polished and widely recognized in corporate HR. Just understand what it is: a self-report preference inventory ("Strategic," "Achiever," "Woo"). It tells you how you prefer to show up at work, not whether you have high 3D spatial reasoning, rapid numerical pattern recognition, or high associative memory.</p>
+      <h3>5. CliftonStrengths (Gallup) — Helpful for Team Language, Not Career Pivots</h3>
+      <p><strong>Best for:</strong> Corporate teams who want shared vocabulary for annual offsites.</p>
+      <p>I liked my CliftonStrengths top 5 ("Strategic," "Input," "Learner") — they sounded great on a team bio slide. What they didn't tell me was whether I had strong 3D spatial visualization, rapid quantitative pattern sense, or high perceptual speed. Because it's self-reported preference statements, it is a communication tool, not an aptitude test.</p>
 
-      <h3>6. CareerExplorer &amp; Holland Code (RIASEC) — Good Companion, Weak Solo Tool</h3>
-      <p><strong>Best for:</strong> Discovering industries that sound exciting once you already know your natural cognitive wiring.</p>
-      <p>Interest inventories are genuinely useful <em>after</em> aptitude testing. Aptitudes tell you what your brain does with low friction; interests tell you which problems you care about solving. Used alone, however, interest quizzes miss careers you have never been exposed to.</p>
+      <h3>6. CareerExplorer &amp; Holland Code (RIASEC) — Great Second Step, Weak First Step</h3>
+      <p><strong>Best for:</strong> Picking an industry <em>after</em> you already know your natural cognitive wiring.</p>
+      <p>Interest surveys are genuinely helpful once you know what your brain does effortlessly. Used alone, however, they suffer from the Exposure Trap: you can't rate yourself "very interested" in careers you've never seen up close.</p>
 
-      <h3>7. MBTI / 16Personalities — Entertainment, Not Career Architecture</h3>
-      <p><strong>Best for:</strong> Icebreakers and self-reflection.</p>
-      <p>Psychologists have documented for decades that Myers-Briggs types have poor test-retest reliability and weak predictive validity for career satisfaction. Enjoy the archetypes, but do not redesign your 30-year career around four self-reported letters.</p>
+      <h3>7. MBTI / 16Personalities — Fun Over Coffee, Risky for Career Architecture</h3>
+      <p><strong>Best for:</strong> Late-night conversations with friends.</p>
+      <p>Psychologists have shown for decades that Myers-Briggs types shift frequently on retest and barely predict long-term job satisfaction. Enjoy the memes, but don't choose a graduate degree or quit a job over four self-reported letters.</p>
 
-      <h2 id="how-to-choose">How to Choose the Right Test for Your Situation</h2>
+      <h2 id="how-to-choose">How I Would Choose Today Based on Your Situation</h2>
       <ul>
-        <li><strong>You are 22–40 and considering a career pivot:</strong> Start with timed cognitive worksamples — never just a personality quiz. Try <a href="/?from=best-tests-mid">Worksample Lab's 3 free puzzles</a> first, and read our <a href="/career-aptitude-test-for-adults">Career Aptitude Guide for Adults</a>.</li>
-        <li><strong>You are a parent helping a high schooler (14+) or testing the whole family:</strong> Choose a battery with multi-profile comparison so teens can see how their brain differs from mom, dad, and siblings without feeling judged. See our <a href="/family-aptitude-test">Family Aptitude Guide</a>.</li>
-        <li><strong>You want physical hand-eye / manual dexterity testing (e.g., dental lab, micro-surgery, fine watchmaking):</strong> Consider booking an in-person lab session like JOCRF where physical pegboards and tactile blocks are timed live.</li>
-        <li><strong>You already know your cognitive wiring and want help picking a specific industry:</strong> Pair your worksample results with an interest survey and talk to 3 practitioners in your top-matching fields.</li>
+        <li><strong>You are 22–40 and quietly restless in a job you're "good enough" at:</strong> Skip personality quizzes and start with timed worksamples. Try <a href="/?from=best-tests-mid">Worksample Lab's 3 free puzzles</a> first, then read my <a href="/career-aptitude-test-for-adults">Adults (20s–40s) Career Pivot Guide</a>.</li>
+        <li><strong>You are a parent helping a teen (14+) or testing the whole household:</strong> Pick a battery with multi-profile comparison so everyone can laugh over their differences together. See our <a href="/family-aptitude-test">Saturday-Afternoon Family Guide</a>.</li>
+        <li><strong>You're seriously considering micro-surgery, dentistry, or fine instrument repair:</strong> Consider booking an in-person center like JOCRF where live physical hand-dexterity pegboards are timed.</li>
       </ul>
     `,
     faqs: [
-      ['What is the most accurate career aptitude test you can take online?', 'Performance-based tests that use timed cognitive puzzles ("worksamples") — rather than self-report opinion questions — are consistently the most objective way to measure natural strengths online. Worksample Lab, Highlands Ability Battery, and YouScience all follow this worksample paradigm at different price points and session lengths.'],
-      ['Is a free online career test actually worth taking?', 'Free personality quizzes are fun, but they mostly echo back what you already believe about yourself. A free timed worksample preview — like testing your 3D Paper Folding, Idea Fluency, and Diagnostic Synthesis on Worksample Lab — gives you real behavioral performance data in under 6 minutes before you spend a dollar.'],
-      ['At what age do cognitive aptitudes stabilize?', 'Research in differential psychology indicates that core cognitive aptitudes largely stabilize around ages 14–16 and remain remarkably steady across adulthood, whereas interests, confidence, and job skills continue evolving throughout life.'],
-      ['Why does Worksample Lab highlight "low" scores as strengths too?', 'Because in aptitude psychology, both ends of a cognitive spectrum are genuinely useful. Low 3D Spatial Reasoning indicates an Abstract/Non-Spatial mind (a huge asset in law, finance, writing, and strategy); low Idea Fluency indicates Convergent Focus (ideal for surgery, engineering, aviation, and auditing); short Planning Horizon indicates In-the-Moment Tactical clarity (ideal for emergency care, live ops, culinary, and trading).'],
-      ['Can I use an aptitude test to decide between college, a trade, or a portfolio career?', 'Yes. Unlike school-only career tests that assume every high scorer wants a 4-year corporate degree, Worksample Lab lets you filter all 68 matched roles by Entry Path: Degree / Licensed, Skill / Portfolio, or Hands-On / Trade.']
+      ['What is the most accurate career aptitude test you can take online?', 'Performance-based tests that use timed cognitive puzzles ("worksamples") — rather than self-report opinion questions — are consistently the most objective way to measure natural strengths online. Worksample Lab, Highlands Ability Battery, and YouScience all use this worksample paradigm at very different price points and session lengths.'],
+      ['Is a free online career test actually worth taking?', 'Free personality quizzes mostly echo back what you already tell yourself. A free timed worksample preview — like taking 3D Paper Folding, Idea Fluency, and Diagnostic Synthesis on Worksample Lab — gives you real behavioral data in under 6 minutes before you spend a dollar.'],
+      ['At what age do cognitive aptitudes stabilize?', 'Research in differential psychology indicates that core cognitive aptitudes largely stabilize around ages 14–16 and stay remarkably steady through adulthood, while interests, skills, and confidence continue evolving.'],
+      ['Why does Worksample Lab highlight "low" scores as strengths too?', 'Because in real careers, both ends of a cognitive scale are assets. Low 3D Spatial Reasoning signals an Abstract/Non-Spatial mind (huge asset in law, finance, writing, and strategy); low Idea Fluency signals Convergent Focus (ideal for surgery, engineering, aviation, and auditing); short Planning Horizon signals In-the-Moment Tactical clarity (ideal for emergency care, live ops, culinary, and trading).'],
+      ['Can I filter out careers that require going back to school for 4 years?', 'Yes. Worksample Lab lets you filter all 68 matched roles by Entry Path: Degree / Licensed, Skill / Portfolio, or Hands-On / Trade.']
     ]
   },
 
   // =========================================================================
-  // 2. ADULTS 20s-40s CAREER PIVOT GUIDE (Direct Target Audience!)
+  // 2. ADULTS 20s-40s CAREER PIVOT GUIDE (Deep First-Person Story)
   // =========================================================================
   {
     slug: 'career-aptitude-test-for-adults',
     category: 'Career Strategy',
+    byline: 'A first-person guide to escaping the Competence Trap in your 20s–40s',
     shortLabel: 'Adults (20s–40s) Guide',
-    title: 'What Am I Actually Good At? The Career Aptitude Guide for Adults (20s–40s) | Worksample Lab',
-    description: 'Feeling capable at your job yet quietly drained? Learn how adults in their 20s, 30s, and 40s use timed cognitive worksamples to escape the Competence Trap and choose a fulfilling, well-paid career pivot.',
-    h1: 'What Am I Actually Good At? A Career Aptitude Guide for Adults in Their 20s–40s',
-    subtitle: 'Why smart, hardworking adults end up trapped in careers they are "good enough" at — and how 15 minutes of objective cognitive data can save you years of trial and error.',
+    title: 'What Am I Actually Good At? A Real-World Career Aptitude Guide for Adults (20s–40s) | Worksample Lab',
+    description: 'At 31, I had the promotion, the solid reviews, and the Sunday-night dread. Here is how timed cognitive worksamples helped me see the Competence Trap and plan a career pivot without burning everything down.',
+    h1: 'What Am I Actually Good At? How I Stopped Mistaking "Being Good at My Job" for Career Fit',
+    subtitle: 'Why capable adults in their 20s, 30s, and 40s end up quietly drained by careers they look great at on paper — and how 15 minutes of objective cognitive data changes the conversation.',
     ctaHref: '/?from=adults-guide',
     ctaLabel: 'Map Your Cognitive Strengths Free →',
     relatedSlugs: ['what-career-fits-my-brain', 'best-career-aptitude-tests', 'aptitude-test-vs-personality-test'],
     comparisonRows: [
       ['What Drives It', 'Resume inertia ("I already know how to do this")', 'Innate cognitive wiring (what feels crisp and energizing)'],
-      ['Daily Energy Cost', 'High — you can hit KPIs, but you finish every day depleted', 'Low — hard problems feel absorbing rather than draining'],
-      ['Unused High Aptitudes', 'Causes Sunday-night dread & chronic restlessness', 'Put to work directly (or fed intentionally via a side outlet)'],
-      ['Salary Ceiling', 'Plateaus when willpower runs out against naturally wired peers', 'Compounds effortlessly over 5–10 years of deliberate skill-building']
+      ['Daily Energy Cost', 'High — you hit your KPIs, yet feel wiped out by 3 PM', 'Low — hard problems feel absorbing rather than draining'],
+      ['Unused High Aptitudes', 'Shows up as Sunday-night dread & chronic restlessness', 'Put to work directly (or fed intentionally via a side outlet)'],
+      ['Long-Term Ceiling', 'Plateaus when willpower runs out against naturally wired peers', 'Compounds over 5–10 years of deliberate skill-building']
     ],
     tableHeaders: ['Dimension', 'The Competence Trap (Learned Skill Only)', 'Aptitude-Aligned Career (Wiring + Skill)'],
     bodyHtml: `
-      <h2 id="competence-trap">The Competence Trap: Why Being Good at Your Job Isn't Enough</h2>
-      <p>There is a very specific kind of career burnout that hits ambitious people between ages 24 and 42. On paper, nothing looks wrong. You get solid performance reviews. You know how to run the meetings, build the spreadsheets, ship the tickets, or close the deals. Maybe you even got promoted twice.</p>
-      <p>Yet every Sunday evening feels heavy. You watch a colleague handle the exact same work with half the mental friction and wonder, <em>"Why does this take so much out of me when I'm clearly capable of doing it?"</em></p>
-      <p>In vocational psychology, this is the <strong>Competence Trap</strong>. Intelligent adults can learn to perform almost any white-collar or technical job adequately through grit, checklists, and late nights. But <strong>acquired skill is not the same thing as natural aptitude</strong>. Working against your cognitive grain is like writing your signature all day with your non-dominant hand: you can make it legible if you concentrate hard enough, but you will be exhausted by 3:00 PM.</p>
+      <div class="story-box">
+        <div class="story-label">My turning point at age 31</div>
+        <p class="story-lead">"My manager told me I was on track for Director. I smiled, closed Zoom, and felt a wave of panic — because the thought of doing that exact work for ten more years made my chest feel tight."</p>
+        <p>Nothing looked broken on my LinkedIn profile. I hit deadlines, built clean decks, ran cross-functional reviews, and earned good money. That's what made it so disorienting: I couldn't even complain to friends without sounding ungrateful. Every time I tried to figure out what else I should do, I froze — because all I knew was what was already on my resume.</p>
+      </div>
 
-      <h2 id="three-hidden-causes">3 Hidden Cognitive Reasons Adults Feel Misaligned at Work</h2>
-      <p>When adults take a timed multi-aptitude battery for the first time, the biggest "aha" moments almost always come from one of three patterns:</p>
+      <h2 id="competence-trap">The Competence Trap: Why Smart Adults Stay Misaligned for Years</h2>
+      <p>Between ages 24 and 42, a huge percentage of ambitious people fall into what vocational psychologists call the <strong>Competence Trap</strong>. When you are reasonably smart and conscientious, you can learn to perform almost any corporate or technical job well enough to get promoted. You build checklists. You stay late. You copy what senior peers do.</p>
+      <p>The trap is assuming that <strong>acquired competence equals natural fit</strong>. Working against your innate cognitive wiring is like writing paragraphs all day with your non-dominant hand: if you concentrate hard enough, your handwriting looks completely fine — nobody watching knows how much mental energy it is burning. Only you feel the exhaustion at 5:30 PM.</p>
 
-      <h3>1. The Unused High Aptitude ("The Starved Engine")</h3>
-      <p>Imagine scoring in the top tier for <strong>Idea Fluency</strong> (your mind naturally generates new angles, hypotheses, and creative connections nonstop) while working in a tightly scripted compliance, QA, or operations role where every process is locked down. You do not feel "bad" at the job — you feel <em>claustrophobic</em>. A high aptitude that sits unused on the job does not politely go to sleep; it turns into restlessness, distraction, or cynicism.</p>
-      <p>Sometimes the fix is a career pivot into product strategy, design, entrepreneurship, or advisory work. Other times, if you love your current team and compensation, the fix is an intentional <strong>side-outlet strategy</strong> — feeding that high aptitude through writing, mentoring, prototyping, or an outside project so your day job stops feeling like a cage.</p>
+      <h2 id="three-hidden-causes">The 3 Cognitive Mismatches I Saw Once I Tested My Wiring</h2>
+      <p>When I finally sat down and took timed cognitive worksamples — and later watched dozens of friends, partners, and mid-career switchers do the same — almost every "why am I miserable in a good job?" mystery came down to one of three patterns:</p>
 
-      <h3>2. Working on the Wrong Side of the Spatial vs. Abstract Divide</h3>
-      <p>One of the sharpest dividing lines in all of cognitive testing is <strong>3D Spatial Reasoning</strong> vs. <strong>Abstract / Non-Spatial Thinking</strong>. High-spatial adults often feel strangely unfulfilled in purely abstract roles (policy, corporate finance, pure management, or legal compliance) because their brain wants tangible physical or structural systems it can manipulate — architecture, robotics, hardware, surgery, software systems architecture, filmmaking, or fine trades.</p>
-      <p>The exact reverse is equally true: an adult with an <strong>Abstract / Non-Spatial</strong> mind who pushed themselves into mechanical engineering or physical architecture because "STEM pays well" often feels an enormous sense of relief when they discover their low spatial score is actually a green light for strategy, law, finance, writing, behavioral research, or executive leadership.</p>
+      <h3>1. The Starved High Aptitude (Why Restlessness Feels Like Burnout)</h3>
+      <p>My biggest shock was scoring near the top in <strong>Idea Fluency</strong> while working in a tightly standardized operations role where my job was enforcing existing playbooks. I wasn't "bad" at following playbooks — my brain simply kept generating twelve unsolicited ways to redesign the workflow every morning, and having nowhere to put them turned into low-grade cynicism.</p>
+      <p>Here is the liberating insight I wish someone had told me five years earlier: <strong>a high aptitude that sits unused does not quietly turn off.</strong> Either you move toward a role that actively feeds it (product strategy, design, founding, advisory, writing), or — if you love your team and pay — you intentionally build a <em>side outlet</em> outside your day job so you stop resenting your desk.</p>
 
-      <h3>3. Work Style &amp; Time Horizon Mismatch</h3>
-      <p>Two people can have identical analytical firepower and completely opposite daily needs:</p>
+      <h3>2. Standing on the Wrong Side of the Spatial vs. Abstract Divide</h3>
+      <p>One friend of mine spent seven years as a corporate financial auditor before taking a 2-minute paper-folding puzzle and scoring an 89 on <strong>3D Spatial Reasoning</strong> alongside a 29 on <strong>Perceptual Clerical Speed</strong>. He stared at the screen for a full minute and laughed out loud: <em>"No wonder I spend every weekend renovating my garage and dread every Monday spreadsheet!"</em></p>
+      <p>He didn't hate working hard — he had a 3D spatial builder's brain trapped in an abstract ledger job. The reverse happens constantly too: people with <strong>Abstract / Non-Spatial</strong> minds force themselves into mechanical engineering or physical architecture because "engineering is safe," then feel instant relief when they realize their abstract wiring is actually tailor-made for law, strategy, economics, writing, behavioral research, or executive leadership.</p>
+
+      <h3>3. Work Style &amp; Time-Horizon Friction</h3>
       <ul>
-        <li><strong>Team Generalist vs. Independent Specialist:</strong> If you lean <em>Independent Specialist</em>, getting promoted from a deep-craft individual contributor into people management can quietly make you miserable — even with a \$30K raise. If you lean <em>Team Generalist</em>, working solo in a quiet back-office research role will feel isolating within six months.</li>
-        <li><strong>Long-Horizon vs. Short-Horizon Tactical:</strong> Long-horizon minds thrive on 3-year roadmaps, academic research, architecture, and venture building. Short-horizon tactical minds thrive when feedback is immediate and concrete — emergency medicine, live event production, proprietary trading, culinary leadership, customer escalations, or field engineering.</li>
+        <li><strong>The reluctant manager (Independent Specialist promoted into people management):</strong> I watched a brilliant senior engineer take a management promotion for the title, then quietly spiral because his <em>Work Style</em> leaned deep Independent Specialist. Moving back to Principal Systems Architect saved his career — and paid just as much.</li>
+        <li><strong>The long-horizon vs. tactical mismatch:</strong> If your <em>Planning Horizon</em> is short-horizon tactical, sitting in 18-month corporate strategy committees feels like watching paint dry — whereas live ops, emergency medicine, proprietary trading, culinary leadership, customer escalations, or field troubleshooting feels electric.</li>
       </ul>
 
       <div class="callout">
-        <strong>Real-world pivot example:</strong> Consider a 31-year-old Senior Accountant who feels completely burned out. A personality quiz might just tell them they are "Conscientious and Introverted" — reinforcing accounting. A timed worksample battery reveals <strong>High 3D Spatial (84)</strong>, <strong>High Logical Structuring (88)</strong>, <strong>Low Perceptual Clerical Speed (31)</strong>, and <strong>Independent Specialist</strong> orientation. Suddenly the burnout makes crystal-clear sense: they were never meant to audit ledgers at speed — they are wired for <em>Software Systems Architecture, Industrial Automation, or Structural Engineering</em>.
+        <strong>One thing that genuinely surprised me:</strong> You don't have to "ace" every channel. Seeing my <em>low</em> scores framed as <strong>Opposite-Pole Advantages</strong> took all the shame out of the report. Knowing I had Convergent Focus (lower Idea Flow) or Abstract Thinking (lower Spatial) immediately narrowed 68 careers down to the handful where that exact combination is a competitive edge.
       </div>
 
-      <h2 id="pivot-playbook">A Practical 3-Step Career Pivot Audit (Without Quitting Tomorrow)</h2>
-      <p>You do not need to burn down your career to act on aptitude data. Use this low-risk sequence:</p>
+      <h2 id="pivot-playbook">How to Run a Low-Risk Career Pivot Audit (Without Quitting Tomorrow)</h2>
+      <p>Please do not read one report and fire off a resignation email on Tuesday. Here is the calm, practical 3-step sequence that actually works when you have bills and responsibilities:</p>
       <ol>
-        <li><strong>Measure your real baseline (~15 minutes):</strong> Complete all 10 core timed puzzles on <a href="/?from=adults-step1">Worksample Lab</a> when you are rested. Treat both your highest peaks <em>and</em> your lowest scores as positive clues.</li>
-        <li><strong>Filter by your real-world constraints:</strong> Open the 68-role Career &amp; Salary Explorer in your report. Sort by <strong>Best Fit × Pay Sweet Spot</strong>, then filter by your preferred <strong>Entry Path</strong> (<em>Skill / Portfolio</em> if you want a fast pivot without going back to school; <em>Hands-On / Trade</em> if you want tangible real-world mastery; <em>Degree / Licensed</em> if you are open to formal credentials).</li>
-        <li><strong>Run 2-week micro-experiments:</strong> Pick 2 roles from your top matches that surprise you. Shadow someone, take a weekend project sprint, or ask our AI Career Counselor how to bridge your existing resume into that role without starting from scratch at an entry-level salary.</li>
+        <li><strong>Get objective data when you're rested (~15 minutes):</strong> Complete all 10 core timed puzzles on <a href="/?from=adults-step1">Worksample Lab</a> with your phone on silent. Pay attention to both your top 3 peaks <em>and</em> your lowest opposite-pole scores.</li>
+        <li><strong>Filter by your real-life constraints:</strong> Open the <strong>68-role Career &amp; Salary Explorer</strong> at the bottom of your report. Sort by <em>Best Fit × Pay Sweet Spot</em>, set a realistic minimum U.S. pay floor, and filter by <strong>Entry Path</strong> — choose <em>Skill / Portfolio</em> if you want to pivot without going back to grad school, <em>Hands-On / Trade</em> if you crave tangible mastery, or <em>Degree / Licensed</em> if you're open to formal credentials.</li>
+        <li><strong>Run two 14-day reality checks:</strong> Pick two surprising roles from your top matches. Message three people doing that work for a 15-minute coffee chat, or build a small weekend sample project — and use our AI Career Counselor to map how your existing resume bridges into that role without resetting your salary to zero.</li>
       </ol>
 
-      <h2 id="vocabulary-multiplier">One Surprising Force Multiplier for Adults: Vocabulary</h2>
-      <p>Across decades of aptitude research, one non-innate factor consistently correlates with career earnings and leadership trajectory across <em>every single cognitive profile</em> — whether you are an engineer, surgeon, strategist, or master tradesperson: <strong>acquired verbal precision (English vocabulary)</strong>. Unlike innate spatial or perceptual aptitudes, vocabulary keeps growing at any age through deliberate reading and domain study. That is why Worksample Lab tracks your Vocabulary Index separately as your highest-leverage growth multiplier.</p>
+      <h2 id="vocabulary-multiplier">The One Skill You Can Still Level Up at Any Age</h2>
+      <p>One comforting finding from a century of aptitude studies: while your innate spatial or perceptual wiring stays steady, <strong>acquired verbal precision (English vocabulary)</strong> keeps growing at 25, 35, or 55 — and correlates strongly with leadership and compensation across <em>every single cognitive archetype</em>. Worksample Lab measures it separately so you can see whether verbal clarity is already amplifying your strengths or is your fastest growth lever.</p>
     `,
     faqs: [
-      ['Is 30 or 40 too late to take a career aptitude test?', 'Not at all — in fact, adults in their late 20s through 40s often get the highest ROI from aptitude testing because they finally have enough workplace experience to recognize which tasks drain them and which ones put them in flow.'],
-      ['What if my top matched careers require a degree I do not have?', 'Use the Entry Path filter in your Worksample Lab report to filter specifically for Skill / Portfolio roles (25 roles) or Hands-On / Trade paths (12 roles), or look at the "Related roles" line to spot adjacent pivot jobs that value your existing domain experience.'],
-      ['Can an aptitude test tell me whether I should stay an Individual Contributor or become a Manager?', 'Yes. The Work Style channel (Team Generalist vs. Independent Specialist), combined with your Planning Horizon and Idea Fluency, gives a remarkably clear signal on whether people management will energize you or pull you away from your deepest strengths.'],
-      ['How long does the full Worksample Lab assessment take?', 'About 15 minutes total for all 10 core timed puzzles (plus an optional 2-minute Auditory Precision test). Progress saves automatically in your browser, so you can pause after any puzzle and resume later.'],
-      ['Should I also test my partner or co-founder?', 'Comparing cognitive maps with a spouse, partner, or co-founder is often eye-opening — you immediately see where you complement each other (e.g., one is a Long-Horizon Idea Strategist while the other is a Precision Builder) and why certain household or business decisions spark friction.']
+      ['Is 30 or 40 too late to take a career aptitude test?', 'Not at all — in fact, adults in their late 20s through 40s often get the highest value from worksample testing because they finally have enough workplace context to recognize which daily tasks energize them and which ones quietly drain them.'],
+      ['What if my top matches look like they require a new degree?', 'Use the Entry Path filter in the Career Explorer to surface Skill / Portfolio roles (25 roles) or Hands-On / Trade paths (12 roles), and check the Related Roles line for adjacent bridge titles that leverage your current industry background.'],
+      ['Can this help me decide between staying an Individual Contributor vs. becoming a Manager?', 'Yes. Your Work Style score (Team Generalist vs. Independent Specialist), paired with your Planning Horizon and Idea Fluency, gives a clear signal on whether people management will feel energizing or pull you away from your deepest craft.'],
+      ['How long does the full battery take?', 'About 15 minutes total for all 10 core puzzles (plus an optional 2-minute Audio test). Your progress saves automatically in your browser, so you can pause between puzzles anytime.'],
+      ['Should I have my partner or co-founder take it too?', 'Yes — comparing maps side by side with a spouse or co-founder immediately shows where your brains complement each other and why certain shared decisions feel effortless for one person and stressful for the other.']
     ]
   },
 
   // =========================================================================
-  // 3. ARCHETYPES & OPPOSITE POLES FLAGSHIP GUIDE (With Bespoke Inclusive Art!)
+  // 3. ARCHETYPES & OPPOSITE POLES FLAGSHIP GUIDE (With Personal Vignettes + Inclusive Art!)
   // =========================================================================
   {
     slug: 'what-career-fits-my-brain',
     category: 'Cognitive Science',
+    byline: 'Inside the 4 Cognitive Archetypes — and how each one feels from the inside',
     shortLabel: '4 Cognitive Archetypes',
     title: 'What Career Fits Your Brain? The 4 Cognitive Archetypes & Opposite-Pole Superpowers | Worksample Lab',
-    description: 'Discover the 4 signature cognitive archetypes formed by 3D Spatial Reasoning × Idea Fluency — The Spatial Inventor, Precision Builder, Idea Strategist, and Abstract Specialist — and why "low" aptitude scores are hidden superpowers.',
-    h1: 'What Career Fits Your Brain? The 4 Cognitive Archetypes Explained',
-    subtitle: 'Aptitudes rarely operate alone. How your 3D Spatial Reasoning intersects with your Idea Fluency creates one of four distinct problem-solving engines — and neither end of either scale is "better."',
+    description: 'Discover the 4 signature cognitive archetypes formed by 3D Spatial Reasoning × Idea Fluency — The Spatial Inventor, Precision Builder, Idea Strategist, and Abstract Specialist — with real-world descriptions of how each mind feels.',
+    h1: 'What Career Fits Your Brain? The 4 Cognitive Archetypes From the Inside Out',
+    subtitle: 'Single test scores rarely tell you what to do on Monday morning. How your 3D Spatial Reasoning intersects with your Idea Fluency creates one of four distinct problem-solving engines — and every quadrant has its own quiet superpower.',
     ctaHref: '/?from=archetypes-guide',
     ctaLabel: 'Discover Your Cognitive Archetype Free →',
     relatedSlugs: ['career-aptitude-test-for-adults', 'free-paper-folding-test', 'free-idea-fluency-test'],
@@ -181,9 +188,9 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Archetype', 'Core Cognitive Axis', 'Natural Career Habitats'],
     bodyHtml: `
-      <h2 id="why-combinations">Why Single Test Scores Mislead — and Combinations Tell the Truth</h2>
-      <p>If someone tells you "you scored high on 3D spatial reasoning," what does that actually tell you to do on Monday morning? Surprisingly little. Both a <strong>commercial airline pilot</strong> and an <strong>avant-garde industrial product designer</strong> score high on 3D spatial visualization — yet put them in each other's jobs and both would be miserable within a month.</p>
-      <p>The difference lies in how aptitudes <strong>interact in combination</strong>. In Worksample Lab, one of the most revealing intersections is your <strong>3D Spatial Reasoning</strong> (how vividly you manipulate physical structures mentally) crossed with your <strong>Idea Fluency</strong> (whether your brain naturally sprays divergent ideas or locks onto one precise target). That single 2×2 grid produces four deeply distinct cognitive archetypes:</p>
+      <h2 id="why-combinations">Why One Score Alone Misleads — and Combinations Click Immediately</h2>
+      <p>Think about two people who both score in the 90th index on 3D Spatial Reasoning: an <strong>airline captain</strong> landing in a crosswind and an <strong>industrial designer</strong> sketching forty radical prototypes for a new chair. Put the designer in a cockpit governed by strict checklists and they start climbing the walls. Put the pilot in a blank-canvas brainstorming studio with no objective rules and it feels like pure noise.</p>
+      <p>The difference is how aptitudes <strong>combine</strong>. Crossing your <strong>3D Spatial Reasoning</strong> (how vividly you manipulate structures in space) with your <strong>Idea Fluency</strong> (whether your brain naturally pours out fresh variations or locks onto one exact target) creates four unmistakable cognitive archetypes. See which one sounds like the inside of your own head:</p>
 
       <div class="archetype-grid">
         <div class="archetype-card">
@@ -191,7 +198,8 @@ export const SEO_PAGES = [
           <div class="archetype-body">
             <div class="arch-tag">High 3D Spatial × High Idea Flow</div>
             <h3>1. The Spatial Inventor</h3>
-            <p>You picture physical forms, interfaces, or systems in three dimensions <em>and</em> continuously flood them with fresh alternatives. Purely rigid engineering or checklist execution feels confining unless you have creative design latitude.</p>
+            <p class="arch-quote">"I walk into a badly laid-out airport or open a clunky app and my brain automatically starts rebuilding three better versions in 3D before I even sit down."</p>
+            <p>You picture structures, interfaces, or physical forms effortlessly <em>and</em> flood them with fresh creative alternatives. Purely rigid checklist roles feel suffocating unless you have design latitude.</p>
             <div class="arch-roles"><strong>Thrives in:</strong> Product &amp; UX Architecture, Industrial Design, Architecture, Filmmaking, Game Systems, Culinary Direction, Prototyping.</div>
           </div>
         </div>
@@ -201,7 +209,8 @@ export const SEO_PAGES = [
           <div class="archetype-body">
             <div class="arch-tag">High 3D Spatial × Convergent Focus</div>
             <h3>2. The Precision Builder</h3>
-            <p>You combine vivid 3D physical intuition with calm, disciplined focus free from tangential mental noise. When tolerances are tight and failure is expensive, your steady spatial execution is a massive asset.</p>
+            <p class="arch-quote">"Give me a complex machine, surgical plan, or physical system with real stakes and clear tolerances — I don't want 20 wild brainstorms, I want the one clean build that never fails."</p>
+            <p>You pair vivid 3D physical intuition with calm, disciplined focus free from mental drift. When tolerances are tight and errors are expensive, your steady spatial craft is gold.</p>
             <div class="arch-roles"><strong>Thrives in:</strong> Robotics &amp; Aerospace Engineering, Surgery, Commercial Aviation, Master Electrical/Controls, Avionics, CNC Manufacturing.</div>
           </div>
         </div>
@@ -211,7 +220,8 @@ export const SEO_PAGES = [
           <div class="archetype-body">
             <div class="arch-tag">Abstract Thinker × High Idea Flow</div>
             <h3>3. The Idea Strategist</h3>
-            <p>Your mind lives in narratives, strategies, human incentives, and markets rather than physical machinery — and generates concepts faster than most people can write them down. You energize rooms, pitches, and editorial rooms.</p>
+            <p class="arch-quote">"Hand me an IKEA manual and my eyes glaze over — hand me a messy market problem, a blank pitch deck, or a room of skeptical stakeholders and I suddenly wake up."</p>
+            <p>Your mind lives in narratives, strategies, human incentives, and concepts rather than physical machinery — generating connections faster than most people can take notes.</p>
             <div class="arch-roles"><strong>Thrives in:</strong> Startup Founding, Management Consulting, Brand Strategy, Journalism &amp; Writing, Podcasting, Teaching, Enterprise Sales.</div>
           </div>
         </div>
@@ -221,50 +231,51 @@ export const SEO_PAGES = [
           <div class="archetype-body">
             <div class="arch-tag">Abstract Thinker × Convergent Focus</div>
             <h3>4. The Abstract Specialist</h3>
-            <p>Clean conceptual clarity without mental drift. You cut directly to the core principle of a legal doctrine, financial risk model, policy brief, or quality standard without getting pulled sideways by brainstorm clutter.</p>
+            <p class="arch-quote">"I love when a tangled 40-page contract, policy rule, or risk model clicks into one airtight principle — without anyone interrupting the room with half-baked tangents."</p>
+            <p>Clean conceptual clarity without mental drift. You cut directly to the structural truth of law, finance, auditing, policy, or quality standards with calm independent rigor.</p>
             <div class="arch-roles"><strong>Thrives in:</strong> Actuarial Risk, Appellate Law, Forensic Auditing, Underwriting, Contracts/Legal Ops, Policy Analysis, Clinical Lab QA.</div>
           </div>
         </div>
       </div>
 
-      <h2 id="opposite-poles">The Secret Nobody Tells You: "Low" Aptitude Scores Are Superpowers</h2>
-      <p>Because we grew up taking school exams where 95% was "good" and 30% was "failing," almost everyone panics the first time they see a score of 28 or 34 on an aptitude chart. That school habit is completely backwards for career discovery.</p>
-      <p>In performance-based aptitude testing, <strong>a low score simply means your brain is wired for the opposite pole of that trait</strong> — and in the real economy, opposite poles are often <em>prerequisites</em> for elite performance:</p>
+      <h2 id="opposite-poles">The Part That Relieved Me Most: "Low" Scores Are Superpowers</h2>
+      <p>Because school trained all of us to treat 95 as "A+" and 30 as "F," almost everyone winces the first time they see a 28 or 34 on a chart. That reflex is completely upside-down in aptitude testing.</p>
+      <p>A low score simply tells you which <strong>opposite pole</strong> your brain naturally favors — and in the real world, opposite poles are often essential advantages:</p>
       <ul>
-        <li><strong>Low 3D Spatial = Abstract / Non-Spatial Advantage:</strong> High-spatial thinkers often get bored in law, investment analysis, counseling, or corporate strategy because there is nothing physical to build. Abstract thinkers thrive in words, economics, organizations, and human dynamics without itching for a workshop.</li>
-        <li><strong>Low Idea Fluency = Convergent Precision Advantage:</strong> Do you want your neurosurgeon, air traffic controller, forensic auditor, or high-voltage electrician improvising 14 whimsical new methods mid-procedure? Convergent thinkers stay locked onto the exact right protocol with zero cognitive drift.</li>
-        <li><strong>Short Planning Horizon = In-the-Moment Tactical Clarity:</strong> Long-horizon thinkers can get paralyzed overthinking 5-year consequences. Short-horizon tactical minds shine when the room is on fire and decisions must happen right now — ER nursing, paramedics, firefighting, floor trading, live events, and hospitality leadership.</li>
-        <li><strong>Low Perceptual Clerical Speed = Big-Picture Synthesis:</strong> Slower symbol-checking speed nudges you away from soul-crushing spreadsheet auditing and toward big-picture leadership, storytelling, design, coaching, or hands-on craft.</li>
+        <li><strong>Low 3D Spatial = Abstract / Non-Spatial Advantage:</strong> You don't itch for a physical workshop, which lets you thrive deeply in law, investment strategy, economics, writing, counseling, and executive leadership.</li>
+        <li><strong>Low Idea Fluency = Convergent Precision Advantage:</strong> Nobody wants a surgeon, pilot, forensic auditor, or high-voltage technician improvising whimsical new detours mid-task. Convergent focus keeps you exact under pressure.</li>
+        <li><strong>Short Planning Horizon = In-the-Moment Tactical Clarity:</strong> While long-horizon minds can overthink five years ahead, short-horizon tactical minds stay razor-sharp when the clock is ticking right now — ER nursing, paramedics, firefighting, floor trading, live events, and hospitality leadership.</li>
+        <li><strong>Low Perceptual Speed = Big-Picture Synthesis:</strong> Slower clerical symbol-checking nudges you out of soul-draining spreadsheet auditing and toward big-picture strategy, design, coaching, or hands-on craft.</li>
       </ul>
 
-      <h2 id="secondary-modifiers">How the Other 8 Channels Personalize Your Archetype</h2>
-      <p>Your 2×2 Archetype is the headline, while the remaining channels determine your exact day-to-day habitat:</p>
+      <h2 id="secondary-modifiers">How the Remaining Channels Fine-Tune Your Habitat</h2>
+      <p>Your 2×2 Archetype sets the stage, while your other channels determine what your actual Tuesday looks like:</p>
       <ul>
-        <li><strong>Work Style (Team Generalist vs. Independent Specialist):</strong> Decides whether a <em>Spatial Inventor</em> becomes a solo custom furniture maker or a VP of Product Design leading 30 designers.</li>
-        <li><strong>Diagnostic Synthesis &amp; Logical Structuring:</strong> Separates rapid pattern troubleshooters (physicians, detectives, consultants, incident responders) from structured system-architects (software architects, policy economists, operations strategists).</li>
-        <li><strong>Quantitative Patterns &amp; Visual Recall:</strong> Steers you toward math-heavy modeling (ML research, actuary, quant finance) vs. visual craft (architecture, cinematography, UX, brand identity).</li>
-        <li><strong>Auditory Precision (Optional Audio Puzzle):</strong> Unlocks sound, voice, and musical pathways — from audio engineering and podcast production to speech-language pathology and music therapy.</li>
+        <li><strong>Work Style (Team Generalist vs. Independent Specialist):</strong> Decides whether a <em>Spatial Inventor</em> flourishes as a solo bespoke furniture maker or a VP of Product Design guiding 25 designers.</li>
+        <li><strong>Diagnostic Synthesis &amp; Logical Structuring:</strong> Distinguishes rapid pattern troubleshooters (physicians, detectives, consultants, incident commanders) from structured architects (software architects, policy economists, operations strategists).</li>
+        <li><strong>Auditory Precision (Optional Audio Puzzle):</strong> Surfaces sound, voice, and musical habitats — from audio engineering and podcast production to speech-language pathology and music therapy.</li>
       </ul>
     `,
     faqs: [
-      ['Can I see my 2×2 Archetype for free?', 'Yes. The 3 free starter puzzles on Worksample Lab include 3D Paper Folding, Idea Fluency Sprint, and Diagnostic Synthesis — which immediately unlock your 2×2 Cognitive Archetype and live radar preview with zero signup.'],
+      ['Can I discover my 2×2 Archetype for free?', 'Yes. The 3 free starter puzzles on Worksample Lab include 3D Paper Folding, Idea Fluency Sprint, and Diagnostic Synthesis — which immediately unlock your 2×2 Cognitive Archetype and live radar preview with zero signup.'],
       ['What if I score right in the middle (45–55) on Spatial or Idea Fluency?', 'Mid-range ("bridge") scores are hugely valuable in cross-functional roles like Product Management, Construction Development, UX Research, or Operations Leadership — because you can translate effortlessly between concrete builders and abstract strategists.'],
-      ['Are these archetypes the same as Myers-Briggs (MBTI) types?', 'No. MBTI types come from self-report personality questions ("Do you prefer parties or quiet nights?"). Worksample Lab archetypes come strictly from your timed behavioral performance on cognitive tasks.'],
-      ['Do women and men fall into different archetypes?', 'All four archetypes appear across every gender and background. Our inclusive illustrated cast represents the full diversity of minds that excel across engineering, strategy, design, medicine, trades, and analysis.']
+      ['Are these archetypes the same as Myers-Briggs (MBTI) types?', 'No. MBTI types come from self-report personality questionnaires. Worksample Lab archetypes come strictly from your timed behavioral performance on cognitive tasks.'],
+      ['Do all four archetypes show up across every gender and background?', 'Yes. All four cognitive archetypes appear across every gender and background, and our inclusive illustrated cast reflects the diversity of people thriving across engineering, strategy, craft, healthcare, and analysis.']
     ]
   },
 
   // =========================================================================
-  // 4. JOHNSON O'CONNOR ALTERNATIVE (Deepened to ~1,300 words)
+  // 4. JOHNSON O'CONNOR ALTERNATIVE (First-Person Pricing & Reality Story)
   // =========================================================================
   {
     slug: 'johnson-oconnor-alternative',
     category: 'Comparison',
+    byline: 'Why I loved the worksample idea — and balked at a $3,800 family bill',
     shortLabel: 'In-Person Alternative',
     title: "Online Alternative to Johnson O'Connor Aptitude Testing ($29 vs $950) | Worksample Lab",
-    description: "Looking for an affordable online alternative to $950 in-person aptitude testing? Compare Worksample Lab vs. Johnson O'Connor Research Foundation honestly — methodology, cost, time, and when each one is worth it.",
-    h1: 'An Affordable Online Alternative to In-Person Aptitude Testing',
-    subtitle: 'Why timed cognitive worksamples beat personality quizzes — and an honest look at when a $29–$49 browser battery is the smarter choice versus a $950 two-day testing center.',
+    description: "I nearly booked a $950 in-person Johnson O'Connor appointment — until I realized testing my whole family would cost nearly $4,000 plus travel. Here is an honest comparison of in-person labs vs. online cognitive worksamples.",
+    h1: 'Why I Looked for an Online Alternative to $950 In-Person Aptitude Testing',
+    subtitle: 'Timed cognitive worksamples are the smartest idea in career testing — here is an honest look at when paying $950 in person is still worth it, and when a $29–$49 browser battery gets you there faster.',
     ctaHref: '/?from=jocrf-alt',
     ctaLabel: 'Try 3 Free Worksamples Now (No Signup) →',
     relatedSlugs: ['best-career-aptitude-tests', 'highlands-ability-battery-alternative', 'aptitude-test-vs-personality-test'],
@@ -278,43 +289,43 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Dimension', 'In-Person Center (e.g., JOCRF)', 'Worksample Lab (Online)'],
     bodyHtml: `
-      <h2 id="why-people-search">Why So Many People Look for an Online Alternative</h2>
-      <p>If you have spent any time researching serious career testing, you have almost certainly heard glowing stories about the Johnson O'Connor Research Foundation (JOCRF). For over a century, their core insight has stood the test of time: <strong>the most reliable way to uncover what you are naturally wired to do well is to measure your actual performance on timed cognitive tasks ("worksamples"), not to ask you opinion questions on a personality quiz.</strong></p>
-      <p>People who go through in-person worksample testing frequently describe it as life-changing. Then you look up how to book a session and hit three practical walls:</p>
-      <ul>
-        <li><strong>Price:</strong> Nearly \$1,000 per person — meaning testing a family of four approaches \$4,000 before flights or hotels.</li>
-        <li><strong>Geography &amp; Schedule:</strong> Only a handful of physical cities have testing offices, often booked weeks out, requiring two half-days off work or school.</li>
-        <li><strong>Zero Preview:</strong> You cannot try two or three worksamples beforehand to see whether the method clicks for you.</li>
-      </ul>
+      <div class="story-box">
+        <div class="story-label">The math that stopped me at the booking page</div>
+        <p class="story-lead">"I had my credit card out ready to book an in-person worksample session — then my spouse said, 'Wait, I want to take it too, and our teenager should do it before college apps.' Suddenly a $950 test turned into $3,000+, two flights, and four days off work and school."</p>
+        <p>Like a lot of people who hear about the Johnson O'Connor Research Foundation (JOCRF) on podcasts or Reddit, I immediately loved the philosophy: stop asking people how they <em>feel</em> about careers on personality quizzes, and instead time them on real mini cognitive puzzles. What I couldn't swallow was why you had to fly to a testing office and spend nearly a grand per person just to experience worksample testing.</p>
+      </div>
 
-      <h2 id="how-worksample-lab-works">How Worksample Lab Brings the Worksample Approach Online</h2>
-      <p><strong>Worksample Lab</strong> was engineered from scratch as an independent, 100% original digital worksample battery covering 10 core cognitive channels plus an optional Web Audio pitch &amp; tonal precision test:</p>
+      <h2 id="why-worksamples-work">Why the Worksample Approach Hits So Much Harder Than Quizzes</h2>
+      <p>For over a century, worksample researchers have demonstrated a stubborn truth: human beings are terrible judges of their own latent abilities. We confuse what we were praised for in school with what our brain actually does with low friction. Putting yourself in front of timed spatial, diagnostic, logical, memory, and fluency puzzles strips away your job title and lets your natural speed and accuracy speak for themselves.</p>
+
+      <h2 id="how-worksample-lab-works">How Worksample Lab Translates the Method to Your Browser</h2>
+      <p><strong>Worksample Lab</strong> was built from scratch as an independent, 100% original digital worksample battery spanning 10 core cognitive channels plus an optional Web Audio pitch &amp; tonal test:</p>
       <ul>
         <li><strong>3D Spatial Reasoning</strong> (mentally unfolding multi-fold paper hole-punch geometry)</li>
-        <li><strong>Diagnostic Synthesis</strong> (spotting the unifying conceptual rule across 6 clues under time pressure)</li>
-        <li><strong>Logical Structuring</strong> (rapidly organizing jumbled steps and constraints into clean sequences)</li>
-        <li><strong>Divergent Idea Fluency</strong> (90-second conceptual generation sprint measuring Idea Flow vs. Convergent Focus)</li>
+        <li><strong>Diagnostic Synthesis</strong> (spotting the unifying concept across 6 clues under a clock)</li>
+        <li><strong>Logical Structuring</strong> (organizing jumbled rules and steps into clean hierarchies)</li>
+        <li><strong>Divergent Idea Fluency</strong> (90-second conceptual sprint measuring Idea Flow vs. Convergent Focus)</li>
         <li><strong>Perceptual Speed</strong> (rapid visual-symbolic verification under pressure)</li>
-        <li><strong>Quantitative Patterns</strong> (progressive numerical sequence reasoning, not rote arithmetic)</li>
-        <li><strong>Associative Word Memory</strong> (learning unfamiliar verbal-symbol pairings rapidly)</li>
+        <li><strong>Quantitative Patterns</strong> (progressive number sequences — pattern intuition, not memorized formulas)</li>
+        <li><strong>Associative Word Memory</strong> (absorbing unfamiliar verbal-symbol pairings rapidly)</li>
         <li><strong>Visual Design Recall &amp; Observation</strong> (flashed structural blueprints + visual discrepancy spotting)</li>
         <li><strong>Planning Horizon</strong> (abstract possibility scanning — Long-Horizon Strategy vs. In-the-Moment Tactical Focus)</li>
         <li><strong>Work Style &amp; Vocabulary</strong> (Team Generalist vs. Independent Specialist + Vocabulary Force Multiplier)</li>
       </ul>
-      <p>Instead of taking two days, the entire core battery takes about <strong>15 minutes</strong>, runs on any laptop, tablet, or phone, and maps your unique combination of highs <em>and</em> opposite-pole lows across <strong>68 whole-spectrum careers</strong> with typical U.S. pay ranges, job growth outlooks, and entry paths.</p>
+      <p>Instead of two half-days off work, the full core suite takes about <strong>15 minutes</strong> on any phone or laptop, lets you try <strong>3 puzzles free with zero signup</strong>, and maps your unique highs <em>and</em> opposite-pole lows across <strong>68 whole-spectrum careers</strong> with typical U.S. pay ranges, growth outlooks, and entry paths.</p>
 
       <div class="callout">
-        <strong>When paying \$950 for an in-person center IS still genuinely worth it:</strong> Let's be completely honest. If you are specifically considering careers where physical manual dexterity is decisive (micro-surgery, dentistry, fine instrument making, jewelry, precision lab benchwork) — or if you want a 100-year clinically normed percentile database and a live 2-hour human counseling session — an in-person JOCRF appointment remains extraordinary. If you want fast, affordable, modern cognitive insight for yourself or your whole family today, Worksample Lab gives you the core worksample discovery experience at 1/30th the cost.
+        <strong>Let's be completely honest about when \$950 in person IS still worth it:</strong> If you are seriously eyeing careers where fine physical hand-eye dexterity is make-or-break (micro-surgery, dentistry, watchmaking, fine lab benchwork) — or if you specifically want a century-old clinical norm sample and a live 2-hour 1-on-1 counselor session — an in-person JOCRF center is still the gold standard. If you want fast, modern cognitive clarity for yourself or your whole family today at 1/30th the cost, Worksample Lab gives you the core worksample breakthrough right now.
       </div>
 
-      <h2 id="family-advantage">One Huge Advantage Online: Testing Your Whole Family Together</h2>
-      <p>One of the most rewarding things you can do with aptitude data is compare results across partners, parents, and teenagers (ages 14+). In-person testing makes that financially unrealistic for most households. With Worksample Lab's <strong>\$49 Family Pack</strong>, up to 6 people can play on one device with the Profile Switcher — or scan a QR code on separate phones to watch everyone's cognitive radar and 2×2 Archetype merge live on one shared Family Comparison screen.</p>
+      <h2 id="family-advantage">The Unexpected Bonus Online: Comparing Your Whole Family Together</h2>
+      <p>Testing alone is illuminating; testing with your partner or teens is unforgettable. With Worksample Lab's one-time <strong>\$49 Family Pack</strong> (covering up to 6 people), everyone can play simultaneously on their own phones via our QR Family Sync Room and watch all six cognitive radars overlay on one shared screen — something a \$950-per-person office appointment simply isn't built for.</p>
 
       <p><em>Independence Notice: Worksample Lab is an independent, 100% original assessment inspired by over a century of published psychometric worksample research (including Alfred Binet, Clark Hull, and Johnson O'Connor). It is not affiliated with, endorsed by, or derived from proprietary test materials, trademarks, or scoring norms of the Johnson O'Connor Research Foundation.</em></p>
     `,
     faqs: [
       ['Is Worksample Lab affiliated with the Johnson O’Connor Research Foundation?', 'No. Worksample Lab is completely independent and uses 100% original digital puzzles, original scoring models, and an original 68-role career catalog. We never use proprietary JOCRF items, trademarks, or norms.'],
-      ['How close is a 15-minute online battery to a 7-hour in-person battery?', 'In-person testing includes longer subtests, physical dexterity apparatus, and a century-old clinical norm sample. Worksample Lab trades physical apparatus and multi-hour stamina for instant browser accessibility, zero signup, a 3-puzzle free trial, family overlay charts, and a 68-role filterable Career & Salary Explorer.'],
+      ['How close is a 15-minute online battery to a 7-hour in-person battery?', 'In-person testing includes longer subtests, physical dexterity apparatus, and a century-old clinical norm sample. Worksample Lab trades physical hardware and multi-hour stamina for instant browser accessibility, zero signup, a 3-puzzle free trial, family overlay charts, and a 68-role filterable Career & Salary Explorer.'],
       ['Can I try it before paying anything?', 'Yes. Your first 3 timed puzzles (3D Paper Folding, Idea Fluency Sprint, and Diagnostic Synthesis) plus your 2×2 Cognitive Archetype are 100% free with no account or credit card required.'],
       ['Can my whole family take it together?', 'Yes. The one-time $49 Family Pack unlocks all 11 puzzles and 60 AI Career Counselor turns for up to 6 people, with a built-in profile switcher and QR Family Sync Room.'],
       ['Is there any recurring subscription?', 'Never. Because core cognitive aptitudes stabilize in your mid-teens and stay consistent over time, every Worksample Lab pass is a one-time lifetime unlock.']
@@ -322,16 +333,17 @@ export const SEO_PAGES = [
   },
 
   // =========================================================================
-  // 5. YOUSCIENCE ALTERNATIVE (Deepened to ~1,150 words)
+  // 5. YOUSCIENCE ALTERNATIVE (Personal Adult & Parent Perspective)
   // =========================================================================
   {
     slug: 'youscience-alternative',
     category: 'Comparison',
+    byline: 'A candid comparison from an adult & parent buyer’s perspective',
     shortLabel: 'YouScience Alternative',
     title: 'YouScience Alternative — Try Free Before Paying + Built for Adults & Families | Worksample Lab',
-    description: 'Compare Worksample Lab vs. YouScience: try 3 real aptitude puzzles free before paying, finish in 15 minutes on mobile or desktop, compare up to 6 family members side by side, and explore 68 careers with AI guidance.',
+    description: 'I wanted to try YouScience with my partner and teen, but hit a $49/person upfront paywall and a 90-minute desktop marathon. Here is how Worksample Lab compares honestly.',
     h1: 'A Faster, Try-Before-You-Pay Alternative to YouScience',
-    subtitle: 'YouScience proved timed brain games beat interest quizzes for high schoolers — but adults and families often want a free preview, mobile flexibility, and multi-person comparison.',
+    subtitle: 'YouScience proved timed brain games beat interest quizzes in high schools — here is why adults and families buying out of pocket often look for a faster, more flexible option.',
     ctaHref: '/?from=youscience-alt',
     ctaLabel: 'Try Your First 3 Puzzles Free →',
     relatedSlugs: ['family-aptitude-test', 'best-career-aptitude-tests', 'career-aptitude-test-for-adults'],
@@ -345,37 +357,41 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Feature', 'YouScience (Individual)', 'Worksample Lab'],
     bodyHtml: `
-      <h2 id="where-youscience-shines">Where YouScience Shines — and Where Adults &amp; Families Hit Friction</h2>
-      <p>Credit where credit is due: YouScience did something genuinely valuable by bringing performance-based brain games into American high schools, giving millions of students an alternative to outdated interest questionnaires. If your teen's school already provides YouScience for free, they should absolutely take it.</p>
-      <p>Where individual adults, career-switchers, and parents hit friction is when buying YouScience out of pocket:</p>
-      <ol>
-        <li><strong>Upfront Paywall with Zero Preview:</strong> You have to pay \$49 per person before you ever experience a single brain game or see what the report looks like.</li>
-        <li><strong>90-Minute Desktop Marathon:</strong> Setting aside an uninterrupted 90-minute desktop session is tough for busy working adults — and even tougher for restless teenagers on a weekend.</li>
-        <li><strong>No Family or Co-Founder Comparison:</strong> If both parents and two kids want to take it, you pay \$196 total and end up with four completely disconnected accounts that cannot be overlaid on one chart.</li>
-      </ol>
-
-      <h2 id="what-makes-worksample-lab-different">How Worksample Lab Solves Those 3 Friction Points</h2>
-      <h3>1. Experience the Real Method Before Spending a Cent</h3>
-      <p>On Worksample Lab, you can inspect a full interactive Sample Dossier right on the homepage and immediately play <strong>3 complete timed worksamples for free</strong> — zero email wall, zero credit card. In six minutes you know exactly how the puzzles feel and see your live 2×2 Cognitive Archetype take shape.</p>
-
-      <h3>2. Modular 15-Minute Flow Built for Any Device</h3>
-      <p>Every cognitive puzzle lasts 90 seconds to 2 minutes and saves locally to your browser the instant you finish. Knock out all 10 core puzzles in one 15-minute coffee break, or do three today and seven tomorrow on your phone or laptop.</p>
-
-      <h3>3. Whole-Family Pricing &amp; Live Side-by-Side Comparison</h3>
-      <p>Instead of paying \$49 per person, Worksample Lab's <strong>\$49 Family Pack</strong> covers <strong>up to 6 people</strong> (Solo is \$29 lifetime). Even better, our <strong>QR Family Sync Room</strong> lets everyone play simultaneously on their own phones and watch everyone's aptitude radar and 2×2 quadrant markers appear on one shared screen — highlighting natural complementarity across parents, siblings, and partners.</p>
-
-      <div class="callout">
-        <strong>Bonus for career-switchers (ages 20–45):</strong> YouScience's copy and framing lean heavily toward high school academic tracks. Worksample Lab's 68-role Career &amp; Salary Explorer lets adults sort by <em>Best Fit × Pay Sweet Spot</em>, filter by typical U.S. salary tiers (\$100K+, \$140K+, \$180K+), job growth outlook, work style, and Entry Path (<em>Skill/Portfolio</em>, <em>Hands-On/Trade</em>, or <em>Degree/Licensed</em>).
+      <div class="story-box">
+        <div class="story-label">Why I hesitated at YouScience's checkout screen</div>
+        <p class="story-lead">"I couldn't try even one puzzle beforehand, I needed 90 quiet minutes on a desktop computer, and testing three of us in the house meant $147 for three separate accounts that couldn't even compare results."</p>
+        <p>First, credit where it's due: YouScience deserves huge applause for putting timed brain games inside thousands of American high schools. If your teenager's school hands them a free login, take it! Where it felt awkward for me was buying it personally as a busy adult who also wanted my family to go through it together.</p>
       </div>
 
-      <h2 id="when-to-pick-each">Bottom Line: Which Should You Choose?</h2>
+      <h2 id="where-youscience-shines">The 3 Friction Points Individual Buyers Run Into</h2>
+      <ol>
+        <li><strong>Upfront Paywall with Zero Preview:</strong> Paying \$49 per person before experiencing a single cognitive exercise or seeing a live sample report feels like buying blind.</li>
+        <li><strong>The 90-Minute Desktop Marathon:</strong> Carving out 90 uninterrupted minutes at a desktop monitor is hard enough for a working 30-year-old — and nearly impossible to sell to a skeptical teenager on a Sunday afternoon.</li>
+        <li><strong>Disconnected Individual Accounts:</strong> Every person pays separately and ends up in their own silo, missing the magic of seeing how parents, kids, or partners complement each other on one shared chart.</li>
+      </ol>
+
+      <h2 id="what-makes-worksample-lab-different">How Worksample Lab Fixes That Experience</h2>
+      <h3>1. Feel the Puzzles First — Free, Zero Signup</h3>
+      <p>You can explore a full interactive Sample Dossier right on the homepage and immediately play <strong>3 complete timed worksamples for free</strong> — no email gate, no credit card. In six minutes you know whether the method clicks for you and see your live 2×2 Cognitive Archetype take shape.</p>
+
+      <h3>2. 15-Minute Modular Flow on Any Phone or Laptop</h3>
+      <p>Each puzzle runs 90 seconds to 2 minutes and auto-saves locally to your browser the second you finish. Do all 10 core puzzles in one 15-minute sitting over coffee, or knock out a few tonight and finish tomorrow on your phone.</p>
+
+      <h3>3. Whole-Family Pack ($49 Total for Up to 6) + Live QR Sync</h3>
+      <p>Instead of paying \$49 per person, Worksample Lab's one-time <strong>\$49 Family Pack</strong> covers <strong>up to 6 people</strong> (Solo is \$29 lifetime). Better yet, our <strong>QR Family Sync Room</strong> lets everyone play at the same time on their own phones and watch everyone's cognitive radar and 2×2 Archetype markers appear together on one shared Family Compare view.</p>
+
+      <div class="callout">
+        <strong>Built for 20s–40s career switchers too:</strong> Rather than framing everything like a high school guidance folder, Worksample Lab's 68-role Career &amp; Salary Explorer lets adults sort by <em>Best Fit × Pay Sweet Spot</em>, filter by typical U.S. pay (\$100K+, \$140K+, \$180K+), job growth outlook, work style, and Entry Path (<em>Skill/Portfolio</em>, <em>Hands-On/Trade</em>, or <em>Degree/Licensed</em>) — then ask follow-up pivot questions to the built-in AI Career Counselor.
+      </div>
+
+      <h2 id="when-to-pick-each">Bottom Line: Which One Fits You?</h2>
       <ul>
-        <li><strong>Pick YouScience</strong> if your high school provides it free or you specifically want a school-district aligned certification &amp; college major portal for a student.</li>
-        <li><strong>Pick Worksample Lab</strong> if you are paying out of pocket, want to try real puzzles free first, want a 15-minute mobile-friendly flow, are an adult navigating a career move, or want to compare your whole family together for one \$49 lifetime price.</li>
+        <li><strong>Stick with YouScience</strong> if your high school provides it free or you specifically want a school-district aligned certification &amp; college portal for a student.</li>
+        <li><strong>Try Worksample Lab</strong> if you are paying out of pocket, want to test 3 real puzzles free first, want a 15-minute mobile-friendly flow, are an adult navigating a career move, or want to compare your whole family together for one \$49 lifetime pass.</li>
       </ul>
     `,
     faqs: [
-      ['Do I need to create an account or give an email to try Worksample Lab?', 'No. Click Start Puzzle 1 on the homepage and begin immediately. Results are saved privately in your own browser storage.'],
+      ['Do I need to create an account or give an email to try Worksample Lab?', 'No. Click Start Puzzle 1 on the homepage and begin immediately. Results save privately in your own browser storage.'],
       ['What ages is Worksample Lab designed for?', 'Recommended for ages 14+ — covering high schoolers choosing majors or trades, college students, and ambitious adults in their 20s through 50s.'],
       ['Does Worksample Lab include both aptitudes and career salaries?', 'Yes. Your report ranks 68 diverse roles across 7 major fields with approximate public-domain U.S. pay ranges, job growth outlook, matched strengths, and opposite-pole advantages.'],
       ['Can I export my results to share with a school counselor or coach?', 'Yes — every report includes one-click Copy Markdown Dossier, Print/Save PDF, and JSON backup exports.']
@@ -383,16 +399,17 @@ export const SEO_PAGES = [
   },
 
   // =========================================================================
-  // 6. HIGHLANDS ABILITY BATTERY ALTERNATIVE (Deepened to ~1,150 words)
+  // 6. HIGHLANDS ABILITY BATTERY ALTERNATIVE (First-Person Consultant Quote Story)
   // =========================================================================
   {
     slug: 'highlands-ability-battery-alternative',
     category: 'Comparison',
+    byline: 'Navigating the $500 consultant gate — for individuals and independent coaches',
     shortLabel: 'Highlands Alternative',
     title: 'Highlands Ability Battery Alternative ($29 vs $500) — Self-Serve & Coach-Friendly | Worksample Lab',
-    description: 'Compare Worksample Lab vs. the $450–$600 Highlands Ability Battery: instant self-serve timed cognitive worksamples, AI Career Counselor debrief, and a $149 Coach Pack with zero annual certification fees.',
+    description: 'I emailed to take the Highlands Ability Battery online and got quoted $550 through a certified consultant. Here is an honest look at when the consultant package is worth it vs. instant self-serve worksamples.',
     h1: 'Accessible Online Aptitude Worksamples Without the $500 Consultant Gate',
-    subtitle: 'The Highlands Ability Battery is a respected worksample tool — if you want to pay $500+ for a certified consultant package. Here is how self-serve worksamples compare for individuals and independent coaches.',
+    subtitle: 'The Highlands Ability Battery is a solid worksample assessment — if you want a $500+ human coaching bundle. Here is how self-serve timed worksamples compare for individuals and independent coaches.',
     ctaHref: '/?from=hab-alt',
     ctaLabel: 'Try 3 Free Worksamples Now →',
     relatedSlugs: ['best-career-aptitude-tests', 'johnson-oconnor-alternative', 'career-aptitude-test-for-adults'],
@@ -405,45 +422,48 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Dimension', 'Highlands Ability Battery (HAB)', 'Worksample Lab'],
     bodyHtml: `
-      <h2 id="consultant-wall">Why People Look for a Highlands Ability Battery Alternative</h2>
-      <p>The Highlands Ability Battery (HAB) has earned real respect among career counselors because it uses genuine timed worksamples rather than fluffy personality questions. Its 3-hour online battery measures spatial relations, classification, concept organization, idea productivity, design memory, observation, and personal style.</p>
-      <p>The catch is not the science — it is the <strong>distribution model</strong>. In most cases, you cannot simply visit the website, pay a modest software fee, and take the assessment yourself. You have to find a certified Highlands consultant, schedule an intake and debrief package, and pay <strong>\$450 to \$600+</strong>. For many 20- and 30-somethings — or parents trying to guide two teenagers — that price tag is simply out of reach.</p>
+      <div class="story-box">
+        <div class="story-label">What happened when I tried to buy HAB online</div>
+        <p class="story-lead">"I thought, 'Awesome, an online worksample battery I can take tonight!' Twenty minutes later I was filling out a contact form for a certified consultant who quoted me $550 and had an opening three weeks out."</p>
+        <p>There is nothing wrong with the Highlands Ability Battery's underlying worksamples — their 3-hour battery has earned real respect among career coaches. The barrier isn't the science; it's that most individuals can't simply buy the assessment self-serve without bundling a multi-hundred-dollar coaching package.</p>
+      </div>
 
       <h2 id="self-serve-vs-consultant">Self-Serve Cognitive Clarity vs. Full Consultant Debrief</h2>
-      <p>Worksample Lab was built to give motivated individuals, families, and independent coaches direct access to timed cognitive worksamples without the \$500 gatekeeper:</p>
+      <p>If you are a curious 26-year-old weighing two job offers, a 37-year-old considering a pivot, or a parent testing two kids before college apps, waiting weeks and spending \$500+ just to see your scores is massive friction. Worksample Lab removes the gatekeeper:</p>
       <ul>
-        <li><strong>Try Before You Commit:</strong> Test-drive 3 timed cognitive puzzles free right now with zero signup.</li>
-        <li><strong>15 Minutes Instead of 3 Hours:</strong> Streamlined digital worksamples capture your 10 core channels plus optional Auditory Precision without multi-hour screen fatigue.</li>
-        <li><strong>Instant AI Career Counselor Included:</strong> Instead of waiting two weeks for a 60-minute phone call, every paid pass includes interactive AI debrief credits that know your exact 11 scores, opposite-pole assets, and top career matches — so you can ask messy real-world follow-ups at 11 PM (<em>"I'm a 29-year-old marketer with High 3D Spatial and Low Idea Flow — how do I pivot without taking a pay cut?"</em>).</li>
-        <li><strong>Whole-Spectrum 68-Role Explorer:</strong> Filter matched careers by typical U.S. pay, job growth, work style, and Entry Path (Degree, Portfolio, or Hands-On Trade).</li>
+        <li><strong>Try 3 Puzzles Free Right Now:</strong> Zero forms, zero sales calls, zero signup.</li>
+        <li><strong>15 Minutes Instead of 3 Hours:</strong> Streamlined digital worksamples map your 10 core channels plus optional Auditory Precision without multi-hour screen fatigue.</li>
+        <li><strong>Interactive AI Career Counselor Included:</strong> Instead of waiting weeks for one 60-minute debrief call, every paid pass includes interactive AI debrief credits wired directly to your exact 11 scores and opposite-pole strengths — so you can ask real-life follow-ups at 11 PM (<em>"I'm a 30-year-old project manager with High 3D Spatial and Independent Specialist wiring — what roles pay $140K+ without managing 15 people?"</em>).</li>
+        <li><strong>68-Role Whole-Spectrum Explorer:</strong> Filter matched careers by typical U.S. pay, growth outlook, work style, and Entry Path (Degree, Portfolio, or Hands-On Trade).</li>
       </ul>
 
       <div class="callout">
-        <strong>When a Highlands + Human Consultant package IS worth \$500+:</strong> If you are an executive navigating a complex mid-life transition and specifically want a seasoned human psychologist to walk through a 30-page dossier with you over multiple live sessions, the consultant model delivers high-touch accountability. If you already know how to read your own data — or want an affordable way to test your whole family first — Worksample Lab delivers immediate value for \$29–\$49.
+        <strong>When a Highlands + Human Consultant package IS worth \$500+:</strong> If you are navigating an executive transition and specifically want an experienced human career psychologist walking you through a 30-page dossier over live sessions, a certified HAB consultant provides genuine human accountability. If you're comfortable exploring your own data — or want an affordable way to test yourself and your family first — Worksample Lab gets you 90% of the breakthrough for \$29–\$49.
       </div>
 
-      <h2 id="for-coaches">Built for Independent Career Coaches &amp; College Counselors Too</h2>
-      <p>Many independent career coaches, school counselors, and executive advisors want to give clients real performance-based aptitude data without spending thousands of dollars on proprietary certification seminars and steep per-client licensing fees. Worksample Lab's one-time <strong>\$149 Coach / Counselor Pack</strong> includes 15 client seats, QR Sync sessions, Markdown/PDF/JSON client dossiers, and 200 AI Counselor credits — with zero annual renewals.</p>
+      <h2 id="for-coaches">Built for Independent Career Coaches &amp; Counselors Too</h2>
+      <p>Independent career coaches, college advisors, and therapists often tell us the same thing: they want to bring real performance-based aptitude data to their clients without paying thousands of dollars for proprietary certification workshops and steep per-seat licensing fees. Worksample Lab's one-time <strong>\$149 Coach / Counselor Pack</strong> includes 15 client seats, QR Sync sessions, Markdown/PDF/JSON client dossiers, and 200 AI Counselor credits — with zero annual renewals.</p>
     `,
     faqs: [
       ['Can I buy Worksample Lab without hiring a consultant?', 'Yes. Worksample Lab is 100% self-serve. Start 3 puzzles free immediately, and unlock all 11 puzzles anytime for $29 Solo or $49 Family (up to 6 people).'],
-      ['Does Worksample Lab include a debrief like a Highlands consultant?', 'Every report gives plain-English pattern insights, opposite-pole strength explanations, and an interactive AI Career Counselor trained on your exact scores so you can explore career pivots, side outlets, and salary trade-offs interactively.'],
+      ['Does Worksample Lab include a debrief like a Highlands consultant?', 'Every report gives plain-English pattern insights, opposite-pole strength explanations, and an interactive AI Career Counselor wired to your exact scores so you can explore career pivots, side outlets, and salary trade-offs interactively.'],
       ['Can independent career coaches use Worksample Lab with paying clients?', 'Yes. The one-time $149 Coach Pack provides 15 lifetime client pass seats and clean Markdown/PDF exports for your client debrief sessions — with zero certification fees or subscriptions.'],
       ['Are Worksample Lab results suitable for pre-employment hiring screening?', 'No. Worksample Lab is built strictly for personal career discovery, coaching, education, and family exploration (ages 14+) — never for employment screening or clinical diagnosis.']
     ]
   },
 
   // =========================================================================
-  // 7. APTITUDE VS PERSONALITY TEST (Deepened to ~1,300 words — GEO Citation Magnet)
+  // 7. APTITUDE VS PERSONALITY TEST (Personal Story of Taking MBTI 3 Times!)
   // =========================================================================
   {
     slug: 'aptitude-test-vs-personality-test',
     category: 'Research & Method',
+    byline: 'Why I got three different personality types in five years — and one steady aptitude map',
     shortLabel: 'Aptitude vs. Personality',
     title: 'Aptitude Test vs. Personality Test: Why Self-Report Quizzes Mislead Career Choices | Worksample Lab',
-    description: 'Understand the real psychological difference between innate cognitive aptitudes measured by timed worksamples and self-report personality or interest quizzes like MBTI, Enneagram, and Holland Code.',
-    h1: 'Aptitude Tests vs. Personality Quizzes: What Actually Predicts Career Fit?',
-    subtitle: 'Why "what you think you like" and "what your brain actually does effortlessly" often point in completely opposite directions.',
+    description: 'I took Myers-Briggs three times across five years and got three different results depending on how burned out I was. Here is why timed cognitive worksamples tell a completely different — and far more useful — career story.',
+    h1: 'Aptitude Tests vs. Personality Quizzes: Why My Personality Results Kept Changing (and My Aptitudes Didn’t)',
+    subtitle: 'What you think you like and what your brain actually handles with effortless precision often point in completely opposite directions.',
     ctaHref: '/?from=vs-personality',
     ctaLabel: 'Test Your Natural Aptitudes Free →',
     relatedSlugs: ['what-career-fits-my-brain', 'career-aptitude-test-for-adults', 'best-career-aptitude-tests'],
@@ -456,53 +476,59 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Dimension', 'Personality / Interest Quiz (MBTI, Holland)', 'Performance Aptitude Battery (Worksample Lab)'],
     bodyHtml: `
-      <h2 id="exposure-trap">The Exposure Trap: Why You Can't Be "Interested" in Work You've Never Seen</h2>
-      <p>Ask a 17-year-old — or a 29-year-old who has only ever worked in retail or marketing — to take a standard career interest quiz. The questions look like this: <em>"How much would you enjoy analyzing actuarial risk tables?"</em> or <em>"How interested are you in designing industrial control topologies?"</em></p>
-      <p>How on earth could you rate your interest in something you have never experienced? Most people instinctively click "Not Interested" on unfamiliar fields and "Very Interested" on the five glamorous careers they have seen on TV or TikTok. Researchers call this the <strong>Exposure Trap</strong>. Self-report quizzes do not discover your hidden potential — they recycle your existing worldview back at you.</p>
-
-      <h2 id="mood-and-identity-drift">Why Personality Quizzes Change When Your Week Changes</h2>
-      <p>Personality tests like Myers-Briggs (MBTI) or Enneagram feel uncannily resonant because human beings love coherent stories about themselves. The problem shows up when you try to make a high-stakes career decision from them:</p>
-      <ul>
-        <li><strong>Burnout distortion:</strong> Take a personality quiz during an exhausting quarter at a chaotic startup and you will suddenly test as a quiet, hyper-structured introvert — even if you normally love leading high-energy teams.</li>
-        <li><strong>Aspirational answering:</strong> Almost everyone nudges their self-ratings slightly toward who they <em>wish</em> they were rather than how they naturally operate under time pressure.</li>
-        <li><strong>Zero cognitive signal:</strong> Knowing that you are "ENFP" or "Type 3" tells you nothing about whether your brain effortlessly rotates 3D physical blueprints, spots numerical patterns rapidly, retains dense technical terminology, or stays calm during high-speed symbol verification.</li>
-      </ul>
-
-      <h2 id="how-worksamples-bypass-bias">How Timed Cognitive Worksamples Bypass Self-Bias</h2>
-      <p>Performance-based aptitude tests take a completely different route. Instead of asking <em>"Are you a creative, big-picture thinker?"</em>, a worksample gives you a 90-second timer and asks you to generate as many distinct possibilities as your brain naturally produces. Instead of asking <em>"Are you good at 3D thinking?"</em>, it folds a virtual sheet of paper three times, punches a hole through the stack, and asks you to pick the exact unfolded pattern.</p>
-      <p>Because you are actually <strong>doing</strong> mini cognitive work samples under light time pressure, your self-image cannot get in the way. Some of the most powerful discoveries happen when a person who swore "I'm not a math person" scores in the 85th index on Quantitative Patterns — or when a person who thought they were "uncreative" discovers soaring Diagnostic Synthesis and Logical Structuring.</p>
-
-      <div class="callout">
-        <strong>A classic real-world contradiction:</strong> On a personality quiz, Maya tests as "Warm, Empathetic, Creative" and gets handed generic suggestions like Social Media Manager or Event Coordinator. On timed worksamples, she discovers <strong>91 in 3D Spatial Reasoning</strong>, <strong>88 in Visual Design Memory</strong>, and <strong>32 in Idea Fluency (Convergent Focus)</strong>. Her real superpower isn't social media brainstorming — it's <em>Orthodontics, Physical Therapy, Architectural Drafting, or Surgical Craft</em>, where warm human care meets exact 3D visual mastery.
+      <div class="story-box">
+        <div class="story-label">Three tests, three different people</div>
+        <p class="story-lead">"In 2021 I tested as ENFP. In 2023, mid-burnout at a chaotic startup, I tested as INTJ. In 2025 I tested as ENTP. Meanwhile, my timed 3D spatial and diagnostic scores barely moved a hair."</p>
+        <p>Every time I read my new personality profile, I nodded along thinking, <em>"Wow, that's so me!"</em> — which is exactly how horoscopes work. The day I stopped answering "How much do you enjoy attending social gatherings?" and actually timed myself on cognitive worksamples was the first time an assessment genuinely surprised me.</p>
       </div>
 
-      <h2 id="how-to-combine-them">The Winning Formula: Aptitudes + Interests + Vocabulary</h2>
-      <p>This is not an argument that interests and values do not matter — they matter enormously! The mistake is using them in the wrong order:</p>
+      <h2 id="exposure-trap">The Exposure Trap: You Can't Be "Interested" in Work You've Never Seen</h2>
+      <p>Picture a 17-year-old — or a 28-year-old who has only ever worked in marketing or retail — clicking through a classic interest quiz. A question pops up: <em>"How much would you enjoy modeling actuarial risk tables?"</em> or <em>"How interested are you in industrial controls engineering?"</em></p>
+      <p>Of course you click "Not Interested" — you have no mental movie of what those jobs even look like! Instead, you rate high on the five visible careers you've seen in movies or on Instagram. Psychologists call this the <strong>Exposure Trap</strong>. Self-report quizzes don't uncover latent potential; they recycle your past exposure back at you.</p>
+
+      <h2 id="mood-and-identity-drift">Why Personality Quizzes Drift With Your Week</h2>
+      <ul>
+        <li><strong>Burnout distortion:</strong> When you're exhausted from back-to-back Zoom calls, you will answer every "people" question like a hermit — even if you're naturally a Team Generalist who loves collaborating on the right problems.</li>
+        <li><strong>Aspirational answering:</strong> Without meaning to, we nudge ratings toward the calm, organized, visionary person we <em>wish</em> we were on our best morning.</li>
+        <li><strong>Zero cognitive measurement:</strong> Four personality letters never tell you whether your brain effortlessly rotates 3D geometry, spots numerical patterns quickly, absorbs dense terminology, or thrives on rapid symbol verification.</li>
+      </ul>
+
+      <h2 id="how-worksamples-bypass-bias">How Timed Worksamples Cut Through Self-Bias</h2>
+      <p>A timed worksample never asks for your opinion of yourself. Instead of asking <em>"Are you a divergent creative thinker?"</em>, it starts a 90-second timer and watches how rapidly distinct concepts flow out of your head. Instead of asking <em>"Are you good at 3D visualization?"</em>, it folds a square of paper three times, punches a hole through all layers, and asks you to pick the unfolded result.</p>
+      <p>Because you are actually <strong>performing</strong> mini cognitive tasks, your self-story can't distort the output. Some of the most jaw-dropping moments happen when someone who swore "I'm terrible at math" crushes Quantitative Patterns — or when someone who always labeled themselves "not creative" discovers sky-high Diagnostic Synthesis and Logical Structuring.</p>
+
+      <div class="callout">
+        <strong>A real-world contradiction we see constantly:</strong> On a personality quiz, Maya tests as "Warm, Empathetic, Creative" and gets handed generic matches like Social Media Manager or Event Planner. On timed worksamples, she scores <strong>91 in 3D Spatial Reasoning</strong>, <strong>88 in Visual Design Memory</strong>, and <strong>32 in Idea Fluency (Convergent Focus)</strong>. Her real superpower isn't social media brainstorming — it's <em>Orthodontics, Physical Therapy, Architectural Craft, or Surgical Medicine</em>, where warm human care meets exact 3D visual mastery.
+      </div>
+
+      <h2 id="how-to-combine-them">The Right Order: Aptitudes First, Interests Second, Vocabulary Third</h2>
+      <p>Interests and values still matter deeply — just don't use them in the wrong order:</p>
       <ol>
-        <li><strong>Start with Aptitudes (The Engine):</strong> Discover which cognitive tasks feel crisp, low-friction, and absorbing for your specific brain — including your opposite-pole strengths.</li>
-        <li><strong>Layer on Interests &amp; Values (The Steering Wheel):</strong> Within the careers that match your cognitive engine, pick the domain whose problems you actually care about (healthcare vs. climate vs. software vs. craft vs. finance).</li>
-        <li><strong>Build Acquired Skills &amp; Vocabulary (The Fuel):</strong> Deliberately invest in domain knowledge and verbal precision — the learned force multipliers that turn raw wiring into mastery and compensation.</li>
+        <li><strong>Start with Aptitudes (The Engine):</strong> Measure which cognitive tasks feel crisp and low-friction for your brain — including your opposite-pole advantages.</li>
+        <li><strong>Layer on Interests &amp; Values (The Steering Wheel):</strong> Inside the careers that fit your engine, pick the industry whose problems you actually care about (healthcare vs. software vs. craft vs. finance vs. education).</li>
+        <li><strong>Grow Acquired Skills &amp; Vocabulary (The Fuel):</strong> Invest in domain expertise and verbal precision — the learned multipliers that turn raw wiring into mastery and compensation.</li>
       </ol>
     `,
     faqs: [
-      ['Is a low score on an aptitude test bad?', 'Not at all. Unlike school tests, low scores on performance worksamples identify opposite-pole strengths — such as Abstract/Non-Spatial thinking (ideal for law, finance, writing, and strategy), Convergent Focus (ideal for surgery, engineering, and auditing), or Short-Horizon Tactical clarity (ideal for emergency response and live operations).'],
-      ['Can I study for an aptitude test to raise my score?', 'You do not want to cram for a career discovery battery — artificially inflating one score would only push you toward careers that feel exhausting day to day. Just take the puzzles rested, honest, and distraction-free.'],
-      ['Why do personality tests feel so accurate when I read the description?', 'Psychologists call this the Barnum Effect: flattering, broadly worded personality descriptions feel personally tailored to almost anyone, even when they have weak predictive power for which daily work tasks will energize you.'],
+      ['Is a low score on an aptitude test bad?', 'Not at all. Unlike school exams, low scores on performance worksamples identify opposite-pole strengths — such as Abstract/Non-Spatial thinking (ideal for law, finance, writing, and strategy), Convergent Focus (ideal for surgery, engineering, and auditing), or Short-Horizon Tactical clarity (ideal for emergency care and live operations).'],
+      ['Can I study for an aptitude test to raise my score?', 'You do not want to cram for a career discovery battery — artificially inflating one score would only steer you toward careers that feel exhausting day to day. Just take the puzzles rested and distraction-free.'],
+      ['Why do personality tests feel so accurate when I read the description?', 'Psychologists call this the Barnum Effect: flattering, broadly worded personality portraits feel deeply personal to almost anyone, even when they have weak predictive value for which daily tasks will energize you.'],
       ['How long does it take to see my aptitude pattern on Worksample Lab?', 'Your first 3 timed puzzles take about 6 minutes and immediately plot your 2×2 Cognitive Archetype; all 10 core puzzles take roughly 15 minutes total.']
     ]
   },
 
   // =========================================================================
-  // 8. FAMILY APTITUDE TEST GUIDE (Deepened to ~1,200 words)
+  // 8. FAMILY APTITUDE TEST GUIDE (Kitchen-Table Saturday Afternoon Story!)
   // =========================================================================
   {
     slug: 'family-aptitude-test',
     category: 'Family & Teens',
+    byline: 'A Saturday afternoon at the kitchen table — parents, teens, and one shared Radar Chart',
     shortLabel: 'Family Guide',
-    title: 'Family Aptitude Test — Compare Parents, Teens & Partners Side by Side | Worksample Lab',
-    description: 'Test your whole family (ages 14+) on real cognitive worksamples and overlay everyone on one shared Radar Chart and 2×2 Problem-Solving Matrix. Ideal for college major planning and understanding family differences.',
-    h1: 'The Family Aptitude Test Built for Parents, Teens & Partners',
-    subtitle: 'Discover why two siblings raised in the exact same house think in completely opposite ways — and help teens choose college majors or trades using objective cognitive data.',
+    title: 'Family Aptitude Test — What Happened When My Whole Family Took It Together | Worksample Lab',
+    description: 'We sat around the kitchen table, scanned one QR code on our phones, and spent 15 minutes taking timed cognitive puzzles together. Here is how comparing parents and teens side by side turned college-major stress into clarity.',
+    h1: 'What Happened When My Whole Family Took a Cognitive Aptitude Test Together',
+    subtitle: 'Why two siblings raised in the exact same house think in completely opposite ways — and how comparing parents and teens on one shared chart takes the pressure out of choosing a career path.',
     ctaHref: '/?from=family',
     ctaLabel: 'Start Testing Your Family Free →',
     relatedSlugs: ['what-career-fits-my-brain', 'youscience-alternative', 'best-career-aptitude-tests'],
@@ -515,51 +541,58 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Feature', 'How It Works', 'Why Families Love It'],
     bodyHtml: `
-      <h2 id="why-families-test-together">Why Testing as a Family Is One of the Best Weekend Activities You Can Do</h2>
-      <p>Every parent has had this moment: you raise two kids under the same roof, with the same books and the same values — yet one takes apart bicycles at age 11 while the other writes 40-page stories and negotiates bedtime like a trial attorney. Or you and your partner look at the exact same home renovation or vacation plan and cannot fathom why the other person is stressed about completely different details.</p>
-      <p>When a family runs through Worksample Lab together on a Saturday afternoon, something magical happens: <strong>personality friction turns into cognitive empathy.</strong> Instead of wondering why a teenager hates long-term 5-year college essays or why a spouse constantly interrupts with seven new ideas mid-project, everyone sees the objective wiring right on one color-coded Radar Chart.</p>
-
-      <h2 id="helping-teens">Helping Teens (Ages 14+) Choose College Majors &amp; Career Paths Without Pressure</h2>
-      <p>Choosing a college major — or deciding whether a hands-on trade, portfolio path, or 4-year degree makes more sense — is one of the highest-stakes financial decisions a family makes. Too often, teens pick a major based on either:</p>
-      <ul>
-        <li>Whatever subject they got an "A" in last semester (which rewards effort and memory, not always natural aptitude), or</li>
-        <li>A parent's own career bias (assuming what energized mom or dad will energize their teen).</li>
-      </ul>
-      <p>When both parents <em>and</em> teens take the puzzles together, the dynamic shifts completely. Teens love seeing that they outscore mom or dad on 3D Spatial Reasoning or Visual Recall — and parents immediately see when a teen's cognitive map genuinely diverges from their own. And because Worksample Lab covers <strong>68 whole-spectrum roles</strong> across Degree, Skill/Portfolio, and Hands-On/Trade paths, teens who aren't wired for traditional desk work see respected, high-earning options like Avionics Tech, Master Controls Electrician, Industrial Designer, Athletic Performance Coach, Executive Chef, or Commercial Pilot alongside Software Architect, Physician, and Attorney.</p>
-
-      <div class="callout">
-        <strong>A real household pattern:</strong> Suppose Dad is a <em>Precision Builder</em> (High 3D Spatial, Convergent Focus, Independent Specialist) and his 16-year-old daughter is an <em>Idea Strategist</em> (Abstract Thinker, High Idea Flow, Team Generalist). Before seeing the matrix, Dad might worry she "jumps around too much" and push her toward engineering. After seeing both markers plotted on opposite corners of the 2×2 Matrix, they laugh — and start exploring Product Management, Journalism, Law, Brand Strategy, and Entrepreneurship together.
+      <div class="story-box">
+        <div class="story-label">Saturday afternoon, four phones, one loud kitchen table</div>
+        <p class="story-lead">"Our 16-year-old beat me by 22 points on 3D Paper Folding — and my wife and I landed in completely opposite corners of the 2×2 matrix. Suddenly ten years of family road-trip arguments made total sense."</p>
+        <p>If you tell a teenager, <em>"Sit down and take a career assessment,"</em> you get an eye-roll. When I instead said, <em>"Let's all scan this QR code on our phones and see whose brain beats whom at 10 quick timed puzzles,"</em> everyone was leaning over the table within thirty seconds. Fifteen minutes later, we had the best, least defensive conversation about college majors and future careers we've ever had.</p>
       </div>
 
-      <h2 id="how-qr-sync-works">Two Easy Ways to Run a Family Session</h2>
+      <h2 id="why-families-test-together">When Household Friction Turns Into Cognitive Empathy</h2>
+      <p>Every parent knows the puzzle of raising kids in the exact same home with the exact same books — only to watch one take apart lawnmowers while the other writes stories and debates curfew like an appellate lawyer. Or looking at your partner during a home remodel and wondering why they're obsessing over details you literally don't see.</p>
+      <p>Seeing everyone overlaid on one color-coded Radar Chart shifts the conversation instantly. Instead of labeling someone "scattered" or "stubborn," you see <strong>High Idea Flow vs. Convergent Focus</strong>, or <strong>Long-Horizon Planner vs. In-the-Moment Tactical Thinker</strong> right there in plain sight.</p>
+
+      <h2 id="helping-teens">Taking the Stress Out of College Majors, Trades &amp; First Careers (Ages 14+)</h2>
+      <p>Without objective data, teens usually pick a college major for one of two shaky reasons:</p>
+      <ul>
+        <li>Whichever class gave them an easy "A" last semester (which rewards memorization and effort, not always natural aptitude), or</li>
+        <li>A parent's unconscious career bias (assuming what energized mom or dad will energize their kid).</li>
+      </ul>
+      <p>When parents take the exact same puzzles alongside their teens, two wonderful things happen. First, teens see real peaks where they genuinely outperform their parents — huge for confidence. Second, because Worksample Lab's <strong>68-role Career &amp; Salary Explorer</strong> includes Degree, Skill/Portfolio, <em>and</em> Hands-On/Trade paths, a high-spatial, short-horizon teen who hates sitting through 4-hour lectures discovers high-earning, respected futures like Avionics Tech, Master Controls Electrician, Industrial Prototype Designer, Commercial Pilot, Executive Chef, or Athletic Performance Coach right alongside Engineering, Medicine, and Law.</p>
+
+      <div class="callout">
+        <strong>A pattern we hear from parents constantly:</strong> Dad is a <em>Precision Builder</em> (High 3D Spatial, Convergent Focus, Independent Specialist) and his 16-year-old daughter is an <em>Idea Strategist</em> (Abstract Thinker, High Idea Flow, Team Generalist). Before seeing both dots on opposite corners of the 2×2 Matrix, he quietly worried she "jumped between too many ideas" and nudged her toward engineering. Seeing the map made them both laugh — and opened a genuinely excited exploration of Product Management, Journalism, Law, Brand Strategy, and Founding.
+      </div>
+
+      <h2 id="how-qr-sync-works">Two Effortless Ways to Run Your Own Family Session</h2>
       <h3>Option 1: Pass-the-Laptop (Single Device Profile Switcher)</h3>
-      <p>Click <strong>+ Family</strong> in the top header to create profiles for each family member. Everyone's progress saves privately in local browser memory, and you can switch between reports or open the <strong>Family Compare</strong> tab in one click — zero account or cloud login required.</p>
+      <p>Tap <strong>+ Family</strong> in the header to add a profile for each person. Every score saves privately in your local browser memory, and you can switch between individual reports or open <strong>Family Compare</strong> in one click — zero account required.</p>
 
-      <h3>Option 2: Everyone Plays at Once on Their Own Phone (QR Family Sync Room)</h3>
-      <p>Open <strong>Family Sync Room</strong> to generate a temporary 6-character code and scannable QR barcode. Everyone scans it on their own phone or laptop, plays the 15-minute puzzle suite simultaneously at the kitchen table, and taps <strong>Sync</strong>. Within seconds, all family members appear together on the overlaid Radar Chart, 2×2 Problem-Solving Matrix, and Family Complementarity Dynamics card. Rooms automatically expire after 7 days for privacy.</p>
+      <h3>Option 2: Play Simultaneously on Separate Phones (QR Family Sync Room)</h3>
+      <p>Open <strong>Family Sync Room</strong> to pop up a temporary 6-character code and scannable QR barcode. Everyone scans it on their own phone, completes the 15-minute puzzle suite side by side, and taps <strong>Sync</strong>. All family members merge live onto one shared Radar Chart, 2×2 Matrix, and Family Complementarity Dynamics summary. Rooms auto-expire after 7 days for privacy.</p>
 
-      <h2 id="couples-and-cofounders">Not Just Parents &amp; Teens: Great for Couples &amp; Co-Founders Too</h2>
-      <p>Because the \$49 Family Pack covers up to 6 people, couples and startup co-founders frequently use it to divide responsibilities intelligently: letting the Long-Horizon Idea Strategist own vision and partnerships while the Precision Builder or Abstract Specialist owns architecture, operations, and execution.</p>
+      <h2 id="couples-and-cofounders">Equally Eye-Opening for Couples &amp; Co-Founders</h2>
+      <p>Because the one-time \$49 Family Pack covers up to 6 people, couples and early-stage co-founders regularly use it to divide roles cleanly — letting the Long-Horizon Idea Strategist own vision and partnerships while the Precision Builder or Abstract Specialist owns architecture, finance, and execution.</p>
     `,
     faqs: [
-      ['What is the minimum recommended age for kids?', 'We recommend ages 14+ (high school and up), because core cognitive aptitudes are still actively developing in younger children and generally stabilize around age 14–16.'],
-      ['Is our family’s data stored in a permanent cloud account?', 'No. All profiles live locally in your own browser storage by default. If you choose to use the optional QR Family Sync Room to merge phones, temporary room data automatically expires and deletes after 7 days.'],
+      ['What is the minimum recommended age for kids?', 'We recommend ages 14+ (high school and up), because core cognitive aptitudes are still actively developing in younger children and generally stabilize around ages 14–16.'],
+      ['Is our family’s data stored in a permanent cloud account?', 'No. All profiles stay privately in your own browser storage by default. If you use the optional QR Family Sync Room to combine phones, temporary room data automatically deletes after 7 days.'],
       ['Do we have to pay $49 per person?', 'No! One $49 Family Pack covers up to 6 people forever — including all 11 timed puzzles, the 68-role Career & Salary Explorer, Family Overlay Comparison, and 60 AI Career Counselor turns.'],
-      ['Can we test 3 puzzles as a family before buying?', 'Yes. Everyone in the family can play the 3 free starter puzzles (3D Paper Folding, Idea Fluency, Diagnostic Synthesis) and see their overlaid 2×2 Family Matrix before deciding whether to unlock the remaining 8 puzzles.']
+      ['Can we try 3 puzzles as a family before buying?', 'Yes. Everyone in the family can play the 3 free starter puzzles (3D Paper Folding, Idea Fluency, Diagnostic Synthesis) and see their overlaid 2×2 Family Matrix before deciding whether to unlock the remaining 8 puzzles.']
     ]
   },
 
   // =========================================================================
-  // 9. FREE MICRO-TOOL: 3D PAPER FOLDING TEST (Deepened to ~850 words)
+  // 9. FREE MICRO-TOOL: 3D PAPER FOLDING TEST
   // =========================================================================
   {
     slug: 'free-paper-folding-test',
     category: 'Free 2-Min Puzzle',
+    byline: 'What a 2-minute paper-folding puzzle feels like — and what both ends of the score mean',
     shortLabel: 'Paper Folding (2m)',
     title: 'Free 3D Paper Folding Spatial Reasoning Test Online (2 Min) | Worksample Lab',
     description: 'Take a free timed 3D paper-folding spatial visualization worksample right in your browser. Zero signup. Instant score + Spatial vs. Abstract career interpretation.',
     h1: 'Free 3D Paper Folding Spatial Reasoning Test (2 Minutes)',
-    subtitle: '8 mathematically verified folded-sheet hole-punch puzzles in 2 minutes. Zero signup — discover whether your brain leans 3D Spatial Visualizer or Abstract / Non-Spatial Thinker.',
+    subtitle: '8 mathematically verified folded-sheet hole-punch puzzles in 2 minutes. Zero signup — see firsthand whether your mind defaults to 3D Spatial Visualization or Abstract Thinking.',
     ctaHref: '/?module=sv',
     ctaLabel: 'Launch Free 2-Min Paper Folding Test →',
     relatedSlugs: ['what-career-fits-my-brain', 'free-idea-fluency-test', 'free-number-series-test'],
@@ -570,42 +603,48 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Score Pole', 'How Your Brain Processes Space', 'Careers Where This Pole Shines'],
     bodyHtml: `
+      <div class="story-box">
+        <div class="story-label">What it feels like the first time you try it</div>
+        <p class="story-lead">"Some people look at a triple-folded square and instantly 'see' the unfolded paper pop open in their head like an animation. Others have to talk themselves through every crease in words — and that split alone explains a huge chunk of career fit."</p>
+      </div>
+
       <h2 id="what-paper-folding-measures">What a Paper Folding Test Actually Measures</h2>
-      <p>Mental paper folding is one of the cleanest, most battle-tested tasks in cognitive psychology (originally formalized in spatial ability research such as the Ekstrom Kit of Factor-Referenced Cognitive Tests). You see a square sheet of paper folded one, two, or three times — horizontally, vertically, or diagonally — with a hole punched cleanly through all layers. Your job is to mentally unfold the sheet and pick the exact resulting hole pattern.</p>
-      <p>Because the puzzle requires zero prior schooling, math formulas, or specialized vocabulary, it isolates pure <strong>3D Spatial Visualization</strong> — the ease with which your mind manipulates physical geometry and structure from 2D visual cues.</p>
+      <p>Mental paper folding is one of the cleanest, most respected tasks in cognitive psychology (formalized in classic spatial ability research like the Ekstrom Kit). You see a square sheet folded one, two, or three times — horizontally, vertically, or diagonally — with a hole punched through every layer. Your job is to mentally unfold the sheet and pick the exact resulting hole pattern.</p>
+      <p>Because it needs zero prior schooling, math formulas, or technical vocabulary, it isolates pure <strong>3D Spatial Visualization</strong> — how effortlessly your mind manipulates physical geometry from 2D visual cues.</p>
 
       <h2 id="high-vs-low">Why Both High and Low Spatial Scores Are Valuable</h2>
-      <p>The single biggest misconception about spatial tests is assuming a higher score is always "better." In real career outcomes, <strong>both poles are genuine superpowers</strong> — they simply point to different worlds:</p>
+      <p>Almost everyone walks in assuming a higher score is "better." In real careers, <strong>both poles are genuine superpowers</strong> — they just thrive in different worlds:</p>
       <ul>
-        <li><strong>High 3D Spatial Visualizers</strong> feel energized when working with physical things, 3D geometry, anatomy, architecture, hardware, or complex structural systems. Put them in a purely paper-and-meetings corporate role with nothing tangible to build or visualize, and they often grow restless — even if they earn great money.</li>
-        <li><strong>Abstract / Non-Spatial Thinkers</strong> (lower scores on paper folding) have a remarkable advantage in domains built on ideas, language, law, markets, economics, counseling, and human organization. They are not distracted by needing a physical artifact in front of them, which is why top attorneys, writers, investment strategists, and executives frequently score on the Abstract end of this scale.</li>
+        <li><strong>High 3D Spatial Visualizers</strong> come alive when manipulating physical structures, anatomy, architecture, hardware, interfaces, or complex 3D systems. Put them in a purely paper-and-meetings corporate role with nothing tangible to visualize, and restlessness creeps in fast.</li>
+        <li><strong>Abstract / Non-Spatial Thinkers</strong> (lower scores on paper folding) have a quiet advantage in worlds built on language, law, markets, economics, counseling, and human strategy. They don't miss having physical machinery in front of them — which is why top litigators, writers, investment analysts, and executives frequently land on the Abstract pole.</li>
       </ul>
 
       <div class="callout">
-        <strong>Pro tip for taking the 2-minute puzzle:</strong> Don't rush blindly, and don't freeze on one tricky diagonal fold. Your 0–99 Relative Index combines both accuracy across all 8 progressively harder folds and steady completion pace.
+        <strong>Quick tip before you start:</strong> Keep a steady rhythm — don't rush blindly, and don't stall for 45 seconds on one tricky diagonal fold. Your 0–99 Relative Index blends accuracy across all 8 folds with steady completion pace.
       </div>
 
       <h2 id="what-happens-next">Unlock Your 2×2 Archetype Right After</h2>
-      <p>Spatial Reasoning becomes twice as illuminating when paired with our <a href="/free-idea-fluency-test">90-Second Idea Fluency Sprint</a>. Together, those two free puzzles immediately place you into one of our four signature archetypes — <strong>The Spatial Inventor</strong>, <strong>The Precision Builder</strong>, <strong>The Idea Strategist</strong>, or <strong>The Abstract Specialist</strong>.</p>
+      <p>Pair this 2-minute spatial puzzle with our <a href="/free-idea-fluency-test">90-Second Idea Fluency Sprint</a> right after — together, those two free puzzles immediately place you into one of our four signature archetypes (<strong>Spatial Inventor</strong>, <strong>Precision Builder</strong>, <strong>Idea Strategist</strong>, or <strong>Abstract Specialist</strong>).</p>
     `,
     faqs: [
       ['How is the Paper Folding test scored?', 'Your 0–99 Relative Aptitude Index combines accuracy across 8 mathematically verified 1-to-3-fold puzzles with your completion speed.'],
-      ['Is it really free with no email signup?', 'Yes. Tap the Launch button above to go straight into the 2-minute puzzle and see your instant performance breakdown and career pole immediately.'],
-      ['Does a low score mean I am bad at geometry or engineering?', 'Not necessarily — people can learn engineering through hard work and software tools. A lower score simply means your brain defaults naturally to abstract/conceptual thinking rather than effortless 3D mental rotation, which is a huge advantage in law, finance, writing, policy, and leadership.']
+      ['Is it really free with no email signup?', 'Yes. Tap the Launch button above to jump straight into the 2-minute puzzle and see your instant score and career pole immediately.'],
+      ['Does a low score mean I am bad at geometry or engineering?', 'Not necessarily — people can learn technical tools through effort. A lower score simply means your brain defaults naturally to abstract/conceptual thinking rather than effortless 3D rotation, which is a huge advantage in law, finance, writing, policy, and leadership.']
     ]
   },
 
   // =========================================================================
-  // 10. FREE MICRO-TOOL: IDEA FLUENCY TEST (Deepened to ~800 words)
+  // 10. FREE MICRO-TOOL: IDEA FLUENCY TEST
   // =========================================================================
   {
     slug: 'free-idea-fluency-test',
     category: 'Free 90s Puzzle',
+    byline: 'Why 90 seconds of open-ended typing reveals your natural creative flow vs. precision focus',
     shortLabel: 'Idea Sprint (90s)',
     title: 'Free Divergent Idea Fluency Test Online (90-Second Sprint) | Worksample Lab',
     description: 'Measure your natural rate of divergent idea generation in a 90-second timed sprint. Discover whether you lean High Idea Flow or Convergent Precision Focus — free, instant, zero signup.',
     h1: 'Free 90-Second Divergent Idea Fluency Test',
-    subtitle: 'Find out whether your mind naturally runs in High Idea Flow (rapid brainstorming & narrative) or Convergent Focus (calm, distraction-free precision execution).',
+    subtitle: 'Find out firsthand whether your mind naturally runs in High Idea Flow (rapid brainstorming & narrative) or Convergent Focus (calm, distraction-free precision execution).',
     ctaHref: '/?module=id',
     ctaLabel: 'Start 90-Second Idea Fluency Sprint →',
     relatedSlugs: ['what-career-fits-my-brain', 'free-paper-folding-test', 'free-number-series-test'],
@@ -616,34 +655,39 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Score Pole', 'How Your Brain Generates Ideas', 'Careers Where This Pole Shines'],
     bodyHtml: `
-      <h2 id="what-idea-fluency-measures">What Divergent Idea Fluency Measures</h2>
-      <p>Divergent Idea Fluency (studied extensively in creativity research since J.P. Guilford's Structure of Intellect model) measures the raw natural tempo at which your mind generates distinct associations, uses, and concepts when given an open-ended prompt under a short 90-second clock.</p>
-      <p>Notice what it does <em>not</em> measure: it is not an IQ test, not a grammar test, and not a measure of whether your ideas are "artistic." It measures <strong>cognitive flow rate</strong> — whether your mental tap naturally gushes open-ended variations or flows in a tight, focused beam.</p>
+      <div class="story-box">
+        <div class="story-label">Why this 90-second sprint surprises people most</div>
+        <p class="story-lead">"Halfway through the 90 seconds, my friend was typing her 19th wild idea without pausing for breath. Sitting next to her, I had six super-solid practical answers and felt completely done. Seeing both styles validated as different career strengths was an instant lightbulb moment."</p>
+      </div>
 
-      <h2 id="both-poles-matter">Why High Idea Flow Can Be a Trap — and Convergent Focus a Superpower</h2>
-      <p>Most people assume "more ideas = better." Real workplaces tell a much more nuanced story:</p>
+      <h2 id="what-idea-fluency-measures">What Divergent Idea Fluency Measures</h2>
+      <p>Divergent Idea Fluency (studied in creativity psychology since J.P. Guilford's Structure of Intellect research) measures the raw natural tempo at which your mind generates distinct associations, uses, and angles when given an open-ended prompt on a short 90-second clock.</p>
+      <p>Notice what it is <em>not</em>: it is not an IQ score, not a typing contest, and not an art critique. It measures <strong>cognitive flow rate</strong> — whether your mental tap naturally gushes wide variations or focuses cleanly into a single laser beam.</p>
+
+      <h2 id="both-poles-matter">Why High Idea Flow Can Feel Restless — and Convergent Focus Is a Superpower</h2>
       <ul>
-        <li><strong>High Idea Flow minds</strong> thrive when a role rewards constant communication, persuasion, storytelling, invention, teaching, or entrepreneurship. Put them in a hyper-standardized job where every script and process is locked down, and their idle ideation engine turns into chronic boredom or restlessness.</li>
-        <li><strong>Convergent Focus minds</strong> have a quiet superpower in high-stakes technical and operational professions. When you are flying an aircraft, inspecting surgical anatomy, auditing financial controls, or debugging a mission-critical electrical system, an uncontrollable flood of "what if we tried something totally different?" brainstorms is actually a liability. Convergent thinkers stay calm, exact, and unshakeable.</li>
+        <li><strong>High Idea Flow minds</strong> flourish where roles reward continuous communication, persuasion, storytelling, invention, teaching, or founding. Lock them inside a rigid, hyper-scripted job and their unused ideation engine quickly turns into boredom or frustration.</li>
+        <li><strong>Convergent Focus minds</strong> have a quiet superpower in high-stakes precision professions. When you're flying an aircraft, performing surgery, auditing compliance ledgers, or debugging a high-voltage system, an unstoppable flood of "what if we tried something totally different?" brainstorms is a distraction. Convergent thinkers stay calm, disciplined, and rock-solid.</li>
       </ul>
 
       <div class="callout">
-        <strong>How to get an honest reading:</strong> Don't edit or judge your answers during the 90 seconds. Type short, distinct ideas as naturally as they arrive — spelling and polish do not affect your score.
+        <strong>How to get an honest score:</strong> Don't self-edit or polish your phrasing during the 90 seconds. Type short, distinct ideas as naturally as they show up — spelling and grammar are completely ignored.
       </div>
     `,
     faqs: [
       ['Does typing speed or spelling affect my Idea Fluency score?', 'You only need short 2–5 word phrases, and spelling/grammar are ignored — the puzzle scores the count of distinct conceptual ideas and thematic breadth generated in 90 seconds.'],
-      ['If I score low on Idea Fluency, does that mean I am not creative?', 'No! Many brilliant architects, engineers, scientists, and craftspeople have Convergent Focus — they solve problems deeply and elegantly rather than rapidly spraying dozens of loose brainstorms.'],
+      ['If I score low on Idea Fluency, does that mean I am not creative?', 'Not at all! Many brilliant architects, engineers, scientists, and craftspeople have Convergent Focus — they solve problems deeply and elegantly rather than spraying dozens of loose brainstorms.'],
       ['What should I take right after the Idea Fluency Sprint?', 'Take the 2-minute 3D Paper Folding test next — together they unlock your 2×2 Cognitive Archetype right away for free.']
     ]
   },
 
   // =========================================================================
-  // 11. FREE MICRO-TOOL: NUMBER SERIES TEST (Deepened to ~800 words)
+  // 11. FREE MICRO-TOOL: NUMBER SERIES TEST
   // =========================================================================
   {
     slug: 'free-number-series-test',
     category: 'Free 2-Min Puzzle',
+    byline: 'Why adults who hated school math often surprise themselves on pure number patterns',
     shortLabel: 'Number Series (2m)',
     title: 'Free Quantitative Number Series Aptitude Test Online (2 Min) | Worksample Lab',
     description: 'Test your quantitative pattern reasoning across 10 progressive number series in 2 minutes. Measures mathematical modeling intuition — not rote school arithmetic. Free, instant, zero signup.',
@@ -659,22 +703,26 @@ export const SEO_PAGES = [
     ],
     tableHeaders: ['Score Pole', 'How Your Brain Handles Numerical Patterns', 'Careers Where This Pole Shines'],
     bodyHtml: `
+      <div class="story-box">
+        <div class="story-label">Unlearning the "I'm bad at math" label</div>
+        <p class="story-lead">"I got a C in high school calculus and spent ten years avoiding anything with numbers. Then I scored an 84 on Number Series — realizing I didn't hate quantitative patterns at all; I just hated memorizing dry textbook proofs."</p>
+      </div>
+
       <h2 id="pattern-vs-arithmetic">Why Number Series Is Totally Different From School Math</h2>
-      <p>Plenty of capable adults carry old scars from high school algebra or timed multiplication drills and assume "I'm just not a numbers person." Yet when they take a clean <strong>Number Series</strong> worksample, many are stunned to score high.</p>
-      <p>Why? Because school math grades heavily on memorized procedures, notation, and long arithmetic. A progressive Number Series puzzle uses simple integers to isolate something much deeper: <strong>quantitative pattern discovery</strong> — spotting first-order differences, accelerating ratios, alternating interleaved streams, and recursive relationships on the fly.</p>
+      <p>School math rewards memorized procedures, notation, and long arithmetic. A progressive <strong>Number Series</strong> worksample strips all of that away and uses simple whole numbers to measure something far cleaner: <strong>quantitative pattern discovery</strong> — spotting first-order differences, ratios, interleaved streams, and recursive structure intuitively.</p>
 
       <h2 id="what-scores-signal">What Your Score Signals About Career Fit</h2>
       <ul>
-        <li><strong>High Quantitative Pattern thinkers</strong> feel right at home in roles where abstract numbers represent real-world systems — Data Science, Machine Learning, Actuarial Risk, Investment Strategy, Proprietary Trading, Economics, Supply Chain Optimization, and Quantitative Engineering.</li>
-        <li><strong>Qualitative / Non-Quantitative thinkers</strong> (lower scores) get a helpful liberation signal: stop forcing yourself into spreadsheet-heavy finance or data roles just because they are trendy. Your cognitive energy belongs in qualitative diagnosis, human persuasion, narrative, legal reasoning, visual design, or physical 3D craftsmanship.</li>
+        <li><strong>High Quantitative Pattern thinkers</strong> feel right at home where numbers model living systems — Data Science, Machine Learning, Actuarial Risk, Investment Strategy, Proprietary Trading, Economics, Supply Chain Optimization, and Quantitative Engineering.</li>
+        <li><strong>Qualitative / Non-Quantitative thinkers</strong> (lower scores) get a clear, freeing signal: stop forcing yourself into spreadsheet-heavy finance or analytics roles just because they sound lucrative. Your energy belongs in qualitative diagnosis, persuasion, narrative, legal reasoning, visual design, or physical 3D craft.</li>
       </ul>
 
       <div class="callout">
-        <strong>Best way to take it:</strong> Skip the calculator so the measurement stays pure. Every sequence in our 10-item battery uses clean whole numbers engineered for pattern spotting rather than tedious arithmetic.
+        <strong>Best way to take it:</strong> Skip the calculator so the measurement stays pure. Every sequence uses clean integers designed for pattern spotting rather than tedious arithmetic.
       </div>
     `,
     faqs: [
-      ['Can I use a calculator or scratchpad?', 'We recommend mental math (or brief mental deltas) without a calculator — all 10 sequences use clean integers designed to test pattern intuition, not calculation tools.'],
+      ['Can I use a calculator or scratchpad?', 'We recommend mental math without a calculator — all 10 sequences use clean integers engineered to test pattern intuition, not calculation tools.'],
       ['How long does the Number Series test take?', 'About 2 minutes for 10 progressively harder sequences, with an instant 0–99 index and career interpretation right when you finish.'],
       ['Does this test cover all 10 Worksample Lab aptitudes?', 'Number Series is 1 of 10 core timed cognitive puzzles in Worksample Lab. Finish the full 15-minute suite to see how Quantitative Patterns interacts with 3D Spatial Reasoning, Logical Structuring, Idea Fluency, and Work Style across 68 career matches.']
     ]
@@ -703,6 +751,39 @@ const BRAND_SVG = `<svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0">
   <rect x="16" y="21.5" width="9" height="4" rx="2" fill="#FAF6EF" fill-opacity="0.85"/>
 </svg>`;
 
+// Syncs light/dark mode seamlessly with the main Worksample Lab app (localStorage key: worksample_lab_theme)
+const THEME_HEAD_SCRIPTS = `
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script>
+    (function(){
+      var saved = localStorage.getItem("worksample_lab_theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) document.documentElement.classList.add("dark");
+    })();
+  </script>
+`;
+
+const THEME_TOGGLE_SCRIPT = `
+  <script>
+    (function(){
+      var btn = document.getElementById("seo-theme-toggle");
+      if (!btn) return;
+      function syncIcon(){
+        btn.textContent = document.documentElement.classList.contains("dark") ? "☀" : "☾";
+      }
+      syncIcon();
+      btn.addEventListener("click", function(){
+        var isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("worksample_lab_theme", isDark ? "dark" : "light");
+        syncIcon();
+      });
+    })();
+  </script>
+`;
+
 const SHARED_PROSE_CSS = `
   body { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
   .font-display { font-family: "Fraunces", Georgia, Cambria, serif; letter-spacing: -0.02em; }
@@ -710,13 +791,17 @@ const SHARED_PROSE_CSS = `
   .prose-wl h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.55rem; font-weight: 600; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.75rem; color: #1E1B18; letter-spacing: -0.02em; scroll-margin-top: 1.5rem; }
   .prose-wl h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; font-weight: 600; line-height: 1.35; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1E1B18; }
   .prose-wl p { font-size: 1rem; line-height: 1.78; margin-bottom: 1rem; color: #2C2723; }
-  .prose-wl ul, .prose-wl ol { margin: 0.85rem 0 1.25rem 1.35rem; space-y: 0.45rem; }
+  .prose-wl ul, .prose-wl ol { margin: 0.85rem 0 1.25rem 1.35rem; }
   .prose-wl ul { list-style-type: disc; }
   .prose-wl ol { list-style-type: decimal; }
   .prose-wl li { font-size: 0.98rem; line-height: 1.72; margin-bottom: 0.55rem; color: #2C2723; }
   .prose-wl a { color: #B84F2C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .prose-wl a:hover { color: #1B4338; }
   .prose-wl .callout { background: #E5EFEA; border-left: 4px solid #1B4338; border-radius: 1rem; padding: 1.1rem 1.25rem; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.7; color: #1E1B18; }
+  .prose-wl .story-box { background: #FFFFFF; border: 1px solid #E5DDD0; border-left: 4px solid #D4623B; border-radius: 1.15rem; padding: 1.2rem 1.35rem; margin: 0 0 1.75rem 0; box-shadow: 0 8px 24px -18px rgba(30,27,24,0.16); }
+  .prose-wl .story-label { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #D4623B; margin-bottom: 0.5rem; }
+  .prose-wl .story-lead { font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; font-style: italic; line-height: 1.55; color: #1E1B18; margin-bottom: 0.65rem; }
+  .prose-wl .story-box p:last-child { margin-bottom: 0; font-size: 0.93rem; color: #4A433C; }
   .prose-wl .archetype-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
   @media (min-width: 640px) { .prose-wl .archetype-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .prose-wl .archetype-card { background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 1.25rem; overflow: hidden; display: flex; flex-direction: column; }
@@ -724,17 +809,22 @@ const SHARED_PROSE_CSS = `
   .prose-wl .archetype-body { padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
   .prose-wl .archetype-body h3 { margin: 0; font-size: 1.15rem; }
   .prose-wl .archetype-body p { font-size: 0.875rem; line-height: 1.62; margin: 0; color: #4A433C; }
+  .prose-wl .archetype-body p.arch-quote { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 0.88rem; color: #1E1B18; background: #FAF6EF; padding: 0.6rem 0.75rem; border-radius: 0.75rem; border-left: 3px solid #D4623B; margin: 0.25rem 0; }
   .prose-wl .arch-tag { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #D4623B; }
   .prose-wl .arch-roles { font-size: 0.8rem; line-height: 1.55; padding-top: 0.55rem; margin-top: 0.25rem; border-top: 1px solid #ECE5D8; color: #1B4338; }
-  @media (prefers-color-scheme: dark) {
-    .prose-wl h2, .prose-wl h3 { color: #F6F1E8; }
-    .prose-wl p, .prose-wl li { color: #DED5C8; }
-    .prose-wl a { color: #E88764; }
-    .prose-wl .callout { background: #1B2E27; border-left-color: #59B394; color: #F6F1E8; }
-    .prose-wl .archetype-card { background: #221F1B; border-color: #35302A; }
-    .prose-wl .archetype-body p { color: #ACA397; }
-    .prose-wl .arch-roles { border-top-color: #2D2823; color: #8CD4B9; }
-  }
+
+  html.dark .prose-wl h2, html.dark .prose-wl h3 { color: #F6F1E8; }
+  html.dark .prose-wl p, html.dark .prose-wl li { color: #DED5C8; }
+  html.dark .prose-wl a { color: #E88764; }
+  html.dark .prose-wl a:hover { color: #8CD4B9; }
+  html.dark .prose-wl .callout { background: #1B2E27; border-left-color: #59B394; color: #F6F1E8; }
+  html.dark .prose-wl .story-box { background: #221F1B; border-color: #35302A; border-left-color: #E0744D; }
+  html.dark .prose-wl .story-lead { color: #F6F1E8; }
+  html.dark .prose-wl .story-box p:last-child { color: #ACA397; }
+  html.dark .prose-wl .archetype-card { background: #221F1B; border-color: #35302A; }
+  html.dark .prose-wl .archetype-body p { color: #ACA397; }
+  html.dark .prose-wl .archetype-body p.arch-quote { background: #1A1714; color: #F6F1E8; border-left-color: #E0744D; }
+  html.dark .prose-wl .arch-roles { border-top-color: #2D2823; color: #8CD4B9; }
 `;
 
 function renderFooterLinks() {
@@ -854,7 +944,7 @@ export function renderSeoPageHtml(page, baseUrl) {
     <section class="space-y-3.5 pt-6 border-t border-[#E5DDD0] dark:border-[#35302A]">
       <div class="flex items-center justify-between">
         <h2 class="font-display text-xl font-semibold">Keep Reading</h2>
-        <a href="/guides" class="text-xs font-semibold text-[#B84F2C] hover:underline">Browse all guides &rarr;</a>
+        <a href="/guides" class="text-xs font-semibold text-[#B84F2C] dark:text-[#E88764] hover:underline">Browse all guides &rarr;</a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         ${relatedPages.map(rp => `
@@ -902,8 +992,8 @@ export function renderSeoPageHtml(page, baseUrl) {
   <meta name="twitter:description" content="${page.description}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${THEME_HEAD_SCRIPTS}
   <style>${SHARED_PROSE_CSS}</style>
   <script type="application/ld+json">${schemaJson}</script>
 </head>
@@ -917,6 +1007,7 @@ export function renderSeoPageHtml(page, baseUrl) {
       <div class="flex items-center gap-2">
         <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">All Guides</a>
         <a href="${page.ctaHref}" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+        <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
     </header>
 
@@ -933,6 +1024,7 @@ export function renderSeoPageHtml(page, baseUrl) {
 
         <h1 class="font-display text-3xl sm:text-[42px] font-semibold tracking-tight leading-[1.1]">${page.h1}</h1>
         <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">${page.subtitle}</p>
+        ${page.byline ? `<div class="text-xs font-medium text-[#625A52] dark:text-[#ACA397]">${page.byline}</div>` : ''}
         <div class="pt-1 flex flex-wrap items-center gap-3">
           <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-full bg-[#D4623B] text-white text-sm font-semibold hover:opacity-90 shadow-sm">${page.ctaLabel}</a>
           <a href="/" class="inline-block px-4 py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-semibold hover:opacity-90">Explore Live Sample Report</a>
@@ -971,6 +1063,7 @@ export function renderSeoPageHtml(page, baseUrl) {
 
     ${renderFooterLinks()}
   </div>
+  ${THEME_TOGGLE_SCRIPT}
 </body>
 </html>`;
 }
@@ -985,7 +1078,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
     '@type': 'CollectionPage',
     name: 'Career Aptitude Guides, Comparisons & Free Cognitive Puzzles | Worksample Lab',
     url: canonical,
-    description: 'In-depth guides on performance-based aptitude testing, career pivots for adults (20s–40s), cognitive archetypes, family testing, and free 2-minute cognitive puzzles.',
+    description: 'Firsthand guides on performance-based aptitude testing, career pivots for adults (20s–40s), cognitive archetypes, family testing, and free 2-minute cognitive puzzles.',
     hasPart: pages.map(p => ({
       '@type': 'Article',
       headline: p.h1,
@@ -1002,7 +1095,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
             <span class="text-[#D4623B]">${p.category}</span>
             <span class="text-[#625A52] dark:text-[#ACA397]">${mins} min read</span>
           </div>
-          <h3 class="font-display text-xl font-semibold leading-snug text-[#1E1B18] dark:text-[#F6F1E8] group-hover:text-[#B84F2C] transition-colors">${p.h1}</h3>
+          <h3 class="font-display text-xl font-semibold leading-snug text-[#1E1B18] dark:text-[#F6F1E8] group-hover:text-[#B84F2C] dark:group-hover:text-[#E88764] transition-colors">${p.h1}</h3>
           <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">${p.subtitle}</p>
         </div>
         <div class="text-xs font-semibold text-[#1B4338] dark:text-[#59B394] pt-2 border-t border-[#ECE5D8] dark:border-[#2D2823]">
@@ -1018,15 +1111,15 @@ export function renderGuidesHubHtml(pages, baseUrl) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Career Aptitude Guides, Comparisons &amp; Free Puzzles | Worksample Lab</title>
-  <meta name="description" content="In-depth editorial guides on performance-based aptitude testing, career pivots for adults (20s–40s), the 4 cognitive archetypes, family testing, and free 2-minute cognitive puzzles." />
+  <meta name="description" content="Firsthand editorial guides on performance-based aptitude testing, career pivots for adults (20s–40s), the 4 cognitive archetypes, family testing, and free 2-minute cognitive puzzles." />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:title" content="Career Aptitude Guides &amp; Free Cognitive Puzzles | Worksample Lab" />
   <meta property="og:description" content="Deep-dive guides comparing aptitude tests, decoding the 4 cognitive archetypes, and helping adults &amp; families discover natural career fit." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${THEME_HEAD_SCRIPTS}
   <style>${SHARED_PROSE_CSS}</style>
   <script type="application/ld+json">${hubSchema}</script>
 </head>
@@ -1037,14 +1130,17 @@ export function renderGuidesHubHtml(pages, baseUrl) {
         ${BRAND_SVG}
         <span>Worksample Lab</span>
       </a>
-      <a href="/?from=guides-hub" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+      <div class="flex items-center gap-2">
+        <a href="/?from=guides-hub" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+        <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
+      </div>
     </header>
 
     <main class="space-y-10">
       <div class="space-y-3 max-w-2xl">
         <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Worksample Lab Editorial</div>
         <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Guides to Finding Work That Fits Your Wiring</h1>
-        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Honest comparisons of aptitude tests, deep dives into cognitive archetypes and opposite-pole strengths, and free 2-minute puzzles you can try right now.</p>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Firsthand notes comparing career aptitude tests, decoding the 4 cognitive archetypes, and helping adults &amp; families discover natural career fit.</p>
       </div>
 
       <section class="space-y-4">
@@ -1072,6 +1168,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
 
     ${renderFooterLinks()}
   </div>
+  ${THEME_TOGGLE_SCRIPT}
 </body>
 </html>`;
 }

@@ -166,7 +166,11 @@ const llms = await (await req('/llms.txt')).text();
 assert.ok(llms.includes('# Worksample Lab'));
 const seoPage = await req('/johnson-oconnor-alternative');
 assert.equal(seoPage.status, 200);
-assert.ok((await seoPage.text()).includes('Affordable Online Alternative'));
-console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, static pages) OK');
+const seoHtml = await seoPage.text();
+assert.ok(seoHtml.includes('Online Alternative'));
+assert.ok(seoHtml.includes("darkMode: 'class'") && seoHtml.includes('worksample_lab_theme'));
+const guidesPage = await req('/guides');
+assert.equal(guidesPage.status, 200);
+console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, /guides, static pages + theme sync) OK');
 
 console.log('\nALL QA SMOKE TESTS PASSED!');
