@@ -1897,6 +1897,246 @@
       const nextNum = nextCore ? CORE_IDS.indexOf(nextCore) + 1 : null;
       const band = bandOf(clamped);
 
+      function buildResultShowcase() {
+        const r = raw || {};
+        const metrics = [];
+        let title = '';
+        let takeaway = '';
+        let tags = [];
+
+        if (modId === 'md') {
+          const dPct = Number.isFinite(r.designPct) ? r.designPct : clamped;
+          const oPct = Number.isFinite(r.obsPct) ? r.obsPct : clamped;
+          metrics.push(
+            { label: 'Blueprint Memory', value: `${dPct}%`, sub: '4 flashed blueprints', pct: dPct },
+            { label: 'Detail Observation', value: `${oPct}%`, sub: '4 inspection boards', pct: oPct }
+          );
+          if (clamped >= 70) {
+            title = 'Sharp Visual Memory & Inspection Eye';
+            takeaway = 'You hold visual proportions in mind and catch subtle differences others walk right past.';
+            tags = ['Design', 'Architecture', 'UI Craft', 'Diagnostics', 'Quality Inspection'];
+          } else {
+            title = 'Concept-First Thinker';
+            takeaway = 'You anchor memory in meaning, language, and logic rather than raw visual snapshots.';
+            tags = ['Strategy', 'Writing', 'Advisory', 'Systems Thinking'];
+          }
+        } else if (modId === 'sv') {
+          const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
+          metrics.push(
+            { label: 'Accuracy', value: `${r.correct ?? '—'}/${r.total ?? 8}`, sub: `${acc}% unfolded right`, pct: acc },
+            { label: 'Speed', value: `${r.elapsedSec ?? '—'}s`, sub: r.total ? `~${(r.elapsedSec / r.total).toFixed(1)}s per fold` : 'total time' }
+          );
+          if (clamped >= 70) {
+            title = 'Natural 3D Spatial Visualizer';
+            takeaway = 'You mentally fold, rotate, and track physical structure effortlessly in three dimensions.';
+            tags = ['Architecture', 'Engineering', 'Product Design', 'Robotics', 'Surgery'];
+          } else if (clamped >= 35) {
+            title = 'Flexible Visual–Abstract Bridge';
+            takeaway = 'Comfortable working with diagrams and physical layouts without being boxed into purely spatial roles.';
+            tags = ['Product Management', 'UX Design', 'Tech Strategy', 'Consulting'];
+          } else {
+            title = 'Abstract & Conceptual Orientation';
+            takeaway = 'Your mind works naturally with ideas, language, markets, and people rather than physical machinery.';
+            tags = ['Law', 'Business Strategy', 'Writing', 'Finance', 'Leadership'];
+          }
+        } else if (modId === 'ir') {
+          const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
+          metrics.push(
+            { label: 'Patterns Found', value: `${r.correct ?? '—'}/${r.total ?? 10}`, sub: `${acc}% accuracy`, pct: acc },
+            { label: 'Diagnosis Pace', value: `${r.elapsedSec ?? '—'}s`, sub: 'total time' }
+          );
+          if (clamped >= 70) {
+            title = 'Rapid Diagnostic Synthesizer';
+            takeaway = 'You sense the hidden thread connecting scattered facts fast under time pressure.';
+            tags = ['Consulting', 'Medical Diagnosis', 'Troubleshooting', 'Investigative Work', 'Strategy'];
+          } else {
+            title = 'Evidence-First Builder';
+            takeaway = 'You prefer testing hypotheses carefully with solid evidence rather than rushing to early leaps.';
+            tags = ['Deep Research', 'Engineering', 'Compliance', 'Quality Systems'];
+          }
+        } else if (modId === 'ar') {
+          const acc = r.total ? Math.round((r.exactMatches / r.total) * 100) : clamped;
+          metrics.push(
+            { label: 'Exact Orders', value: `${r.exactMatches ?? '—'}/${r.total ?? 6}`, sub: `${acc}% exact matches`, pct: acc },
+            { label: 'Completion Time', value: `${r.elapsedSec ?? '—'}s`, sub: 'total time' }
+          );
+          if (clamped >= 70) {
+            title = 'Systematic Logic Architect';
+            takeaway = 'You untangle messy constraints and organize complex ideas into clean, airtight sequences.';
+            tags = ['Software Architecture', 'Law', 'Systems Design', 'Research', 'Operations'];
+          } else {
+            title = 'Fluid & Intuitive Navigator';
+            takeaway = 'You move naturally through open-ended ambiguity rather than rigid step-by-step templates.';
+            tags = ['Creative Direction', 'Exploration', 'Client Discovery', 'Entrepreneurship'];
+          }
+        } else if (modId === 'id') {
+          metrics.push(
+            { label: 'Distinct Concepts', value: `${r.uniqueMeaningful ?? '—'}`, sub: 'unique terms' },
+            { label: 'Idea Bursts', value: `${r.ideaUnits ?? '—'}`, sub: 'separate threads' },
+            { label: 'Total Words', value: `${r.totalWords ?? '—'}`, sub: 'in 90s sprint' }
+          );
+          if (clamped >= 70) {
+            title = 'High-Velocity Idea Generator';
+            takeaway = 'Fresh angles and creative connections flow rapidly — give this energy an active creative or strategic outlet.';
+            tags = ['Entrepreneurship', 'Creative Direction', 'Writing', 'Teaching', 'Product Innovation'];
+          } else if (clamped >= 35) {
+            title = 'Balanced Ideator & Finisher';
+            takeaway = 'You brainstorm easily when needed while staying anchored to the goal right in front of you.';
+            tags = ['Product Management', 'Advisory', 'Team Leadership', 'Operations'];
+          } else {
+            title = 'Laser-Sharp Convergent Focus';
+            takeaway = 'A prized asset in high-precision fields where calm, disciplined execution beats tangential brainstorming.';
+            tags = ['Engineering', 'Finance & Audit', 'Aviation', 'Medicine', 'Precision Craft'];
+          }
+        } else if (modId === 'gr') {
+          const total = (r.correct || 0) + (r.errors || 0);
+          const acc = total ? Math.round((r.correct / total) * 100) : clamped;
+          metrics.push(
+            { label: 'Verified Right', value: `${r.correct ?? '—'}`, sub: `of ${total} checked` },
+            { label: 'Accuracy', value: `${acc}%`, sub: `${r.errors ?? 0} errors`, pct: acc },
+            { label: 'Net Pace', value: `${r.net ?? '—'}`, sub: '45s sprint' }
+          );
+          if (clamped >= 70) {
+            title = 'High-Speed Detail Accuracy';
+            takeaway = 'Dense tables, codes, and symbol checks feel effortless — you spot tiny discrepancies at speed.';
+            tags = ['Accounting', 'Code Review', 'QA & Testing', 'Data Ops', 'Financial Analysis'];
+          } else {
+            title = 'Big-Picture & Hands-On Focus';
+            takeaway = 'Dense clerical checking drains energy — automate proofing and invest your energy in bigger problems.';
+            tags = ['Strategy', 'Hands-On Building', 'People Leadership', 'Creative Work'];
+          }
+        } else if (modId === 'ns') {
+          const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
+          metrics.push(
+            { label: 'Sequences Cracked', value: `${r.correct ?? '—'}/${r.total ?? 10}`, sub: `${acc}% accuracy`, pct: acc },
+            { label: 'Pace', value: `${r.elapsedSec ?? '—'}s`, sub: 'total time' }
+          );
+          if (clamped >= 70) {
+            title = 'Strong Quantitative Pattern Intuition';
+            takeaway = 'You instinctively spot the mathematical rules and relationships hidden inside raw numbers.';
+            tags = ['Data Science', 'Quantitative Finance', 'Economics', 'Algorithms', 'Actuarial'];
+          } else {
+            title = 'Qualitative & Structural Lean';
+            takeaway = 'Numbers are learnable tools, while verbal, visual, or human-centered thinking feels more natural.';
+            tags = ['Design', 'Communications', 'Management', 'Human Sciences'];
+          }
+        } else if (modId === 'sil') {
+          const acc = r.total ? Math.round((r.correct / r.total) * 100) : clamped;
+          metrics.push(
+            { label: 'Pairs Recalled', value: `${r.correct ?? '—'}/${r.total ?? 10}`, sub: `${acc}% accuracy`, pct: acc },
+            { label: 'Recall Speed', value: `${r.elapsedSec ?? '—'}s`, sub: 'total time' }
+          );
+          if (clamped >= 70) {
+            title = 'Rapid Verbal & Terminology Encoding';
+            takeaway = 'You absorb unfamiliar words and specialized jargon quickly — a huge edge in knowledge-dense fields.';
+            tags = ['Languages', 'Medicine', 'Law', 'Linguistics', 'Technical Onboarding'];
+          } else {
+            title = 'First-Principles Learner';
+            takeaway = 'You retain new material best by grasping how the system works underneath rather than rote memorization.';
+            tags = ['Engineering', 'Systems Design', 'Strategy', 'Applied Science'];
+          }
+        } else if (modId === 'fo') {
+          metrics.push(
+            { label: 'Total Possibilities', value: `${r.total ?? '—'}`, sub: 'across 2 plates' },
+            { label: 'Plate 1 / Plate 2', value: `${r.plate1 ?? 0} + ${r.plate2 ?? 0}`, sub: '45s each' }
+          );
+          if (clamped >= 70) {
+            title = 'Long-Range Visionary Horizon';
+            takeaway = 'Your mind naturally keeps distant possibilities alive, sustaining drive through multi-year projects.';
+            tags = ['Founding Ventures', 'Long-Term Strategy', 'R&D', 'Investing', 'Policy'];
+          } else if (clamped >= 35) {
+            title = 'Balanced Horizon Planner';
+            takeaway = 'You see the bigger picture ahead while staying energized by clear near-term checkpoints.';
+            tags = ['Product Leadership', 'Project Delivery', 'Operations', 'Advisory'];
+          } else {
+            title = 'Milestone-Driven Executor';
+            takeaway = 'You thrive on tangible, immediate wins and fast feedback loops rather than distant abstractions.';
+            tags = ['Tactical Ops', 'Emergency & Clinical', 'Sales', 'Hands-On Craft'];
+          }
+        } else if (modId === 'wa') {
+          const vScore = extraSave?.vocab?.score ?? prof.scores.vocab?.score;
+          metrics.push(
+            { label: 'Work Style', value: r.style || (clamped >= 60 ? 'Generalist' : clamped <= 40 ? 'Specialist' : 'Balanced'), sub: `${clamped}% toward team pole`, pct: clamped },
+            { label: 'Vocabulary Multiplier', value: vScore ? `${vScore}/99` : 'Saved', sub: 'learned force multiplier', pct: vScore || undefined }
+          );
+          if (clamped >= 60) {
+            title = 'Team Generalist Orientation';
+            takeaway = 'You naturally attune to shared group context — leadership and cross-functional work feel energizing.';
+            tags = ['Leadership', 'Client Advisory', 'Sales', 'Cross-Functional PM', 'Coaching'];
+          } else if (clamped <= 40) {
+            title = 'Independent Specialist Orientation';
+            takeaway = 'You do your finest work with deep autonomy to master a craft, research domain, or technical discipline.';
+            tags = ['Deep Craft', 'Research', 'Architecture', 'Engineering', 'Solo Creation'];
+          } else {
+            title = 'Versatile Bridge Orientation';
+            takeaway = 'Comfortable toggling between focused solo deep-work and collaborative group leadership.';
+            tags = ['Tech Lead', 'Principal IC', 'Consulting', 'Founder'];
+          }
+        } else if (modId === 'aud') {
+          const pAcc = Math.round(((r.pitchCorrect || 0) / 6) * 100);
+          const tAcc = Math.round(((r.tonalCorrect || 0) / 4) * 100);
+          metrics.push(
+            { label: 'Pitch Precision', value: `${r.pitchCorrect ?? 0}/6`, sub: 'down to ±3 Hz', pct: pAcc },
+            { label: 'Tonal Memory', value: `${r.tonalCorrect ?? 0}/4`, sub: 'melody shifts caught', pct: tAcc }
+          );
+          if (clamped >= 70) {
+            title = 'Fine Auditory & Tonal Precision';
+            takeaway = 'Your ear detects subtle frequency shifts and melodic patterns accurately.';
+            tags = ['Music', 'Sound Design', 'Acoustic Engineering', 'Spoken Languages', 'Audio Production'];
+          } else {
+            title = 'Visual & Logical Primary Channel';
+            takeaway = 'Your strongest natural channels likely flow through spatial, verbal, or analytical work rather than pitch.';
+            tags = ['Visual Design', 'Systems', 'Strategy', 'Writing'];
+          }
+        }
+
+        const metricsHtml = metrics.length ? `
+          <div class="grid grid-cols-1 ${metrics.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3">
+            ${metrics.map(m => `
+              <div class="subtle-surface rounded-xl p-3.5 space-y-2">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${esc(m.label)}</span>
+                  <span class="text-xl font-extrabold font-mono tabular-nums text-[var(--foreground)]">${esc(m.value)}</span>
+                </div>
+                ${typeof m.pct === 'number' ? `
+                  <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${clamp(m.pct, 4, 100)}%; background: var(${vis.fg})"></div>
+                  </div>
+                ` : ''}
+                <div class="text-[11px] text-[var(--muted-foreground)]">${esc(m.sub)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="subtle-surface rounded-xl p-4 space-y-1.5 text-sm">
+            ${summaryLines.map(l => `<div class="text-[var(--foreground)]">${l}</div>`).join('')}
+          </div>
+        `;
+
+        const strengthHtml = title ? `
+          <div class="rounded-xl p-4 space-y-3 border" style="background: var(${vis.bg}); border-color: color-mix(in srgb, var(${vis.fg}) 28%, var(--border))">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color: var(${vis.fg})">
+                <svg viewBox="0 0 20 20" class="w-4 h-4" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.2 3.7a1 1 0 0 0 .95.69h3.88c.97 0 1.37 1.24.59 1.81l-3.14 2.28a1 1 0 0 0-.36 1.12l1.2 3.7c.3.92-.75 1.68-1.54 1.12l-3.14-2.28a1 1 0 0 0-1.18 0l-3.14 2.28c-.79.56-1.84-.2-1.54-1.12l1.2-3.7a1 1 0 0 0-.36-1.12L2.43 9.13c-.78-.57-.38-1.81.59-1.81H6.9a1 1 0 0 0 .95-.69l1.2-3.7z"/></svg>
+              </div>
+              <div class="space-y-1 min-w-0">
+                <div class="text-[10px] font-mono font-bold uppercase tracking-wider" style="color: var(${vis.fg})">Standout Strength</div>
+                <div class="font-display text-base font-bold text-[var(--foreground)] leading-snug">${esc(title)}</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(takeaway)}</p>
+              </div>
+            </div>
+            ${tags.length ? `
+              <div class="pt-2 border-t flex flex-wrap items-center gap-1.5" style="border-color: color-mix(in srgb, var(${vis.fg}) 18%, transparent)">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] mr-1">Shines in:</span>
+                ${tags.map(t => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">${esc(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
+        return metricsHtml + strengthHtml;
+      }
+
       const stepPills = CORE_IDS.map((id, i) => {
         const done = !!prof.scores[id];
         const isCurrent = id === modId;
@@ -1936,8 +2176,8 @@
               </div>
             </div>
 
-            <div class="p-6 space-y-4">
-              <div class="space-y-1.5">
+            <div class="p-6 space-y-5">
+              <div class="space-y-2">
                 <div class="flex justify-between text-xs font-medium text-[var(--muted-foreground)]">
                   <span>${mod.lowPole}</span>
                   <span>${mod.highPole}</span>
@@ -1947,10 +2187,7 @@
                 </div>
               </div>
 
-              <div class="subtle-surface rounded-xl p-4 space-y-1.5 text-sm">
-                <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] pb-0.5">How You Did</div>
-                ${summaryLines.map(l => `<div class="text-[var(--foreground)]">${l}</div>`).join('')}
-              </div>
+              ${buildResultShowcase()}
 
               <details class="text-xs text-[var(--muted-foreground)] leading-relaxed">
                 <summary class="cursor-pointer font-medium hover:text-[var(--foreground)] select-none">What does ${vis.label} measure?</summary>
