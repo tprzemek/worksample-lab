@@ -866,9 +866,7 @@ const THEME_HEAD_SCRIPTS = `
   </script>
   <script>
     (function(){
-      var saved = localStorage.getItem("worksample_lab_theme");
-      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (saved === "dark" || (!saved && prefersDark)) document.documentElement.classList.add("dark");
+      if (localStorage.getItem("worksample_lab_theme") === "dark") document.documentElement.classList.add("dark");
     })();
   </script>
 `;
