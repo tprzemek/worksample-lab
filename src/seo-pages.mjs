@@ -460,7 +460,7 @@ export const SEO_PAGES = [
       ['Family / Partner Compare', 'Single-user report only ($49 each)', 'Up to 6 profiles overlaid on Radar & 2×2 Matrix ($49 total)'],
       ['Adult & Career-Pivot Fit', 'Primarily designed for high school pathways', 'Tailored for 20s–40s career pivots + teens (ages 14+)'],
       ['Career Explorer', 'Static list of career cards', '68 roles with Search, Pay/Growth/Work-Style/Entry-Path filters'],
-      ['Interactive Debrief', 'Written report only', 'Built-in AI Career Counselor + Markdown/PDF/JSON export']
+      ['Interactive Debrief', 'Written report only', 'Built-in AI Career Counselor + printable PDF & shareable summary']
     ],
     tableHeaders: ['Feature', 'YouScience (Individual)', 'Worksample Lab'],
     bodyHtml: `
@@ -501,7 +501,7 @@ export const SEO_PAGES = [
       ['Do I need to create an account or give an email to try Worksample Lab?', 'No. Click Start Puzzle 1 on the homepage and begin immediately. Results save privately in your own browser storage.'],
       ['What ages is Worksample Lab designed for?', 'Recommended for ages 14+ — covering high schoolers choosing majors or trades, college students, and ambitious adults in their 20s through 50s.'],
       ['Does Worksample Lab include both aptitudes and career salaries?', 'Yes. Your report ranks 68 diverse roles across 7 major fields with approximate public-domain U.S. pay ranges, job growth outlook, matched strengths, and opposite-pole advantages.'],
-      ['Can I export my results to share with a school counselor or coach?', 'Yes — every report includes one-click Copy Markdown Dossier, Print/Save PDF, and JSON backup exports.']
+      ['Can I export my results to share with a school counselor or coach?', 'Yes — every report includes one-click Print/Save PDF and a copyable report summary you can paste directly into an email or coaching doc.']
     ]
   },
 
@@ -524,7 +524,7 @@ export const SEO_PAGES = [
       ['Typical Price', '$450–$600+ (bundled with certified consultant)', '$29 Solo · $49 Family (6) · $149 Coach (15 seats)'],
       ['Access Model', 'Must purchase through a certified HAB consultant', 'Instant self-serve in your browser (3 puzzles free)'],
       ['Completion Time', '~3 hours of timed online worksamples', '~15 minutes modular (pause & resume anytime)'],
-      ['Debrief & Q&A', 'Scheduled 1-on-1 human debrief call', 'Instant interactive AI Career Counselor + PDF/Markdown'],
+      ['Debrief & Q&A', 'Scheduled 1-on-1 human debrief call', 'Instant interactive AI Career Counselor + printable PDF'],
       ['For Career Coaches', 'Paid certification + per-client test fees', '$149 one-time for 15 client seats · Zero annual dues']
     ],
     tableHeaders: ['Dimension', 'Highlands Ability Battery (HAB)', 'Worksample Lab'],
@@ -549,12 +549,12 @@ export const SEO_PAGES = [
       </div>
 
       <h2 id="for-coaches">Built for Independent Career Coaches &amp; Counselors Too</h2>
-      <p>Independent career coaches, college advisors, and therapists often tell us the same thing: they want to bring real performance-based aptitude data to their clients without paying thousands of dollars for proprietary certification workshops and steep per-seat licensing fees. Worksample Lab's one-time <strong>\$149 Coach / Counselor Pack</strong> includes 15 client seats, QR Sync sessions, Markdown/PDF/JSON client dossiers, and 200 AI Counselor credits — with zero annual renewals.</p>
+      <p>Independent career coaches, college advisors, and therapists often tell us the same thing: they want to bring real performance-based aptitude data to their clients without paying thousands of dollars for proprietary certification workshops and steep per-seat licensing fees. Worksample Lab's one-time <strong>\$149 Coach / Counselor Pack</strong> includes 15 client seats, QR Sync sessions, and printable PDF client dossiers — with zero annual renewals.</p>
     `,
     faqs: [
       ['Can I buy Worksample Lab without hiring a consultant?', 'Yes. Worksample Lab is 100% self-serve. Start 3 puzzles free immediately, and unlock all 11 puzzles anytime for $29 Solo or $49 Family (up to 6 people).'],
       ['Does Worksample Lab include a debrief like a Highlands consultant?', 'Every report gives plain-English pattern insights, opposite-pole strength explanations, and an interactive AI Career Counselor wired to your exact scores so you can explore career pivots, side outlets, and salary trade-offs interactively.'],
-      ['Can independent career coaches use Worksample Lab with paying clients?', 'Yes. The one-time $149 Coach Pack provides 15 lifetime client pass seats and clean Markdown/PDF exports for your client debrief sessions — with zero certification fees or subscriptions.'],
+      ['Can independent career coaches use Worksample Lab with paying clients?', 'Yes. The one-time $149 Coach Pack provides 15 lifetime client pass seats and clean printable PDF reports for your client debrief sessions — with zero certification fees or subscriptions.'],
       ['Are Worksample Lab results suitable for pre-employment hiring screening?', 'No. Worksample Lab is built strictly for personal career discovery, coaching, education, and family exploration (ages 14+) — never for employment screening or clinical diagnosis.']
     ]
   },
@@ -1391,10 +1391,10 @@ export function renderAboutPageHtml(baseUrl) {
 
         <h2 id="privacy">Privacy, Data Security &amp; Purchase Terms</h2>
         <ul>
-          <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores live in your own device’s <code>localStorage</code> by default. You can export a full JSON backup or wipe all data in one click anytime.</li>
+          <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores stay saved privately in your browser by default, and you can clear all data in one click anytime.</li>
           <li><strong>Temporary QR Family Sync Rooms:</strong> If you optionally launch a Family Sync Room to play across multiple phones, room payloads are stored temporarily and automatically expire and delete after 7 days.</li>
           <li><strong>Zero Tracking Ads or Data Resale:</strong> We never sell personal test scores or email addresses to recruiters, ad networks, or data brokers.</li>
-          <li><strong>Try Before You Buy (All Sales Final):</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe and unlock full digital access and AI credits immediately — therefore all purchases are final and non-refundable. If you ever run into a duplicate charge or need help recovering your pass code, reach out on our <a href="/contact">Contact page</a> and we will resolve it promptly.</li>
+          <li><strong>Try Before You Buy (All Sales Final):</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe and unlock full digital access immediately — therefore all purchases are final and non-refundable.</li>
         </ul>
       </article>
 
@@ -1525,7 +1525,7 @@ export function renderContactPageHtml(baseUrl) {
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h2 class="font-display text-base font-semibold">Try 3 Puzzles Free First</h2>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">All paid passes unlock digital puzzles and AI credits immediately and are final sale — so we encourage trying our 3 free puzzles and Sample Report first. Need help with a duplicate charge? Message us anytime.</p>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">All paid passes unlock full digital access immediately and are final sale — so we encourage trying our 3 free puzzles and Sample Report first.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">

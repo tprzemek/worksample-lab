@@ -15,7 +15,7 @@ const PASS_TIERS = {
       'All 11 timed puzzles unlocked forever',
       'Full 68-role career & U.S. salary explorer',
       '20 turns with the AI Aptitude Counselor',
-      'Printable dossier + JSON backup'
+      'Printable PDF report + shareable summary'
     ],
     featured: false
   },
@@ -48,7 +48,7 @@ const PASS_TIERS = {
     perks: [
       'Up to 15 client profiles & QR sync sessions',
       '200 AI Career Counselor turns across clients',
-      'Markdown & JSON exports for client debriefs',
+      'Printable PDF & copyable client debrief summaries',
       'Zero annual certification fees or subscriptions'
     ],
     featured: false
