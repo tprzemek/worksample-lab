@@ -115,44 +115,32 @@
   }
 
   function ensurePortalRoot() {
-    let bar = document.getElementById('wl-cloud-bar');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'wl-cloud-bar';
-      bar.className = 'max-w-5xl mx-auto px-4 sm:px-6 pt-3';
-      document.body.insertBefore(bar, document.getElementById('app'));
-    }
     let modal = document.getElementById('wl-cloud-modal');
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'wl-cloud-modal';
       document.body.appendChild(modal);
     }
-    return { bar, modal };
+    return { slot: document.getElementById('wl-cloud-slot'), modal };
   }
 
   function renderCloudBar() {
     if (apiInfo.mode !== 'worker') return;
-    const { bar } = ensurePortalRoot();
-    const passLabel = passState.active
-      ? (passState.tier === 'vip'
-          ? 'VIP Pass Active'
-          : `${(passState.tier || 'Pass').toUpperCase()} · ${passState.aiCreditsRemaining} AI turns`)
-      : (apiInfo.stripeEnabled ? 'Unlock Full Suite ($29+)' : 'Beta Access · VIP / Pass');
+    const { slot } = ensurePortalRoot();
+    if (!slot) return;
 
-    bar.innerHTML = `
-      <div class="subtle-surface rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
-          <span class="w-2 h-2 rounded-full" style="background: ${passState.active ? 'var(--success)' : 'var(--chart-2)'}"></span>
-          <span>${passState.active ? `Active Pass: <strong class="text-[var(--foreground)] font-mono">${escHtml(passState.code || 'VIP')}</strong>` : (apiInfo.stripeEnabled ? 'Try 3 puzzles free &middot; One-time Lifetime Pass for full results' : 'Open Family Beta &middot; All 11 puzzles unlocked free')}</span>
-          ${activeRoomCode ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] font-mono text-[var(--foreground)]">Family Room: ${escHtml(activeRoomCode)}</span>` : ''}
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">Family QR Sync</button>` : ''}
-          ${apiInfo.managedAI ? `<button id="wl-open-counselor" class="btn-secondary px-2.5 py-1 rounded-lg text-xs font-medium">AI Career Guide</button>` : ''}
-          <button id="wl-open-pass" class="${passState.active || !apiInfo.stripeEnabled ? 'btn-secondary' : 'btn-primary'} px-3 py-1 rounded-lg text-xs font-medium">${passLabel}</button>
-        </div>
-      </div>
+    const sig = `${passState.active ? (passState.tier + ':' + passState.aiCreditsRemaining) : 'free'}|${activeRoomCode}|${apiInfo.stripeEnabled}|${apiInfo.managedAI}|${apiInfo.kvEnabled}`;
+    if (slot.dataset.wlSig === sig && slot.childElementCount > 0) return;
+    slot.dataset.wlSig = sig;
+
+    const passLabel = passState.active
+      ? (passState.tier === 'vip' ? 'VIP' : `${(passState.tier || 'Pass').toUpperCase()}`)
+      : (apiInfo.stripeEnabled ? 'Unlock' : 'Pass');
+
+    slot.innerHTML = `
+      ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" title="Sync profiles across phones with a QR code" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${activeRoomCode ? `QR · ${escHtml(activeRoomCode)}` : 'QR Sync'}</button>` : ''}
+      ${apiInfo.managedAI ? `<button id="wl-open-counselor" title="Chat with the AI Career Guide" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">AI Guide</button>` : ''}
+      ${apiInfo.stripeEnabled || apiInfo.vipEnabled || passState.active ? `<button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (apiInfo.stripeEnabled ? 'btn-primary' : 'btn-ghost')} px-2.5 py-1.5 rounded-lg text-xs font-medium">${passLabel}</button>` : ''}
     `;
 
     const famBtn = document.getElementById('wl-open-family-sync');
@@ -606,8 +594,9 @@
     }
   }, true);
 
-  // Observe DOM updates from the core SPA to decorate locked buttons & push anonymized norms
+  // Observe DOM updates from the core SPA to hydrate header cloud controls, decorate locked buttons & push anonymized norms
   const obs = new MutationObserver(() => {
+    renderCloudBar();
     decorateLockedButtons();
     submitNewNormsAnonymously();
   });

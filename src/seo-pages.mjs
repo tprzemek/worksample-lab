@@ -228,62 +228,62 @@ export function renderSeoPageHtml(page, baseUrl) {
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif; }
-    .font-display { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+    body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+    .font-display { font-family: "Bricolage Grotesque", "Inter", sans-serif; letter-spacing: -0.025em; }
   </style>
   ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>` : ''}
 </head>
-<body class="bg-[#faf8f5] text-[#181a20] dark:bg-[#101217] dark:text-[#f2f4f8] antialiased">
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#0b0f17] dark:text-[#f8fafc] antialiased">
   <div class="max-w-3xl mx-auto px-5 py-8 space-y-8">
-    <header class="flex items-center justify-between pb-4 border-b border-[#e4dfd5] dark:border-[#2c3242]">
-      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-base">
-        <span class="w-8 h-8 rounded-lg bg-[#214eb8] text-white flex items-center justify-center text-xs font-sans">WL</span>
+    <header class="flex items-center justify-between pb-4 border-b border-[#e2e8f0] dark:border-[#243045]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-bold text-base">
+        <span class="w-8 h-8 rounded-lg bg-[#0f172a] dark:bg-[#3b82f6] text-white flex items-center justify-center text-xs font-extrabold">WL</span>
         <span>Worksample Lab</span>
       </a>
-      <a href="${page.ctaHref}" class="px-3.5 py-2 rounded-lg bg-[#214eb8] text-white text-xs font-semibold hover:opacity-90">Try Free Puzzles &rarr;</a>
+      <a href="${page.ctaHref}" class="px-3.5 py-2 rounded-lg bg-[#2563eb] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
     </header>
 
     <main class="space-y-6">
       <div class="space-y-3">
-        <h1 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight">${page.h1}</h1>
-        <p class="text-base text-[#5c616e] dark:text-[#9ca4b6] leading-relaxed">${page.subtitle}</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">${page.h1}</h1>
+        <p class="text-base text-[#475569] dark:text-[#94a3b8] leading-relaxed">${page.subtitle}</p>
         <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-xl bg-[#214eb8] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
-          <a href="/" class="inline-block px-4 py-3 rounded-xl bg-[#efece5] dark:bg-[#242a38] text-[#181a20] dark:text-[#f2f4f8] text-xs font-medium hover:opacity-90">See Live Sample Report</a>
+          <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-xl bg-[#2563eb] text-white text-sm font-semibold hover:opacity-90">${page.ctaLabel}</a>
+          <a href="/" class="inline-block px-4 py-3 rounded-xl bg-[#f1f5f9] dark:bg-[#1e293b] text-[#0f172a] dark:text-[#f8fafc] border border-[#e2e8f0] dark:border-[#243045] text-xs font-semibold hover:opacity-90">View Sample Report</a>
         </div>
       </div>
 
       ${tableHtml}
 
-      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#252a36] dark:text-[#d7deec]">
+      <article class="space-y-4 text-sm sm:text-base leading-relaxed text-[#1e293b] dark:text-[#cbd5e1]">
         ${page.bodyHtml}
       </article>
 
       ${faqHtml}
 
-      <section class="rounded-2xl p-6 bg-white dark:bg-[#1d212b] border border-[#e4dfd5] dark:border-[#2c3242] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <section class="rounded-2xl p-6 bg-[#0f172a] text-white border border-[#1e293b] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-display text-lg font-semibold">Ready to see how your mind works?</h2>
-          <p class="text-xs text-[#5c616e] dark:text-[#9ca4b6] mt-1">10 short timed puzzles (~15 min), zero signup, saved privately in your browser. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
+          <h2 class="font-display text-xl font-bold">See what your brain does best.</h2>
+          <p class="text-xs text-slate-300 mt-1">10 short timed puzzles (~15 min), zero signup. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
         </div>
-        <a href="${page.ctaHref}" class="px-4 py-2.5 rounded-xl bg-[#214eb8] text-white text-xs font-semibold shrink-0 hover:opacity-90">${page.ctaLabel}</a>
+        <a href="${page.ctaHref}" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold shrink-0 hover:bg-slate-100">${page.ctaLabel}</a>
       </section>
     </main>
 
-    <footer class="pt-6 border-t border-[#e4dfd5] dark:border-[#2c3242] text-xs text-[#5c616e] dark:text-[#9ca4b6] space-y-3">
+    <footer class="pt-6 border-t border-[#e2e8f0] dark:border-[#243045] text-xs text-[#475569] dark:text-[#94a3b8] space-y-3">
       <div class="flex flex-wrap gap-x-3 gap-y-1.5">
-        <a href="/" class="font-medium text-[#181a20] dark:text-[#f2f4f8] hover:underline">Home &amp; Sample Report</a>
+        <a href="/" class="font-semibold text-[#0f172a] dark:text-[#f8fafc] hover:underline">Home &amp; Sample Report</a>
         <a href="/johnson-oconnor-alternative" class="hover:underline">In-Person Alternative</a>
         <a href="/youscience-alternative" class="hover:underline">YouScience Alternative</a>
         <a href="/highlands-ability-battery-alternative" class="hover:underline">Highlands Alternative</a>
         <a href="/aptitude-test-vs-personality-test" class="hover:underline">Aptitude vs. Personality</a>
-        <a href="/family-aptitude-test" class="hover:underline">Family Aptitude Test</a>
-        <a href="/free-paper-folding-test" class="hover:underline">Free Paper Folding Test</a>
-        <a href="/free-idea-fluency-test" class="hover:underline">Free Idea Fluency Test</a>
-        <a href="/free-number-series-test" class="hover:underline">Free Number Series Test</a>
+        <a href="/family-aptitude-test" class="hover:underline">Family Guide</a>
+        <a href="/free-paper-folding-test" class="hover:underline">Paper Folding (2m)</a>
+        <a href="/free-idea-fluency-test" class="hover:underline">Idea Sprint (90s)</a>
+        <a href="/free-number-series-test" class="hover:underline">Number Series (2m)</a>
       </div>
       <p>Worksample Lab is an independent, original cognitive worksample battery for personal career discovery and education (ages 14+; not for employment screening). O*NET&reg; is a trademark of USDOL/ETA.</p>
     </footer>
