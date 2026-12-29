@@ -5,6 +5,113 @@ const LAST_MODIFIED = '2026-12-29';
 
 export const SEO_PAGES = [
   // =========================================================================
+  // 0. FLAGSHIP HUMAN GUIDE: NO IDEA WHAT CAREER TO CHOOSE (Real-World Struggles)
+  // =========================================================================
+  {
+    slug: 'no-idea-what-career-to-choose',
+    category: 'Finding Direction',
+    byline: 'For anyone in their 20s, 30s, or 40s who feels stuck, has "no passion," or regrets their major',
+    shortLabel: 'No Idea What Career to Choose?',
+    title: 'No Idea What Career to Choose? A Real Guide for When You Have "No Passion" & Feel Stuck | Worksample Lab',
+    description: 'Feel like everyone else has a dream career while you have zero passion, regret your degree, or feel paralyzed into doing nothing? A grounded, step-by-step guide to finding work that actually fits how your brain works.',
+    h1: 'No Idea What Career to Choose? What Actually Works When You Have "No Passion" and Feel Stuck',
+    subtitle: 'Most career advice assumes you already have a burning dream hiding inside you. Here is what to do when you are a capable, hardworking person who honestly has no clue where to point next.',
+    ctaHref: '/?from=no-idea-career',
+    ctaLabel: 'Find Out What Your Brain Does Best (Free) →',
+    relatedSlugs: ['career-aptitude-test-for-adults', 'what-career-fits-my-brain', 'best-career-aptitude-tests'],
+    comparisonRows: [
+      ['"I have no passion for any career — I’m just a hard worker"', 'Wait for a lightning-bolt calling that never arrives', 'Match work to low-friction cognitive wiring; keep passion for hobbies'],
+      ['"I’m 30 and afraid of picking wrong, so I do nothing"', 'Research endlessly until decision paralysis wins', 'Treat your next step as a reversible 3-role shortlist + 2-week test'],
+      ['"I picked the wrong major and feel trapped by sunk cost"', 'Stay miserable forever or take on $80K in new debt', 'Bridge your existing credibility into adjacent Portfolio or Hands-On roles'],
+      ['"I’m sick of staring at screens all day (or sick of physical burnout)"', 'Assume you have to start over at entry-level pay', 'Keep your core diagnostic/systems wiring and switch the daily medium']
+    ],
+    tableHeaders: ['Where You Feel Stuck Right Now', 'The Trap That Keeps People Frozen', 'The Move That Actually Unsticks You'],
+    bodyHtml: `
+      <div class="story-box">
+        <div class="story-label">If you are reading this late at night wondering what is wrong with you</div>
+        <p class="story-lead">"I’m 27, I work hard, I’m reliable, and I honestly have zero passion for any career I’ve ever heard of. Everyone tells me to 'do what I love' — and every time I hear that, I feel a little more broken."</p>
+        <p>If that sentence sounds painfully familiar, take a slow breath first: <strong>nothing is wrong with you.</strong> Most people who look like they "have it all figured out" at 24 or 32 didn't follow some grand inner calling — they picked whatever major paid decently, followed a parent's suggestion, or took the first decent job offer after graduation. Being honest enough to admit you don't know what fits you yet puts you ahead of people who sleepwalk into ten years of quiet resentment.</p>
+      </div>
+
+      <h2 id="four-patterns">The 4 Real Ways People Get Stuck (See Which One Feels Like Yours)</h2>
+      <p>When you listen closely to adults in their early twenties through their early forties who feel completely lost about career direction, the exact same four situations come up over and over again:</p>
+
+      <h3>1. The "No Passion" Hard Worker</h3>
+      <p><em>"I’m 25, I show up on time, I learn fast, and I’m willing to put in the work — I just don’t dream about accounting, coding, law, or marketing. What career is there for someone who isn’t passionate about anything?"</em></p>
+      <p>The biggest myth sold to an entire generation is that passion comes <em>before</em> choosing a career. In reality, passion almost always shows up <em>after</em> you find work that feels crisp, respects your brain's natural strengths, lets you get genuinely good at something useful, and gives you autonomy and fair pay. You do not need to be "passionate" about supply-chain bottlenecks or clinical diagnostics at age 25 — you just need a brain that enjoys solving that specific flavor of puzzle.</p>
+
+      <h3>2. Paralyzed Into Doing Nothing</h3>
+      <p><em>"I’m turning 30, I still don’t know what I want to do with my life, and I’m so terrified of wasting another five years on the wrong choice that I just stay frozen where I am."</em></p>
+      <p>Decision paralysis happens when your mind turns a career pivot into an <strong>irreversible lifetime vow</strong>. Unless you are signing up for \$250,000 in medical school debt tomorrow, your next career step is not permanent. Staying stuck in a dead-end job for three years out of fear costs far more than spending six months testing a well-chosen direction and learning from it.</p>
+
+      <h3>3. Sunk-Cost Major &amp; Early-Career Regret</h3>
+      <p><em>"I pushed through an engineering (or biology, or design, or liberal arts) degree even though I stopped enjoying it sophomore year. Now I’m two to eight years in, I feel dumb for sticking with it, and I feel too far down the road to turn around."</em></p>
+      <p>Here is the good news nobody tells you when you're staring at your diploma: <strong>you are not starting over from zero.</strong> If you spent six years in IT, engineering, graphic design, hospitality, or customer support, you already proved reliability, troubleshooting under pressure, and how to survive real workplaces. Pivoting isn't erasing your past — it's keeping your underlying cognitive strengths and changing the wrapper around them.</p>
+
+      <h3>4. Loving a Hobby — Then Watching Work Ruin It (or Craving a Different Daily Medium)</h3>
+      <p>Two opposite stories show up constantly:</p>
+      <ul>
+        <li><strong>The hobby-turned-burnout:</strong> Someone loved making posters for friends, became a graphic designer, and discovered fifteen years of agency deadlines and revisions gave them panic attacks. Or someone loved animals, explored veterinary medicine, and realized dealing with sick pets all day would break their heart. <strong>Loving a topic is completely different from enjoying the daily mechanics of the job.</strong></li>
+        <li><strong>The screen-fatigue / hands-on shift:</strong> A software developer or IT analyst hits age 33 and realizes they don't hate solving technical puzzles — they just hate staring at glowing rectangles for ten hours a day and crave tangible, real-world physical systems (industrial controls, field engineering, avionics, nursing, clinical craft, or technical trades). Meanwhile, someone who spent their twenties on their feet in exhausting physical service work discovers they crave calm, structured analytical work that won't wreck their knees by 45.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>A crucial reminder about age:</strong> Feeling "too late" at 24, 29, 34, or 39 is one of the loudest lies your brain tells you. At 35, you still have roughly <strong>30 working years ahead of you</strong>. People switch from IT to nursing at 34, from corporate ops to accounting in their late 40s, from pharmacy to strength coaching, and from engineering to dentistry or product leadership every single year.
+      </div>
+
+      <h2 id="why-thinking-harder-fails">Why Sitting Alone and Thinking Harder Never Solves This</h2>
+      <p>If overthinking could pick a career, you would have solved this two years ago. The reason sitting with a blank notebook fails is simple: <strong>you have zero objective data about what your brain does effortlessly outside the narrow slice of jobs you've already tried.</strong></p>
+      <p>When someone asks, <em>"Well, what are you good at?"</em>, most lost 20- and 30-somethings draw a complete blank — because the things your brain does naturally feel so ordinary to you that you assume everybody else can do them just as easily. You don't notice your own 3D spatial intuition, your rapid pattern diagnosis, your calm convergent focus under pressure, or your fast visual recall until you measure yourself on timed tasks where other people genuinely struggle.</p>
+
+      <h2 id="five-step-method">The 5-Step Method to Find a Direction When You Have No Clue</h2>
+
+      <h3>Step 1: Drop the "Dream Job" Pressure — Aim for Low Friction + Good Living</h3>
+      <p>Give yourself permission to keep your hobbies as hobbies. Stop looking for a magical soul-mate job and aim for three grounded criteria instead: (1) daily cognitive tasks that feel crisp rather than draining, (2) a work environment that fits your social battery, and (3) a pay band that funds a life you actually enjoy outside work.</p>
+
+      <h3>Step 2: Write Down Your "Never Again" List (Negative Data Is Gold)</h3>
+      <p>Even if you have zero idea what you <em>want</em>, you already have priceless data on what you <em>hate</em>. Write five concrete daily mechanics that drain you — not vague job titles, actual tasks:</p>
+      <ul>
+        <li>"Cold-calling strangers drains me for hours."</li>
+        <li>"Staring at spreadsheets with zero physical movement makes me numb."</li>
+        <li>"Unstructured days with no clear finish line give me anxiety."</li>
+        <li>"Repetitive scripts where I'm never allowed to redesign anything make me resentful."</li>
+      </ul>
+
+      <h3>Step 3: Measure Your Real Cognitive Wiring (~15 Minutes)</h3>
+      <p>Instead of taking another opinion-based personality quiz that echoes your current burnout back at you, run through timed performance worksamples on <a href="/?from=no-idea-step3">Worksample Lab</a> (your first 3 puzzles are free with zero signup). Look closely at three signals:</p>
+      <ul>
+        <li><strong>Your top 2–3 peaks:</strong> Is your brain wired for 3D Spatial systems, Diagnostic Synthesis, Quantitative Patterns, Visual Memory, or Divergent Idea Flow?</li>
+        <li><strong>Your opposite-pole advantages:</strong> A low score on Idea Flow means <em>Convergent Precision Focus</em> (amazing for aviation, engineering, healthcare, auditing, or skilled controls). A low score on Planning Horizon means <em>In-the-Moment Tactical Clarity</em> (amazing for ER/ICU care, live production, culinary leadership, hospitality, or trading). A low score on 3D Spatial means <em>Abstract Thinking</em> (amazing for law, strategy, finance, writing, and leadership).</li>
+        <li><strong>Your Work Style:</strong> Do you recharge as a <em>Team Generalist</em> or an <em>Independent Specialist</em>?</li>
+      </ul>
+
+      <h3>Step 4: Build a Realistic 3-Role "Bridge" Shortlist</h3>
+      <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the bottom of your report. Don't just stare at #1 — use the filters to match real life:</p>
+      <ul>
+        <li>Want to pivot without going back to school for four years? Filter by <strong>Entry Path → Skill / Portfolio</strong> or <strong>Hands-On / Trade</strong>.</li>
+        <li>Craving active, tangible work after years behind a laptop? Click the <strong>Trades, Craft &amp; Live Ops</strong> or <strong>Health &amp; Science</strong> field pills.</li>
+        <li>Need a specific income floor to support rent or a family? Set <strong>Min Pay</strong> (\$100K+ or \$140K+) and sort by <strong>Best Fit × Pay Sweet Spot</strong>.</li>
+      </ul>
+      <p>Pick just <strong>three roles</strong> that pass your "Never Again" filter and feel quietly intriguing — not overwhelmingly dreamy, just genuinely interesting.</p>
+
+      <h3>Step 5: Run Two-Week Reality Tests Instead of Guessing in Your Head</h3>
+      <p>You cannot feel your way into a career from a bedroom chair — you have to touch the real work in small, cheap doses:</p>
+      <ol>
+        <li><strong>Read an unvarnished "day in the life":</strong> Ask someone actually doing each role two questions: <em>"What is the most boring 30% of your week?"</em> and <em>"What kind of person quits this field within a year?"</em></li>
+        <li><strong>Do one tiny real sample task:</strong> Shadow a technician or nurse for an afternoon, build one small UX prototype, audit a mock contract, take an introductory weekend class, or run a mini analytics case. Notice your energy at hour two — were you checking the clock every five minutes, or did an hour vanish?</li>
+        <li><strong>Pick the best-fitting door and walk through it for 12 months:</strong> Motion creates clarity that thinking never can. Once you're moving in a direction aligned with your wiring, the next step after that becomes obvious.</li>
+      </ol>
+    `,
+    faqs: [
+      ['What if I genuinely have zero passion for any job?', 'That is far more normal than social media makes it look. Most fulfilled professionals did not start with passion — they chose work that matched their natural cognitive wiring and paid decently, got good at it, and let enjoyment grow from competence and autonomy while keeping their passions for hobbies.'],
+      ['I am in my late 20s or 30s — is it too late to switch directions?', 'No. At 30 or 38 you still have 25–35 working years ahead of you. Pivoting smartly does not mean erasing your experience; it means keeping your transferable reliability and cognitive strengths while moving into a role whose daily mechanics actually fit you.'],
+      ['What if I hate sitting at a desk all day after working in tech or office jobs?', 'Many high-spatial or tactical-horizon adults burn out on pure screen work. Use Worksample Lab’s Entry Path (Hands-On / Trade) and Field (Trades, Craft & Live Ops / Health & Science) filters to explore roles like Industrial Controls Tech, Avionics, Field Engineering, ER/ICU Nursing, Physical Therapy, or Culinary Leadership.'],
+      ['How do I avoid spending $50K on another degree I end up regretting?', 'Never enroll in a degree program until you have (1) measured your cognitive wiring objectively, (2) talked to at least three working practitioners about the unglamorous parts of the job, and (3) tested a small hands-on sample of the actual daily work.'],
+      ['Can I try Worksample Lab free if I am completely unsure where to start?', 'Yes. Play your first 3 timed puzzles (3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis) free in about 6 minutes with zero signup to see your live 2×2 Cognitive Archetype before deciding whether to unlock all 11 puzzles and the full 68-role explorer.']
+    ]
+  },
+
+  // =========================================================================
   // 1. FLAGSHIP BUYER'S GUIDE (#1 Commercial Intent — First-Person Reviewer Voice)
   // =========================================================================
   {
@@ -835,6 +942,7 @@ function renderFooterLinks() {
           <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Editorial Guides &amp; Comparisons</div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5">
             <a href="/guides" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">All Guides Hub</a>
+            <a href="/no-idea-what-career-to-choose" class="hover:underline">No Idea What Career?</a>
             <a href="/best-career-aptitude-tests" class="hover:underline">Best Aptitude Tests (2026)</a>
             <a href="/career-aptitude-test-for-adults" class="hover:underline">Adults (20s–40s) Guide</a>
             <a href="/what-career-fits-my-brain" class="hover:underline">4 Cognitive Archetypes</a>

@@ -26,9 +26,10 @@ for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
 }
 console.log('   ✓ All bundled inline scripts passed JS syntax check');
 
-// Verify all 12 SEO/GEO pages exist and contain zero O*NET/USDOL strings
+// Verify all 13 SEO/GEO pages exist and contain zero O*NET/USDOL strings
 const seoFiles = [
   'guides.html',
+  'no-idea-what-career-to-choose.html',
   'best-career-aptitude-tests.html',
   'career-aptitude-test-for-adults.html',
   'what-career-fits-my-brain.html',
@@ -46,6 +47,9 @@ for (const f of seoFiles) {
   assert.ok(fs.existsSync(fp), `Missing SEO page ${f}`);
   const content = fs.readFileSync(fp, 'utf8');
   assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
+  if (f === 'no-idea-what-career-to-choose.html') {
+    assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
+  }
 }
 console.log(`   ✓ All ${seoFiles.length} static SEO/GEO editorial pages generated & clean`);
 
