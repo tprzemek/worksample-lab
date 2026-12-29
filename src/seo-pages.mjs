@@ -963,7 +963,15 @@ function renderFooterLinks() {
           </div>
         </div>
       </div>
-      <p>Worksample Lab is an independent, original cognitive aptitude battery for personal career discovery and education (ages 14+; not for employment screening).</p>
+      <div class="pt-3 border-t border-[#ECE5D8] dark:border-[#2D2823] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="/about" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">About Us</a>
+          <a href="/contact" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Contact &amp; Support</a>
+          <a href="/about#methodology" class="hover:underline">Methodology</a>
+          <a href="/about#privacy" class="hover:underline">Privacy &amp; Refunds</a>
+        </div>
+        <span>Independent &amp; unaffiliated &middot; Ages 14+ &middot; Not for employment screening</span>
+      </div>
     </footer>
   `;
 }
@@ -1277,6 +1285,307 @@ export function renderGuidesHubHtml(pages, baseUrl) {
     ${renderFooterLinks()}
   </div>
   ${THEME_TOGGLE_SCRIPT}
+</body>
+</html>`;
+}
+
+export function renderAboutPageHtml(baseUrl) {
+  const canonical = `${baseUrl}/about`;
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: 'About Worksample Lab — Independent Cognitive Aptitude Battery',
+        url: canonical,
+        description: 'Why we built Worksample Lab: making performance-based cognitive aptitude testing accessible, private, family-friendly, and free from $950 testing centers and fluffy personality quizzes.'
+      },
+      {
+        '@type': 'Organization',
+        name: 'Worksample Lab',
+        url: `${baseUrl}/`,
+        description: 'Independent digital cognitive worksample platform helping adults (20s–40s), families, and teens discover natural strengths and career fit.'
+      }
+    ]
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Why We Built Worksample Lab | Worksample Lab</title>
+  <meta name="description" content="Learn why we built Worksample Lab: an independent, privacy-first cognitive worksample battery bringing objective aptitude discovery to adults, teens, and families without $950 testing centers or subscriptions." />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:title" content="About Worksample Lab — Independent Cognitive Aptitude Platform" />
+  <meta property="og:description" content="Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and 30-day satisfaction guarantee." />
+  <meta property="og:url" content="${canonical}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${THEME_HEAD_SCRIPTS}
+  <style>${SHARED_PROSE_CSS}</style>
+  <script type="application/ld+json">${schema}</script>
+</head>
+<body class="bg-[#FAF6EF] text-[#1E1B18] dark:bg-[#141210] dark:text-[#F6F1E8] antialiased">
+  <div class="max-w-3xl mx-auto px-5 py-8 space-y-9">
+    <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        ${BRAND_SVG}
+        <span>Worksample Lab</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/contact" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Contact</a>
+        <a href="/?from=about" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+        <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
+      </div>
+    </header>
+
+    <main class="space-y-8">
+      <div class="space-y-3">
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">About Worksample Lab</div>
+        <h1 class="font-display text-3xl sm:text-[44px] font-semibold tracking-tight leading-[1.08]">Objective aptitude clarity shouldn’t cost $950 or take two days off work.</h1>
+        <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">We are an independent software studio building fast, honest, performance-based cognitive tools for adults navigating career decisions and families exploring how each mind works.</p>
+      </div>
+
+      <article class="prose-wl">
+        <div class="story-box">
+          <div class="story-label">Why we built this</div>
+          <p class="story-lead">"We wanted our whole family to experience timed cognitive worksamples — the kind that actually measure how your mind handles space, logic, patterns, and ideas — without spending $3,800 at an out-of-state testing office or taking another personality horoscope."</p>
+          <p>After trying personality quizzes that changed whenever work got stressful, and pricing out legacy in-person and consultant-gated batteries, we realized there was a wide-open gap: nobody had built a modern, respectful, try-before-you-pay worksample lab that takes 15 minutes on any device, celebrates both poles of every trait, and lets families compare their cognitive maps side by side.</p>
+        </div>
+
+        <h2 id="principles">4 Principles Behind Every Puzzle We Design</h2>
+      </article>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-2">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">01 &middot; Performance Over Opinion</div>
+          <h3 class="font-display text-lg font-semibold">Show, don’t self-rate</h3>
+          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">We never ask you to rate "I am analytical" on a 1–5 scale. Every channel is measured through short, timed cognitive puzzles you actually solve.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-2">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">02 &middot; Opposite-Pole Respect</div>
+          <h3 class="font-display text-lg font-semibold">Both ends are strengths</h3>
+          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">Low 3D Spatial signals Abstract Thinking; low Idea Flow signals Convergent Precision; Short Horizon signals Tactical Clarity. There are no "bad" profiles here.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-2">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#B7791F] dark:text-[#E5AD4B]">03 &middot; Whole-Spectrum Careers</div>
+          <h3 class="font-display text-lg font-semibold">68 roles, zero degree snobbery</h3>
+          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">Our catalog spans tech, design, medicine, law, finance, skilled trades, culinary, emergency response, and coaching — filterable by Degree, Portfolio, or Hands-On Trade.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-2">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#2B6777] dark:text-[#6BB4C4]">04 &middot; Local-First &amp; Honest Pricing</div>
+          <h3 class="font-display text-lg font-semibold">Zero accounts, zero subscriptions</h3>
+          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">Start 3 puzzles free with no email wall. Results stay privately in your browser, and paid passes are one-time lifetime unlocks because aptitudes stay steady over time.</p>
+        </div>
+      </div>
+
+      <article class="prose-wl">
+        <h2 id="methodology">Methodology, Beta Norms &amp; Independence</h2>
+        <p>Worksample Lab is inspired by over a century of published psychometric worksample research — spanning mental paper folding, inductive diagnostic synthesis, structural ordering, divergent fluency, perceptual speed, quantitative series, associative memory, visual design recall, and planning horizon (pioneered in open literature by researchers including Alfred Binet, Clark Hull, J.P. Guilford, Ruth Ekstrom, and Johnson O’Connor).</p>
+        <p><strong>Full Independence Notice:</strong> Worksample Lab is an independent, 100% original digital assessment. Every puzzle item, visual interface, scoring formula, and career profile was authored from scratch. We are <strong>not affiliated with, endorsed by, or derived from proprietary test materials, trademarks, or scoring norms</strong> of the Johnson O’Connor Research Foundation, Highlands Company, YouScience, or any other testing organization.</p>
+        <p><strong>Scope &amp; Beta Norms:</strong> Scores represent a 0–99 <em>Relative Aptitude Index (Beta)</em> calibrated to task performance benchmarks rather than clinically normed population percentiles. Worksample Lab is designed strictly for personal career discovery, coaching conversations, education, and family exploration (ages 14+) — <strong>never</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates intended for career exploration only.</p>
+
+        <h2 id="privacy">Privacy, Data Security &amp; 30-Day Refund Policy</h2>
+        <ul>
+          <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores live in your own device’s <code>localStorage</code> by default. You can export a full JSON backup or wipe all data in one click anytime.</li>
+          <li><strong>Temporary QR Family Sync Rooms:</strong> If you optionally launch a Family Sync Room to play across multiple phones, room payloads are stored temporarily and automatically expire and delete after 7 days.</li>
+          <li><strong>Zero Tracking Ads or Data Resale:</strong> We never sell personal test scores or email addresses to recruiters, ad networks, or data brokers.</li>
+          <li><strong>30-Day No-Hassle Refund Guarantee:</strong> Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe. If Worksample Lab didn’t deliver genuine clarity for you or your family, message us on our <a href="/contact">Contact page</a> within 30 days of purchase and we will refund you promptly — no hoops.</li>
+        </ul>
+      </article>
+
+      <section class="rounded-3xl p-6 sm:p-7 bg-[#1B4338] text-[#FAF6EF] border border-[#245446] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-semibold">Have a question, idea, or feedback?</h2>
+          <p class="text-xs text-[#C7DBD2] mt-1">We read every message personally — whether you are a solo tester, a parent, or a career coach.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="/contact" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold hover:bg-white">Contact Us &rarr;</a>
+          <a href="/?from=about-cta" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white text-xs font-bold hover:opacity-95">Try 3 Puzzles Free</a>
+        </div>
+      </section>
+    </main>
+
+    ${renderFooterLinks()}
+  </div>
+  ${THEME_TOGGLE_SCRIPT}
+</body>
+</html>`;
+}
+
+export function renderContactPageHtml(baseUrl) {
+  const canonical = `${baseUrl}/contact`;
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact & Support | Worksample Lab',
+    url: canonical,
+    description: 'Get help with pass recovery, Family Sync Rooms, 30-day refunds, Coach Packs, or share feedback directly with the Worksample Lab team.'
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Support | Worksample Lab</title>
+  <meta name="description" content="Reach the Worksample Lab team for pass recovery, Family Pack help, Coach/Educator inquiries, 30-day refund requests, or product feedback." />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:title" content="Contact &amp; Support | Worksample Lab" />
+  <meta property="og:description" content="Direct support for testers, families, and career coaches. Typical reply within 1–2 business days." />
+  <meta property="og:url" content="${canonical}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${THEME_HEAD_SCRIPTS}
+  <style>${SHARED_PROSE_CSS}</style>
+  <script type="application/ld+json">${schema}</script>
+</head>
+<body class="bg-[#FAF6EF] text-[#1E1B18] dark:bg-[#141210] dark:text-[#F6F1E8] antialiased">
+  <div class="max-w-4xl mx-auto px-5 py-8 space-y-9">
+    <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        ${BRAND_SVG}
+        <span>Worksample Lab</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="/about" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">About</a>
+        <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/?from=contact" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
+        <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
+      </div>
+    </header>
+
+    <main class="space-y-8">
+      <div class="space-y-3 max-w-2xl">
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Contact &amp; Support</div>
+        <h1 class="font-display text-3xl sm:text-[42px] font-semibold tracking-tight leading-[1.1]">Talk to a real human behind Worksample Lab.</h1>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Need help recovering a pass code, setting up a Family Sync Room, requesting a 30-day refund, or bringing Worksample Lab to coaching clients? Send us a note below — we typically reply within 1–2 business days.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] shadow-sm">
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="c-name" class="block text-xs font-semibold">Your Name</label>
+                <input id="c-name" name="name" type="text" required maxlength="80" placeholder="Alex Rivera"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EF] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] text-sm focus:outline-none focus:border-[#D4623B]" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="c-email" class="block text-xs font-semibold">Email Address</label>
+                <input id="c-email" name="email" type="email" required maxlength="120" placeholder="you@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EF] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] text-sm focus:outline-none focus:border-[#D4623B]" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="c-topic" class="block text-xs font-semibold">How can we help?</label>
+              <select id="c-topic" name="topic" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EF] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] text-sm focus:outline-none focus:border-[#D4623B]">
+                <option value="General Question">General Question</option>
+                <option value="Pass Recovery / Billing">Pass Recovery or Billing Help</option>
+                <option value="Family Sync / Bug Report">Family Sync or Technical Bug</option>
+                <option value="Coach / Educator Pack">Career Coach, School or Bulk Pack</option>
+                <option value="30-Day Refund Request">30-Day Refund Request</option>
+                <option value="Feedback / Career Suggestion">Feedback or Missing Career Suggestion</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="c-message" class="block text-xs font-semibold">Message</label>
+              <textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="2500" placeholder="Share any helpful context (for pass recovery or refunds, include the email used at Stripe checkout)..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EF] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] text-sm focus:outline-none focus:border-[#D4623B]"></textarea>
+            </div>
+
+            <div class="hidden" aria-hidden="true">
+              <label for="c-website">Leave empty</label>
+              <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div id="contact-status" class="hidden rounded-2xl p-4 text-xs sm:text-sm"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-[11px] text-[#625A52] dark:text-[#ACA397]">Private &middot; Never shared or added to marketing lists.</span>
+              <button id="contact-submit" type="submit" class="px-6 py-3 rounded-full bg-[#D4623B] text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                Send Message &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl p-5 bg-[#E5EFEA] dark:bg-[#1B2E27] border border-[#1B4338]/20 dark:border-[#59B394]/25 space-y-1.5">
+            <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Fastest Answers</div>
+            <h2 class="font-display text-lg font-semibold">Lost a Lifetime Pass Code?</h2>
+            <p class="text-xs text-[#2C2723] dark:text-[#DED5C8] leading-relaxed">Select <strong>Pass Recovery or Billing Help</strong> and include the email you used at Stripe checkout. We can verify and resend your <code>WL-XXXX-XXXX</code> code promptly.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h2 class="font-display text-base font-semibold">30-Day Satisfaction Guarantee</h2>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Not thrilled with your full report or Family Pack? Pick <strong>30-Day Refund Request</strong> with your checkout email and we will issue a full refund via Stripe — zero hassle.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h2 class="font-display text-base font-semibold">Career Coaches, Schools &amp; Research</h2>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Looking for more than 15 seats, school classroom access, or custom career catalog additions? Drop us a note and tell us about your group.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-[#F3ECE0] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">Response Window</div>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed"><strong>1–2 business days</strong> (Mon–Fri, U.S. Pacific Time). Billing &amp; pass recovery requests are prioritized first.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    ${renderFooterLinks()}
+  </div>
+  ${THEME_TOGGLE_SCRIPT}
+  <script>
+    (function(){
+      var form = document.getElementById("contact-form");
+      var statusEl = document.getElementById("contact-status");
+      var submitBtn = document.getElementById("contact-submit");
+      if (!form) return;
+      form.addEventListener("submit", async function(e){
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        statusEl.className = "hidden";
+        try {
+          var payload = {
+            name: document.getElementById("c-name").value.trim(),
+            email: document.getElementById("c-email").value.trim(),
+            topic: document.getElementById("c-topic").value,
+            message: document.getElementById("c-message").value.trim(),
+            website: document.getElementById("c-website").value
+          };
+          var res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json().catch(function(){ return {}; });
+          if (!res.ok) throw new Error(data.error || "Could not send message. Please try again.");
+          statusEl.className = "rounded-2xl p-4 text-xs sm:text-sm bg-[#E5EFEA] dark:bg-[#1B2E27] text-[#1B4338] dark:text-[#8CD4B9] border border-[#1B4338]/25";
+          statusEl.innerHTML = "<strong>Message received!</strong> Reference <span class='font-mono font-bold'>" + (data.ref || "WL-MSG") + "</span>. We’ll follow up at <strong>" + payload.email.replace(/</g, "&lt;") + "</strong> within 1–2 business days.";
+          form.reset();
+        } catch (err) {
+          statusEl.className = "rounded-2xl p-4 text-xs sm:text-sm bg-[#FBECE6] dark:bg-[#D4623B]/20 text-[#9B2C2C] dark:text-[#FCA5A5] border border-[#D4623B]/30";
+          statusEl.textContent = err.message || "Something went wrong. Please check your fields and try again.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message →";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>`;
 }

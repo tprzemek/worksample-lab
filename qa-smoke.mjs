@@ -26,8 +26,10 @@ for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
 }
 console.log('   ✓ All bundled inline scripts passed JS syntax check');
 
-// Verify all 13 SEO/GEO pages exist and contain zero O*NET/USDOL strings
+// Verify all 15 static SEO/GEO & trust pages exist and contain zero O*NET/USDOL strings
 const seoFiles = [
+  'about.html',
+  'contact.html',
   'guides.html',
   'no-idea-what-career-to-choose.html',
   'best-career-aptitude-tests.html',
@@ -175,6 +177,29 @@ assert.ok(seoHtml.includes('Online Alternative'));
 assert.ok(seoHtml.includes("darkMode: 'class'") && seoHtml.includes('worksample_lab_theme'));
 const guidesPage = await req('/guides');
 assert.equal(guidesPage.status, 200);
+const aboutPage = await req('/about');
+assert.equal(aboutPage.status, 200);
+assert.ok((await aboutPage.text()).includes('30-Day No-Hassle Refund Guarantee'));
+const contactPage = await req('/contact');
+assert.equal(contactPage.status, 200);
+assert.ok((await contactPage.text()).includes('/api/contact'));
+
+// Contact form API + VIP export
+const badContact = await req('/api/contact', { method: 'POST', body: JSON.stringify({ name: 'A', email: 'bad', message: 'hi' }) });
+assert.equal(badContact.status, 400);
+const goodContact = await (await req('/api/contact', {
+  method: 'POST',
+  body: JSON.stringify({ name: 'Alex', email: 'alex@example.com', topic: 'General Question', message: 'Really enjoyed the 3D spatial puzzle!' })
+})).json();
+assert.equal(goodContact.ok, true);
+assert.ok(goodContact.ref.startsWith('WL-'));
+const unauthContacts = await req('/api/contact/export?vip=wrong');
+assert.equal(unauthContacts.status, 401);
+const exportedContacts = await (await req('/api/contact/export?vip=FamilyTest2026!')).json();
+assert.equal(exportedContacts.messages.length, 1);
+assert.equal(exportedContacts.messages[0].email, 'alex@example.com');
+console.log('   ✓ Contact form API (/api/contact + VIP export) & /about, /contact pages OK');
+
 console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, /guides, static pages + theme sync) OK');
 
 console.log('\nALL QA SMOKE TESTS PASSED!');

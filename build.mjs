@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CAREERS_CATALOG } from './src/careers-catalog.js';
-import { SEO_PAGES, renderSeoPageHtml, renderGuidesHubHtml } from './src/seo-pages.mjs';
+import { SEO_PAGES, renderSeoPageHtml, renderGuidesHubHtml, renderAboutPageHtml, renderContactPageHtml } from './src/seo-pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE_URL = (process.env.PUBLIC_URL || 'https://worksample-lab.tprapps.workers.dev').replace(/\/+$/, '');
@@ -73,5 +73,7 @@ for (const page of SEO_PAGES) {
   fs.writeFileSync(path.join(outDir, `${page.slug}.html`), pageHtml, 'utf8');
 }
 fs.writeFileSync(path.join(outDir, 'guides.html'), renderGuidesHubHtml(SEO_PAGES, BASE_URL), 'utf8');
+fs.writeFileSync(path.join(outDir, 'about.html'), renderAboutPageHtml(BASE_URL), 'utf8');
+fs.writeFileSync(path.join(outDir, 'contact.html'), renderContactPageHtml(BASE_URL), 'utf8');
 
-console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length + 1} SEO/GEO editorial pages.`);
+console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length + 3} static editorial & info pages.`);

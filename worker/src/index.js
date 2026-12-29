@@ -57,6 +57,8 @@ const PASS_TIERS = {
 
 const FREE_MODULES = ['sv', 'id', 'ir'];
 const SEO_SLUGS = [
+  'about',
+  'contact',
   'guides',
   'no-idea-what-career-to-choose',
   'best-career-aptitude-tests',
@@ -484,6 +486,39 @@ async function handleApi(request, env, url) {
     }
     const raw = env.STORE ? await env.STORE.get('waitlist:emails') : null;
     return json({ ok: true, emails: raw ? JSON.parse(raw) : [] });
+  }
+
+  // 11. Contact & Support Form Submission + VIP Export
+  if (pathname === '/api/contact' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    // Silent honeypot for automated bots
+    if (String(body.website || '').trim()) {
+      return json({ ok: true, ref: 'WL-OK' });
+    }
+    const name = String(body.name || '').trim().slice(0, 80);
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 120);
+    const topic = String(body.topic || 'General Question').trim().slice(0, 80);
+    const message = String(body.message || '').trim().slice(0, 2500);
+    if (!name) return json({ error: 'Please enter your name.' }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+    if (message.length < 10) return json({ error: 'Please enter a message (at least 10 characters).' }, 400);
+    const ref = `WL-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    if (env.STORE) {
+      const raw = await env.STORE.get('contact:messages');
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift({ ref, name, email, topic, message, ts: Date.now() });
+      await env.STORE.put('contact:messages', JSON.stringify(list.slice(0, 500)));
+    }
+    return json({ ok: true, ref });
+  }
+
+  if (pathname === '/api/contact/export' && request.method === 'GET') {
+    const vip = url.searchParams.get('vip') || '';
+    if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+    const raw = env.STORE ? await env.STORE.get('contact:messages') : null;
+    return json({ ok: true, messages: raw ? JSON.parse(raw) : [] });
   }
 
   return json({ error: 'Not found' }, 404);
