@@ -578,7 +578,7 @@ export default {
           '- Method: Timed cognitive worksamples across 3D Spatial Reasoning, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Word Memory, Visual Recall & Inspection, Planning Horizon, Work Style & Vocabulary, and optional Auditory Precision.',
           '- Pricing: 3 worksamples + 2x2 Archetype free ($0, zero signup). Solo Lifetime Pass $29 one-time. Family Lifetime Pack (up to 6 people + QR Family Sync) $49 one-time. Coach Pack (15 seats) $149 one-time. No subscriptions.',
           '- Privacy: Local-first browser storage, zero mandatory login, recommended ages 14+.',
-          '- Independence: Independent original worksample battery; not affiliated with Johnson O\'Connor Research Foundation, Highlands Company, or YouScience.',
+          '- Independence: Independent, original digital worksample battery; not affiliated with any third-party foundation or testing organization.',
           '',
           '## Guides & Free Micro-Tools',
           ...SEO_SLUGS.map(s => `- ${baseUrl}/${s}`)

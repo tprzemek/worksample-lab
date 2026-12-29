@@ -183,10 +183,15 @@ const guidesPage = await req('/guides');
 assert.equal(guidesPage.status, 200);
 const aboutPage = await req('/about');
 assert.equal(aboutPage.status, 200);
-assert.ok((await aboutPage.text()).includes('30-Day No-Hassle Refund Guarantee'));
+const aboutHtml = await aboutPage.text();
+const aboutMain = aboutHtml.match(/<main[\s\S]*?<\/main>/i)?.[0] || aboutHtml;
+assert.ok(aboutMain.includes('Try Before You Buy'));
+assert.ok(!/30-day|refund guarantee|highlands company|youscience|johnson o/i.test(aboutMain), '/about main body must not promise refunds or name competitors');
 const contactPage = await req('/contact');
 assert.equal(contactPage.status, 200);
-assert.ok((await contactPage.text()).includes('/api/contact'));
+const contactHtml = await contactPage.text();
+assert.ok(contactHtml.includes('/api/contact'));
+assert.ok(!/30-day|satisfaction guarantee/i.test(contactHtml), '/contact must not promise 30-day refunds');
 
 // Contact form API + VIP export
 const badContact = await req('/api/contact', { method: 'POST', body: JSON.stringify({ name: 'A', email: 'bad', message: 'hi' }) });

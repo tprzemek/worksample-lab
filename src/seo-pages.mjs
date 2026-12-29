@@ -399,7 +399,7 @@ export const SEO_PAGES = [
       <div class="story-box">
         <div class="story-label">The math that stopped me at the booking page</div>
         <p class="story-lead">"I had my credit card out ready to book an in-person worksample session — then my spouse said, 'Wait, I want to take it too, and our teenager should do it before college apps.' Suddenly a $950 test turned into $3,000+, two flights, and four days off work and school."</p>
-        <p>Like a lot of people who hear about the Johnson O'Connor Research Foundation (JOCRF) on podcasts or Reddit, I immediately loved the philosophy: stop asking people how they <em>feel</em> about careers on personality quizzes, and instead time them on real mini cognitive puzzles. What I couldn't swallow was why you had to fly to a testing office and spend nearly a grand per person just to experience worksample testing.</p>
+        <p>Like a lot of people who hear about the Johnson O'Connor Research Foundation (JOCRF) on podcasts or career forums, I immediately loved the philosophy: stop asking people how they <em>feel</em> about careers on personality quizzes, and instead time them on real mini cognitive puzzles. What I couldn't swallow was why you had to fly to a testing office and spend nearly a grand per person just to experience worksample testing.</p>
       </div>
 
       <h2 id="why-worksamples-work">Why the Worksample Approach Hits So Much Harder Than Quizzes</h2>
@@ -966,7 +966,7 @@ function renderFooterLinks() {
           <a href="/about" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">About Us</a>
           <a href="/contact" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Contact &amp; Support</a>
           <a href="/about#methodology" class="hover:underline">Methodology</a>
-          <a href="/about#privacy" class="hover:underline">Privacy &amp; Refunds</a>
+          <a href="/about#privacy" class="hover:underline">Privacy &amp; Terms</a>
         </div>
         <span>Independent &amp; unaffiliated &middot; Ages 14+ &middot; Not for employment screening</span>
       </div>
@@ -1316,7 +1316,7 @@ export function renderAboutPageHtml(baseUrl) {
   <meta name="description" content="Learn why we built Worksample Lab: an independent, privacy-first cognitive worksample battery bringing objective aptitude discovery to adults, teens, and families without $950 testing centers or subscriptions." />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:title" content="About Worksample Lab — Independent Cognitive Aptitude Platform" />
-  <meta property="og:description" content="Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and 30-day satisfaction guarantee." />
+  <meta property="og:description" content="Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and purchase policy." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1385,16 +1385,16 @@ export function renderAboutPageHtml(baseUrl) {
 
       <article class="prose-wl">
         <h2 id="methodology">Methodology, Beta Norms &amp; Independence</h2>
-        <p>Worksample Lab is inspired by over a century of published psychometric worksample research — spanning mental paper folding, inductive diagnostic synthesis, structural ordering, divergent fluency, perceptual speed, quantitative series, associative memory, visual design recall, and planning horizon (pioneered in open literature by researchers including Alfred Binet, Clark Hull, J.P. Guilford, Ruth Ekstrom, and Johnson O’Connor).</p>
-        <p><strong>Full Independence Notice:</strong> Worksample Lab is an independent, 100% original digital assessment. Every puzzle item, visual interface, scoring formula, and career profile was authored from scratch. We are <strong>not affiliated with, endorsed by, or derived from proprietary test materials, trademarks, or scoring norms</strong> of the Johnson O’Connor Research Foundation, Highlands Company, YouScience, or any other testing organization.</p>
+        <p>Worksample Lab is built on over a century of open psychometric worksample research spanning mental paper folding, inductive diagnostic synthesis, structural ordering, divergent fluency, perceptual speed, quantitative series, associative memory, visual design recall, and planning horizon.</p>
+        <p><strong>Independent &amp; Original:</strong> Every puzzle item, visual interface, scoring formula, and career profile in Worksample Lab was authored from scratch. We are an independent platform and are not affiliated with, endorsed by, or derived from proprietary materials or scoring norms of any third-party foundation or testing organization.</p>
         <p><strong>Scope &amp; Beta Norms:</strong> Scores represent a 0–99 <em>Relative Aptitude Index (Beta)</em> calibrated to task performance benchmarks rather than clinically normed population percentiles. Worksample Lab is designed strictly for personal career discovery, coaching conversations, education, and family exploration (ages 14+) — <strong>never</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates intended for career exploration only.</p>
 
-        <h2 id="privacy">Privacy, Data Security &amp; 30-Day Refund Policy</h2>
+        <h2 id="privacy">Privacy, Data Security &amp; Purchase Terms</h2>
         <ul>
           <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores live in your own device’s <code>localStorage</code> by default. You can export a full JSON backup or wipe all data in one click anytime.</li>
           <li><strong>Temporary QR Family Sync Rooms:</strong> If you optionally launch a Family Sync Room to play across multiple phones, room payloads are stored temporarily and automatically expire and delete after 7 days.</li>
           <li><strong>Zero Tracking Ads or Data Resale:</strong> We never sell personal test scores or email addresses to recruiters, ad networks, or data brokers.</li>
-          <li><strong>30-Day No-Hassle Refund Guarantee:</strong> Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe. If Worksample Lab didn’t deliver genuine clarity for you or your family, message us on our <a href="/contact">Contact page</a> within 30 days of purchase and we will refund you promptly — no hoops.</li>
+          <li><strong>Try Before You Buy (All Sales Final):</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe and unlock full digital access and AI credits immediately — therefore all purchases are final and non-refundable. If you ever run into a duplicate charge or need help recovering your pass code, reach out on our <a href="/contact">Contact page</a> and we will resolve it promptly.</li>
         </ul>
       </article>
 
@@ -1424,7 +1424,7 @@ export function renderContactPageHtml(baseUrl) {
     '@type': 'ContactPage',
     name: 'Contact & Support | Worksample Lab',
     url: canonical,
-    description: 'Get help with pass recovery, Family Sync Rooms, 30-day refunds, Coach Packs, or share feedback directly with the Worksample Lab team.'
+    description: 'Get help with pass recovery, Family Sync Rooms, billing questions, Coach Packs, or share feedback directly with the Worksample Lab team.'
   });
 
   return `<!DOCTYPE html>
@@ -1433,7 +1433,7 @@ export function renderContactPageHtml(baseUrl) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact &amp; Support | Worksample Lab</title>
-  <meta name="description" content="Reach the Worksample Lab team for pass recovery, Family Pack help, Coach/Educator inquiries, 30-day refund requests, or product feedback." />
+  <meta name="description" content="Reach the Worksample Lab team for pass recovery, Family Pack help, Coach/Educator inquiries, billing questions, or product feedback." />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:title" content="Contact &amp; Support | Worksample Lab" />
   <meta property="og:description" content="Direct support for testers, families, and career coaches. Typical reply within 1–2 business days." />
@@ -1464,7 +1464,7 @@ export function renderContactPageHtml(baseUrl) {
       <div class="space-y-3 max-w-2xl">
         <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Contact &amp; Support</div>
         <h1 class="font-display text-3xl sm:text-[42px] font-semibold tracking-tight leading-[1.1]">Talk to a real human behind Worksample Lab.</h1>
-        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Need help recovering a pass code, setting up a Family Sync Room, requesting a 30-day refund, or bringing Worksample Lab to coaching clients? Send us a note below — we typically reply within 1–2 business days.</p>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Need help recovering a pass code, setting up a Family Sync Room, resolving a billing issue, or bringing Worksample Lab to coaching clients? Send us a note below — we typically reply within 1–2 business days.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1490,14 +1490,13 @@ export function renderContactPageHtml(baseUrl) {
                 <option value="Pass Recovery / Billing">Pass Recovery or Billing Help</option>
                 <option value="Family Sync / Bug Report">Family Sync or Technical Bug</option>
                 <option value="Coach / Educator Pack">Career Coach, School or Bulk Pack</option>
-                <option value="30-Day Refund Request">30-Day Refund Request</option>
                 <option value="Feedback / Career Suggestion">Feedback or Missing Career Suggestion</option>
               </select>
             </div>
 
             <div class="space-y-1.5">
               <label for="c-message" class="block text-xs font-semibold">Message</label>
-              <textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="2500" placeholder="Share any helpful context (for pass recovery or refunds, include the email used at Stripe checkout)..."
+              <textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="2500" placeholder="Share any helpful context (for pass recovery or billing questions, include the email used at Stripe checkout)..."
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EF] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] text-sm focus:outline-none focus:border-[#D4623B]"></textarea>
             </div>
 
@@ -1525,8 +1524,8 @@ export function renderContactPageHtml(baseUrl) {
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
-            <h2 class="font-display text-base font-semibold">30-Day Satisfaction Guarantee</h2>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Not thrilled with your full report or Family Pack? Pick <strong>30-Day Refund Request</strong> with your checkout email and we will issue a full refund via Stripe — zero hassle.</p>
+            <h2 class="font-display text-base font-semibold">Try 3 Puzzles Free First</h2>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">All paid passes unlock digital puzzles and AI credits immediately and are final sale — so we encourage trying our 3 free puzzles and Sample Report first. Need help with a duplicate charge? Message us anytime.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
