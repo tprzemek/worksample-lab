@@ -55,17 +55,21 @@ for (const f of seoFiles) {
 }
 console.log(`   ✓ All ${seoFiles.length} static SEO/GEO editorial pages generated & clean`);
 
-// Verify all 4 inclusive Archetype illustrations exist
+// Verify all 8 Archetype illustrations exist (4 inclusive characters + 4 symbolic still-life)
 const imgFiles = [
   'spatial-inventor.jpg',
   'precision-builder.jpg',
   'idea-strategist.jpg',
-  'abstract-specialist.jpg'
+  'abstract-specialist.jpg',
+  'symbol-spatial-inventor.jpg',
+  'symbol-precision-builder.jpg',
+  'symbol-idea-strategist.jpg',
+  'symbol-abstract-specialist.jpg'
 ];
 for (const img of imgFiles) {
   assert.ok(fs.existsSync(path.join(pubDir, 'img', img)), `Missing archetype illustration img/${img}`);
 }
-console.log(`   ✓ All ${imgFiles.length} inclusive Archetype illustrations bundled`);
+console.log(`   ✓ All ${imgFiles.length} Archetype illustrations (4 character + 4 symbolic) bundled`);
 
 // 2. Test Worker API endpoints with an in-memory KV + ASSETS mock
 console.log('2. Testing Cloudflare Worker API routes...');

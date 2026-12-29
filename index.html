@@ -1550,6 +1550,7 @@
       compareDemoMode: false,
       addFormOpen: false,
       editingProfileId: null,
+      avatarPickerOpen: false,
       compareExcludedIds: new Set(),
       careerFilter: {
         query: '',
@@ -1577,6 +1578,7 @@
               name: p.name || `Member ${idx + 1}`,
               note: p.note || '',
               colorVar: p.colorVar || PROFILE_COLORS[idx % PROFILE_COLORS.length],
+              avatarChoice: p.avatarChoice || 'symbol',
               createdAt: p.createdAt || Date.now(),
               scores: (p.scores && typeof p.scores === 'object') ? p.scores : {}
             }));
@@ -1594,6 +1596,7 @@
         name: 'Person 1',
         note: '',
         colorVar: PROFILE_COLORS[0],
+        avatarChoice: 'symbol',
         createdAt: Date.now(),
         scores: {}
       };
@@ -2837,11 +2840,19 @@
                   </div>
                 </div>
 
-                <div class="relative rounded-2xl overflow-hidden border border-[var(--card-border)]" style="background: #F6F0E6;">
-                  <img src="${showcaseArch.img}" alt="${esc(showcaseArch.title)} illustration" class="w-full h-44 sm:h-48 object-cover object-center block" />
-                  <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-[#1E1B18]/80 text-[#FAF6EF] backdrop-blur-sm">
-                    ${esc(showcaseArch.badge)}
+                <div>
+                  <div class="relative rounded-2xl overflow-hidden border border-[var(--card-border)]" style="background: #F6F0E6;">
+                    <img src="${resolveArchetypeImage(showcaseArch, showcaseProf, !showingSelf)}" alt="${esc(showcaseArch.title)} illustration" class="w-full h-44 sm:h-48 object-cover object-center block" />
+                    <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-[#1E1B18]/80 text-[#FAF6EF] backdrop-blur-sm">
+                      ${esc(showcaseArch.badge)}
+                    </div>
+                    ${showingSelf ? `
+                      <button type="button" data-toggle-avatar-picker class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#FAF6EF]/95 text-[#1E1B18] hover:bg-white border border-[#E5DDD0] shadow-sm transition-colors">
+                        ${state.avatarPickerOpen ? 'Close' : 'Pick Avatar'}
+                      </button>
+                    ` : ''}
                   </div>
+                  ${showingSelf && state.avatarPickerOpen ? renderAvatarPickerHtml(showcaseArch, prof, false) : ''}
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
@@ -2950,10 +2961,13 @@
       app.querySelectorAll('[data-home-sample]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.homeShowcaseTab = 'demo';
+          state.avatarPickerOpen = false;
           state.demoProfileIndex = Number(btn.getAttribute('data-home-sample')) || 0;
           renderHome();
         });
       });
+
+      bindAvatarPicker(prof, renderHome);
 
       const openShowcaseFull = document.getElementById('btn-open-showcase-full');
       if (openShowcaseFull) {
@@ -5436,6 +5450,73 @@
       return lines.join('\n');
     }
 
+    const AVATAR_OPTIONS = [
+      { id: 'symbol', label: 'Emblem' },
+      { id: 'spatial-inventor', label: 'Avatar 1', img: 'img/spatial-inventor.jpg' },
+      { id: 'precision-builder', label: 'Avatar 2', img: 'img/precision-builder.jpg' },
+      { id: 'idea-strategist', label: 'Avatar 3', img: 'img/idea-strategist.jpg' },
+      { id: 'abstract-specialist', label: 'Avatar 4', img: 'img/abstract-specialist.jpg' }
+    ];
+
+    function resolveArchetypeImage(arch, prof, isDemo = false) {
+      if (isDemo) return arch.img;
+      const choice = prof?.avatarChoice || 'symbol';
+      if (choice === 'symbol') return arch.symbolImg || arch.img;
+      const picked = AVATAR_OPTIONS.find(o => o.id === choice);
+      return picked?.img || arch.symbolImg || arch.img;
+    }
+
+    function renderAvatarPickerHtml(arch, prof, onDark = false) {
+      const activeId = prof?.avatarChoice || 'symbol';
+      return `
+        <div class="mt-2.5 p-2 rounded-2xl border ${onDark ? 'bg-black/20 border-white/15' : 'bg-[var(--content)] border-[var(--border)]'} space-y-1.5 animate-in">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider ${onDark ? 'text-[#C7DBD2]' : 'text-[var(--muted-foreground)]'} px-1">
+            <span>Choose Portrait Style</span>
+            <button type="button" data-close-avatar-picker class="hover:underline">Done</button>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5">
+            ${AVATAR_OPTIONS.map(opt => {
+              const src = opt.id === 'symbol' ? arch.symbolImg : opt.img;
+              const isSelected = activeId === opt.id;
+              return `
+                <button type="button" data-pick-avatar="${opt.id}" title="${opt.label}"
+                  class="group relative rounded-xl overflow-hidden border-2 transition-all focus:outline-none ${isSelected ? 'border-[#D4623B] ring-2 ring-[#D4623B]/40 scale-[1.03]' : (onDark ? 'border-white/20 hover:border-white/60' : 'border-[var(--border)] hover:border-[var(--primary)]')}"
+                  style="background: #F6F0E6;">
+                  <img src="${src}" alt="${opt.label}" class="w-full h-11 object-cover block" />
+                  <span class="block text-[9px] font-semibold text-center py-0.5 truncate px-0.5 ${isSelected ? 'bg-[#D4623B] text-white' : 'bg-[#1E1B18]/75 text-[#FAF6EF]'}">${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindAvatarPicker(prof, rerender) {
+      app.querySelectorAll('[data-toggle-avatar-picker]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.avatarPickerOpen = !state.avatarPickerOpen;
+          rerender();
+        });
+      });
+      app.querySelectorAll('[data-close-avatar-picker]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.avatarPickerOpen = false;
+          rerender();
+        });
+      });
+      app.querySelectorAll('[data-pick-avatar]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-pick-avatar') || 'symbol';
+          if (prof) {
+            prof.avatarChoice = picked;
+            saveState();
+          }
+          rerender();
+        });
+      });
+    }
+
     function computeArchetype(scores) {
       const sv = scores.sv?.score;
       const id = scores.id?.score;
@@ -5451,7 +5532,8 @@
             accent: '#E6825F',
             chartColor: '--chart-1',
             badge: 'High 3D Spatial × High Idea Flow',
-            img: 'img/spatial-inventor.jpg'
+            img: 'img/spatial-inventor.jpg',
+            symbolImg: 'img/symbol-spatial-inventor.jpg'
           };
         }
         if (sv >= 58 && id < 58) {
@@ -5461,7 +5543,8 @@
             accent: '#59B394',
             chartColor: '--chart-2',
             badge: 'High 3D Spatial × Convergent Focus',
-            img: 'img/precision-builder.jpg'
+            img: 'img/precision-builder.jpg',
+            symbolImg: 'img/symbol-precision-builder.jpg'
           };
         }
         if (sv < 58 && id >= 58) {
@@ -5471,7 +5554,8 @@
             accent: '#E5AD4B',
             chartColor: '--chart-3',
             badge: 'Abstract Thinker × High Idea Flow',
-            img: 'img/idea-strategist.jpg'
+            img: 'img/idea-strategist.jpg',
+            symbolImg: 'img/symbol-idea-strategist.jpg'
           };
         }
         return {
@@ -5480,7 +5564,8 @@
           accent: '#6BB4C4',
           chartColor: '--chart-5',
           badge: 'Abstract Thinker × Convergent Focus',
-          img: 'img/abstract-specialist.jpg'
+          img: 'img/abstract-specialist.jpg',
+          symbolImg: 'img/symbol-abstract-specialist.jpg'
         };
       }
       if (ar >= 70 || ns >= 70) {
@@ -5490,7 +5575,8 @@
           accent: '#59B394',
           chartColor: '--chart-2',
           badge: 'High Logic & Quantitative Core',
-          img: 'img/precision-builder.jpg'
+          img: 'img/precision-builder.jpg',
+          symbolImg: 'img/symbol-precision-builder.jpg'
         };
       }
       if (ir >= 70) {
@@ -5500,7 +5586,8 @@
           accent: '#E5AD4B',
           chartColor: '--chart-3',
           badge: 'High Diagnostic Synthesis',
-          img: 'img/idea-strategist.jpg'
+          img: 'img/idea-strategist.jpg',
+          symbolImg: 'img/symbol-idea-strategist.jpg'
         };
       }
       return {
@@ -5509,7 +5596,8 @@
         accent: '#E6825F',
         chartColor: '--chart-1',
         badge: 'Emerging Multi-Channel Map',
-        img: 'img/abstract-specialist.jpg'
+        img: 'img/abstract-specialist.jpg',
+        symbolImg: 'img/symbol-abstract-specialist.jpg'
       };
     }
 
@@ -5836,15 +5924,23 @@
                   </div>
                 </div>
 
-                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                  <div class="sm:col-span-6">
-                    <div class="rounded-2xl overflow-hidden border-2 border-[#FAF6EF]/20 shadow-lg" style="background: #F6F0E6;">
-                      <img src="${arch.img}" alt="${esc(arch.title)} illustration" class="w-full h-48 sm:h-52 object-cover object-center block" />
+                <div class="lg:col-span-6 space-y-2">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <div class="sm:col-span-6">
+                      <div class="relative rounded-2xl overflow-hidden border-2 border-[#FAF6EF]/20 shadow-lg" style="background: #F6F0E6;">
+                        <img src="${resolveArchetypeImage(arch, prof, state.demoMode)}" alt="${esc(arch.title)} illustration" class="w-full h-48 sm:h-52 object-cover object-center block" />
+                        ${!state.demoMode ? `
+                          <button type="button" data-toggle-avatar-picker class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#1B4338]/85 text-[#FAF6EF] hover:bg-[#1B4338] border border-white/25 backdrop-blur-sm shadow-sm transition-colors">
+                            ${state.avatarPickerOpen ? 'Close' : 'Pick Avatar'}
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                    <div class="sm:col-span-6">
+                      ${renderRadarSVG(scores, arch.accent, true)}
                     </div>
                   </div>
-                  <div class="sm:col-span-6">
-                    ${renderRadarSVG(scores, arch.accent, true)}
-                  </div>
+                  ${!state.demoMode && state.avatarPickerOpen ? renderAvatarPickerHtml(arch, prof, true) : ''}
                 </div>
               </div>
             </div>
@@ -6020,6 +6116,7 @@
       `;
 
       bindHeaderNav();
+      if (!state.demoMode) bindAvatarPicker(prof, renderProfile);
 
       const updateCareerExplorer = () => {
         const pillsEl = document.getElementById('career-category-pills');
