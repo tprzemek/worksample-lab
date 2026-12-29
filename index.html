@@ -2317,29 +2317,39 @@
 
     function renderLegalFooter() {
       return `
-        <footer class="pt-6 mt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1.5">
-              <div class="font-semibold text-[var(--foreground)]">Guides &amp; Comparisons</div>
-              <div class="flex flex-wrap gap-x-3 gap-y-1">
-                <a href="/guides" class="font-semibold text-[var(--foreground)] hover:underline">All Guides Hub</a>
+        <footer class="pt-6 mt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="space-y-2">
+              <div class="font-semibold text-[var(--foreground)]">By Life Stage</div>
+              <div class="flex flex-col gap-1.5">
+                <a href="/high-school-career-aptitude-test" class="hover:text-[var(--foreground)] hover:underline">High School (Ages 16–18)</a>
+                <a href="/what-major-should-i-choose" class="hover:text-[var(--foreground)] hover:underline">Choosing a College Major</a>
+                <a href="/graduated-college-dont-know-what-to-do" class="hover:text-[var(--foreground)] hover:underline">After College (New Grads)</a>
                 <a href="/no-idea-what-career-to-choose" class="hover:text-[var(--foreground)] hover:underline">No Idea What Career?</a>
-                <a href="/best-career-aptitude-tests" class="hover:text-[var(--foreground)] hover:underline">Best Aptitude Tests (2026)</a>
-                <a href="/career-aptitude-test-for-adults" class="hover:text-[var(--foreground)] hover:underline">Adults (20s–40s) Guide</a>
-                <a href="/what-career-fits-my-brain" class="hover:text-[var(--foreground)] hover:underline">4 Cognitive Archetypes</a>
-                <a href="/aptitude-test-vs-personality-test" class="hover:text-[var(--foreground)] hover:underline">Aptitude vs. Personality</a>
-                <a href="/johnson-oconnor-alternative" class="hover:text-[var(--foreground)] hover:underline">In-Person Alternative</a>
-                <a href="/youscience-alternative" class="hover:text-[var(--foreground)] hover:underline">YouScience Alternative</a>
-                <a href="/highlands-ability-battery-alternative" class="hover:text-[var(--foreground)] hover:underline">Highlands Alternative</a>
-                <a href="/family-aptitude-test" class="hover:text-[var(--foreground)] hover:underline">Family Guide</a>
+                <a href="/ai-proof-careers-aptitude-guide" class="hover:text-[var(--foreground)] hover:underline">AI-Proof Careers (2026)</a>
+                <a href="/career-change-at-30-40-without-degree" class="hover:text-[var(--foreground)] hover:underline">Career Change (Ages 30–45)</a>
               </div>
             </div>
-            <div class="space-y-1.5">
-              <div class="font-semibold text-[var(--foreground)]">Free Single-Puzzle Tests</div>
-              <div class="flex flex-wrap gap-x-3 gap-y-1">
-                <a href="/free-paper-folding-test" class="hover:text-[var(--foreground)] hover:underline">Paper Folding (2m)</a>
-                <a href="/free-idea-fluency-test" class="hover:text-[var(--foreground)] hover:underline">Idea Sprint (90s)</a>
-                <a href="/free-number-series-test" class="hover:text-[var(--foreground)] hover:underline">Number Series (2m)</a>
+            <div class="space-y-2">
+              <div class="font-semibold text-[var(--foreground)]">Free 2-Min Puzzles &amp; Tools</div>
+              <div class="flex flex-col gap-1.5">
+                <a href="/free-paper-folding-test" class="hover:text-[var(--foreground)] hover:underline">3D Paper Folding Test (2m)</a>
+                <a href="/free-idea-fluency-test" class="hover:text-[var(--foreground)] hover:underline">Idea Fluency Sprint (90s)</a>
+                <a href="/free-number-series-test" class="hover:text-[var(--foreground)] hover:underline">Number Series Test (2m)</a>
+                <a href="/what-career-fits-my-brain" class="hover:text-[var(--foreground)] hover:underline">4 Cognitive Archetypes</a>
+                <a href="/family-aptitude-test" class="hover:text-[var(--foreground)] hover:underline">Family &amp; Teen Guide</a>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="font-semibold text-[var(--foreground)]">Research &amp; Comparisons</div>
+              <div class="flex flex-col gap-1.5">
+                <a href="/guides" class="font-semibold text-[var(--foreground)] hover:underline">All 17 Guides Hub</a>
+                <a href="/best-career-aptitude-tests" class="hover:text-[var(--foreground)] hover:underline">Best Aptitude Tests (2026)</a>
+                <a href="/career-aptitude-test-for-adults" class="hover:text-[var(--foreground)] hover:underline">Escaping the Competence Trap</a>
+                <a href="/aptitude-test-vs-personality-test" class="hover:text-[var(--foreground)] hover:underline">Aptitude vs. Personality</a>
+                <a href="/johnson-oconnor-alternative" class="hover:text-[var(--foreground)] hover:underline">In-Person Testing Alternative</a>
+                <a href="/youscience-alternative" class="hover:text-[var(--foreground)] hover:underline">YouScience Alternative</a>
+                <a href="/highlands-ability-battery-alternative" class="hover:text-[var(--foreground)] hover:underline">Highlands Alternative</a>
               </div>
             </div>
           </div>
@@ -2928,6 +2938,58 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${moduleCards}
+            </div>
+          </div>
+
+          <div class="space-y-3.5 pt-2">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">Where Are You Right Now?</div>
+                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">Career Direction Guides by Stage</h2>
+              </div>
+              <a href="/guides" class="text-xs font-semibold text-[var(--primary)] hover:underline">Browse all 17 guides &amp; free puzzles &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <a href="/high-school-career-aptitude-test" class="group rounded-2xl p-4 bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--primary)]">High School &middot; 16–18</div>
+                  <div class="font-display text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">College, Trade School, or Portfolio?</div>
+                  <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">Stop picking a $60K path from classroom grades.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-[var(--accent)]">Read guide &rarr;</span>
+              </a>
+              <a href="/what-major-should-i-choose" class="group rounded-2xl p-4 bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--primary)]">In College &middot; 18–22</div>
+                  <div class="font-display text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">What Major Should I Choose?</div>
+                  <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">Match daily work wiring — or salvage a wrong major.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-[var(--accent)]">Read guide &rarr;</span>
+              </a>
+              <a href="/graduated-college-dont-know-what-to-do" class="group rounded-2xl p-4 bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--primary)]">After College &middot; 22–25</div>
+                  <div class="font-display text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">Graduated &amp; No Clue What’s Next?</div>
+                  <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">A 90-day reset beyond spraying 200 resumes.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-[var(--accent)]">Read guide &rarr;</span>
+              </a>
+              <a href="/no-idea-what-career-to-choose" class="group rounded-2xl p-4 bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--primary)]">Young Pro &middot; 25–32</div>
+                  <div class="font-display text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">No Passion &amp; Feeling Stuck?</div>
+                  <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">What works when you’re capable but lost.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-[var(--accent)]">Read guide &rarr;</span>
+              </a>
+              <a href="/career-change-at-30-40-without-degree" class="group rounded-2xl p-4 bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--primary)]">Switcher &middot; 30–45</div>
+                  <div class="font-display text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">Switch Careers Without a New Degree</div>
+                  <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">Diagonal pivots that protect your paycheck.</p>
+                </div>
+                <span class="text-[11px] font-semibold text-[var(--accent)]">Read guide &rarr;</span>
+              </a>
             </div>
           </div>
 

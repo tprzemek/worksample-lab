@@ -545,6 +545,246 @@ export const SEO_PAGES = [
     faqs: [
       ['Can I use a calculator?', 'Best to skip it — every sequence uses clean integers designed for spotting patterns mentally, not tedious arithmetic.']
     ]
+  },
+
+  // =========================================================================
+  // 13. HIGH SCHOOL JUNIORS & SENIORS (~650 words — 3 min, Trade-off Table)
+  // =========================================================================
+  {
+    slug: 'high-school-career-aptitude-test',
+    category: 'High School (Ages 16–18)',
+    byline: 'For high school juniors, seniors, and parents weighing college, trades, or gap years',
+    shortLabel: 'High School (16–18)',
+    title: 'Career Aptitude Test for High School Students: College, Trade School, or Portfolio? | Worksample Lab',
+    description: 'Junior or senior in high school and terrified of picking the wrong $80K path? Why grades hide natural talent, and how 15-minute timed worksamples clarify college vs. trade school vs. skill paths.',
+    h1: 'High School Juniors & Seniors: Stop Picking Your Future Based on School Grades',
+    subtitle: 'Grades mostly reward sitting still, memorizing notes, and turning in homework on time. They say almost nothing about how your brain solves real problems after graduation.',
+    ctaHref: '/?from=high-school',
+    ctaLabel: 'Try 3 Free Cognitive Puzzles →',
+    relatedSlugs: ['what-major-should-i-choose', 'family-aptitude-test', 'youscience-alternative'],
+    comparisonRows: [
+      ['4-Year College Degree', 'High Abstract/Verbal, Quantitative Patterns, or Licensed STEM/Health', 'Deep research, medicine, law, engineering, finance, teaching'],
+      ['Trade School / Apprenticeship', 'High 3D Spatial Visualization + Convergent Focus + Hands-On bias', 'Electrician, HVAC, industrial controls, avionics, culinary, robotics tech'],
+      ['Skill / Portfolio / Associate', 'High Idea Flow, Visual Recall, or Fast Diagnostic Synthesis', 'UX design, software, video/audio production, sales engineering, tech ops']
+    ],
+    tableHeaders: ['Post-High-School Path', 'Cognitive Signals That Thrive Here', 'Real Examples'],
+    bodyHtml: `
+      <p>Every spring, millions of 16- and 17-year-olds get handed the same impossible homework assignment: <em>"Pick what you want to do for the next forty years — and maybe borrow \$60,000 before you've ever worked a real week in that field."</em></p>
+      <p>Worse, most teens try to decide using high school grades. If you got an A in Biology, adults say "be a doctor." If you got bored in AP English, you assume you're "not a college person." Both assumptions are shaky. High school grades heavily reward classroom compliance, neat handwriting, and test prep. They completely miss 3D spatial reasoning, rapid diagnostic thinking, divergent idea flow, and tactical calm under pressure.</p>
+
+      <h2 id="why-ages-16-18-matter">Why Junior &amp; Senior Year Is the Exact Right Moment to Test</h2>
+      <p>One of the most useful findings in cognitive psychology is that core aptitudes stabilize right around <strong>ages 14 to 16</strong>. Your interests will change ten times between 17 and 27 — the hobbies you love today probably won't be the ones you care about at 25. Your underlying cognitive wiring stays remarkably steady.</p>
+      <p>Measuring that wiring before you lock in tuition changes the entire conversation at the kitchen table. A teen who hated sitting through 50-minute lectures might score in the <strong>92nd percentile on 3D Spatial Visualization and Diagnostic Synthesis</strong>. Suddenly "maybe I'm just not academic" turns into "wait — I'm wired for industrial robotics, aviation maintenance, physical therapy, or mechanical architecture."</p>
+
+      <h2 id="college-vs-trades">College vs. Trade School Isn't "Smart vs. Not Smart"</h2>
+      <p>The old stigma around skilled trades is dying fast, and for good reason: licensed electricians, controls technicians, avionics mechanics, and sonographers routinely out-earn half of four-year humanities and general business graduates — with zero student debt and zero cubicle burnout. At the same time, if your profile spikes in Abstract Reasoning, Quantitative Patterns, and Vocabulary, a focused college degree opens doors in medicine, law, actuarial science, economics, and research that no trade program touches.</p>
+      <p>Look at your report's <strong>Entry Path</strong> filter (<em>Degree / Licensed</em>, <em>Skill / Portfolio</em>, <em>Hands-On / Trade</em>) alongside your natural score peaks. Let the numbers settle the argument between "do what your friends are doing" and what actually fits your head.</p>
+
+      <div class="callout">
+        <strong>Tip for parents:</strong> Take the 15-minute puzzles yourself right after your teen does (our Family Pack covers up to 6 people for \$49 one-time). Seeing your own profile next to theirs makes it painfully obvious when you've been projecting <em>your</em> cognitive wiring onto your kid.
+      </div>
+    `,
+    faqs: [
+      ['Is 16 or 17 too young for a real career aptitude test?', 'No — core cognitive aptitudes largely stabilize around ages 14–16. Worksample Lab is built for ages 14+, making junior and senior year of high school the ideal window before committing to college tuition or trade training.'],
+      ['How is this different from the career quiz my high school gave me?', 'Most school quizzes ask whether you "like helping people" or "like working outdoors." Worksample Lab uses short timed cognitive puzzles that measure how your brain actually performs on spatial, diagnostic, numerical, and creative tasks.'],
+      ['Can my teen try it before we pay anything?', 'Yes. The first 3 timed puzzles and your live 2×2 Cognitive Archetype are completely free with no account required.']
+    ]
+  },
+
+  // =========================================================================
+  // 14. COLLEGE STUDENTS — PICKING OR SWITCHING A MAJOR (~510 words — 2 min, NO table)
+  // =========================================================================
+  {
+    slug: 'what-major-should-i-choose',
+    category: 'In College (Ages 18–22)',
+    byline: 'For undecided freshmen, nervous sophomores, and anyone regretting their current major',
+    shortLabel: 'Choosing a Major',
+    title: 'What Major Should I Choose? (Or What If I Already Picked the Wrong One?) | Worksample Lab',
+    description: 'Staring at a 70-major course catalog or realizing sophomore year that you hate your major? Stop picking majors by class topic and match them to your daily cognitive wiring.',
+    h1: 'What Major Should I Choose? Stop Picking by Class Topic',
+    subtitle: 'Loving a psychology lecture or hating one weed-out calculus class tells you way less about your future career than you think.',
+    ctaHref: '/?from=college-major',
+    ctaLabel: 'Test Your Natural Wiring Free →',
+    relatedSlugs: ['high-school-career-aptitude-test', 'graduated-college-dont-know-what-to-do', 'what-career-fits-my-brain'],
+    comparisonRows: null,
+    bodyHtml: `
+      <p>Here is the trap almost every 19-year-old falls into when choosing a college major: you pick a major based on the <strong>subject matter you enjoyed listening to</strong>, without checking the <strong>daily cognitive work</strong> that major actually leads to.</p>
+      <p>Someone finds human behavior fascinating, majors in Psychology, and only discovers senior year that becoming a licensed clinician takes a master's or doctorate — and that entry-level BA jobs are mostly HR paperwork or case coordination. Someone else loves video games, picks Computer Science, and realizes halfway through Data Structures that sitting quietly debugging abstract syntax for eight hours a day makes them want to crawl out of their skin.</p>
+
+      <h2 id="four-signals-to-check">4 Cognitive Signals That Narrow 70 Majors Down to 3</h2>
+      <p>Before you declare (or switch) a major, run a 15-minute timed aptitude check and look at four specific levers:</p>
+      <ul>
+        <li><strong>3D Spatial vs. Abstract Thinking:</strong> High 3D Spatial minds light up in mechanical/civil engineering, architecture, industrial design, physical therapy, dentistry, and filmmaking. Lower Spatial (Abstract) minds shine in economics, law, finance, writing, public policy, and software/business strategy.</li>
+        <li><strong>Idea Fluency vs. Convergent Focus:</strong> High Idea Flow students get restless inside rigid memorization majors and thrive in product design, journalism, marketing strategy, entrepreneurship, or teaching. Convergent Focus students excel in accounting, pharmacy, nursing, lab science, and systems engineering.</li>
+        <li><strong>Quantitative Pattern Intuition:</strong> Not "did I survive high school trig," but whether numerical patterns click intuitively. Strong signal for data science, finance, actuarial work, economics, and supply chain.</li>
+        <li><strong>Team Generalist vs. Independent Specialist:</strong> Tells you whether to lean toward broad collaborative majors (business, communications, health management) or deep technical/craft specialization.</li>
+      </ul>
+
+      <h2 id="picked-wrong-major">Already a Junior and Realized You Picked Wrong?</h2>
+      <p>Do not panic and tack on two extra years of debt unless you're entering a strictly licensed profession like nursing, accounting, or civil engineering. For almost everything else — tech, product, analytics, operations, UX, sales, finance, media — employers care far more about a clean degree plus <strong>two concrete portfolio projects or internships</strong> than the exact words printed on your diploma. Finish cleanly, keep your GPA respectable, and use your final 12 months to aim your portfolio at roles that fit your actual wiring.</p>
+    `,
+    faqs: [
+      ['What if I am undecided and nothing in the course catalog excites me?', 'Totally normal. Most students do not have a burning academic passion at 19. Pick a practical major that matches your low-friction cognitive strengths and keeps your post-grad options wide.'],
+      ['Should I switch majors junior year if I hate mine?', 'Only if your target career legally requires a specific degree (like nursing or engineering). Otherwise, graduate on time without extra debt and build 2–3 portfolio projects or internships pointing toward your real target roles.']
+    ]
+  },
+
+  // =========================================================================
+  // 15. RIGHT AFTER COLLEGE / NEW GRADS (~880 words — 4 min, NO table, Candid Letter)
+  // =========================================================================
+  {
+    slug: 'graduated-college-dont-know-what-to-do',
+    category: 'After College (Ages 22–25)',
+    byline: 'For recent grads staring at job boards with a diploma and zero direction',
+    shortLabel: 'After College (22–25)',
+    title: 'Graduated College and Don’t Know What to Do? A Realistic First-Move Playbook | Worksample Lab',
+    description: 'Holding a college diploma, sending 150 applications into the void, and still have no idea what career you actually want? A grounded post-grad plan for landing a real first direction.',
+    h1: 'Graduated College and Don’t Know What to Do? Stop Spraying 200 Resumes at Random Jobs',
+    subtitle: 'For sixteen years, somebody handed you a syllabus every September. Suddenly the syllabus vanishes — and the entry-level job market feels like a brick wall.',
+    ctaHref: '/?from=after-college',
+    ctaLabel: 'Map Your Natural Strengths Free →',
+    relatedSlugs: ['no-idea-what-career-to-choose', 'what-major-should-i-choose', 'ai-proof-careers-aptitude-guide'],
+    comparisonRows: null,
+    bodyHtml: `
+      <div class="story-box">
+        <div class="story-label">The post-grad hangover nobody warns you about</div>
+        <p class="story-lead">"I did everything I was supposed to do. I got the degree, walked across the stage, took the photos — and three months later I’m refreshing job boards at 1 AM applying for random 'Coordinator' listings I don’t even understand."</p>
+        <p>If that sounds uncomfortably familiar, take heart: the weird emptiness right after graduation isn't a personal failure. It's what happens when sixteen years of structured grades suddenly stop overnight and nobody ever taught you how to evaluate real-world work.</p>
+      </div>
+
+      <h2 id="why-random-applying-fails">Why Applying to Everything Backfires</h2>
+      <p>When you don't know what you want, the natural instinct is to apply to everything with "Entry-Level" or "Associate" in the title — marketing coordinator, sales rep, junior analyst, operations assistant, recruiting coordinator. Two brutal things happen when you do that:</p>
+      <ol>
+        <li><strong>Hiring managers can smell the lack of direction instantly.</strong> In a tight entry-level market where every remote listing draws hundreds of resumes, generic "I'm a fast learner" applications go straight to the bottom.</li>
+        <li><strong>Even if you land one, it's pure coin-flip fit.</strong> Taking the first random offer out of panic is how bright 23-year-olds end up burned out and starting over at 27.</li>
+      </ol>
+
+      <h2 id="your-degree-is-not-a-cage">Your Degree Is a Ticket, Not a Box</h2>
+      <p>Outside licensed fields like medicine, law, accounting, or civil engineering, your undergraduate major matters way less after your first job than college made it seem. History majors become product managers and supply-chain analysts. Biology majors become clinical trial coordinators, UX researchers, or medical device specialists. Communications majors become technical account executives or operations leads.</p>
+      <p>What actually separates new grads who build momentum from those who spin their wheels is picking <strong>one specific, realistic target lane</strong> that fits how their brain works — and aiming 100% of their effort there for 90 days.</p>
+
+      <h2 id="three-step-first-direction">A 90-Day Post-Grad Reset That Actually Works</h2>
+
+      <h3>1. Get Objective Data on Your Brain First (15 Minutes)</h3>
+      <p>You probably don't have enough work experience yet to know what drains you at work. Timed cognitive worksamples shortcut that guesswork. Play through the core puzzles on <a href="/?from=after-college-step1">Worksample Lab</a> (the first 3 are free, no signup) and look at your top two peaks plus your Work Style (Team Generalist vs. Independent Specialist) and Planning Horizon (Tactical vs. Long-Range).</p>
+
+      <h3>2. Filter for Realistic Entry Doors</h3>
+      <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the end of your report. Filter by <strong>Entry Path → Skill / Portfolio</strong> (for roles you can break into with a small project portfolio) or <strong>Hands-On / Trade</strong> (if you realized senior year you never want to sit in a cubicle). Shortlist just <strong>two realistic roles</strong> — not ten.</p>
+
+      <h3>3. Build One Proof-of-Work Sample + Talk to 5 Humans</h3>
+      <p>Pick one tiny deliverable that proves you can do the job before anyone hires you: a cleaned-up data analysis on a public dataset, a 3-screen UX redesign of a clunky local app, a cold-outreach teardown for a B2B product, or a shadow day at a clinic or engineering shop. Then message five alumni or young pros in that exact role on LinkedIn — not begging for a job, just asking how they broke in and what they wish they'd known at 23. That single 3-week sprint beats 300 blind "Easy Apply" clicks every time.</p>
+
+      <div class="callout">
+        <strong>Remember:</strong> Your first job after college is not your forever career. It's a paid 18-month experiment that teaches you how organizations work, builds real money in your bank account, and gives you leverage for move #2. Aim for <em>good fit and solid learning</em>, not perfection.
+      </div>
+    `,
+    faqs: [
+      ['What jobs can I get with any college degree?', 'Operations analysis, project coordination, B2B sales & solutions engineering, UX/product design (with a portfolio), customer success, recruiting, underwriting, supply chain, and technical writing all hire across majors when you show genuine cognitive fit and one solid work sample.'],
+      ['Is it okay to take a bridge job while I figure out my real career?', 'Yes. Working a steady bridge job (or part-time work) while running focused informational chats and building a portfolio takes the financial panic out of your decision and keeps you moving.']
+    ]
+  },
+
+  // =========================================================================
+  // 16. CAREER CHANGE AT 30, 35, OR 40 WITHOUT ANOTHER DEGREE (~1,160w — 5m, TOC + Table)
+  // =========================================================================
+  {
+    slug: 'career-change-at-30-40-without-degree',
+    category: 'Career Switchers (Ages 30–45)',
+    byline: 'A grounded playbook for pivoting mid-career without starting over at entry-level pay',
+    shortLabel: 'Career Change (30–45)',
+    title: 'Career Change at 30, 35, or 40 Without Going Back for Another Degree | Worksample Lab',
+    description: 'Ready for a career change at 30, 35, or 40 — with real bills, zero interest in another $60K degree, and no clue what to pivot into? How to bridge your cognitive strengths into higher-fit work.',
+    h1: 'How to Make a Career Change at 30, 35, or 40 Without Going Back for Another Degree',
+    subtitle: 'When you have a mortgage, rent, or kids, "just follow your bliss and start over at $40K" is terrible advice. Here is how experienced adults actually pivot cleanly.',
+    ctaHref: '/?from=career-change',
+    ctaLabel: 'Discover Your Best Pivot Matches Free →',
+    relatedSlugs: ['career-aptitude-test-for-adults', 'ai-proof-careers-aptitude-guide', 'no-idea-what-career-to-choose'],
+    comparisonRows: [
+      ['Burnt-out Ops / Admin / Teacher', 'High Diagnostic + Team Generalist', 'Project/Program Mgmt, Customer Solutions, L&D / Instructional Design, Supply Chain', '3–6 mo portfolio or cert'],
+      ['Tired of Desk / Tech / Finance', 'High 3D Spatial + Convergent Focus', 'Industrial Controls Tech, Avionics, Biomedical Equipment Tech, Accelerated BSN (Nursing)', '6–18 mo paid apprenticeship or accel. program'],
+      ['Stuck Individual Contributor', 'High Idea Flow + Abstract / Verbal', 'Product Strategy, Technical Sales / Solutions Eng, UX Research, Independent Consulting', '2–4 mo case portfolio + internal bridge'],
+      ['Hands-On Burnout (Body Tired)', 'High Systems / Quantitative Patterns', 'Construction Estimator, QA / Reliability Analyst, Logistics Ops, Clinical Informatics', '3–6 mo software/cert bridge (uses field cred!)']
+    ],
+    tableHeaders: ['Where You’re Coming From', 'Hidden Cognitive Bridge', 'Realistic Pivot Lanes (No 4-Yr Degree)', 'Typical Ramp Time'],
+    bodyHtml: `
+      <p>The biggest lie about changing careers at 32, 37, or 42 is that you have to wipe your slate clean and compete with 22-year-olds for entry-level pay. Almost nobody with real bills can afford that — and almost nobody actually needs to do it.</p>
+      <p>When mid-career switches go smoothly, they are rarely total reinventions. They are <strong>diagonal pivots</strong>: you keep 60% of the domain credibility, calm under pressure, and workplace reliability you already earned, and move into a role whose <em>daily cognitive mechanics</em> finally match how your brain is wired.</p>
+
+      <h2 id="why-mid-career-switchers-stall">Why Smart 35-Year-Olds Stay Stuck for Years</h2>
+      <p>If you're thinking about switching careers right now, two traps probably feel uncomfortably familiar:</p>
+      <ul>
+        <li><strong>The "Go Back to School" reflex:</strong> When work feels hollow, enrolling in an MBA, law school, or a second bachelor's feels like decisive action. Too often, people spend \$70,000 and three years only to discover the new field uses the exact same draining cognitive loop they were trying to escape.</li>
+        <li><strong>Looking only at surface job titles:</strong> You browse "Best Careers at 40" listicles that recommend the same five roles (UX designer, data analyst, nursing, project manager, real estate) with zero clue which one fits your actual mental wiring.</li>
+      </ul>
+
+      <h2 id="audit-your-wiring">Step 1: Separate Your Learned Resume From Your Natural Wiring</h2>
+      <p>By age 35, your resume reflects whatever job happened to pay you for the last decade — not necessarily what your brain enjoys. A former software engineer might discover high <em>Tactical Horizon + Spatial Reasoning</em> and realize they're happier as a field robotics or biomedical systems engineer than staring at sprint tickets. A former nurse or teacher with high <em>Diagnostic Synthesis + Abstract Organization</em> might thrive in healthcare operations, compliance, or instructional design.</p>
+      <p>Start with a 15-minute timed aptitude baseline on <a href="/?from=career-change-step1">Worksample Lab</a> (3 puzzles free, zero signup). Unlike personality quizzes that mirror your burnout, timed worksamples reveal raw spatial, diagnostic, numerical, visual, and fluency peaks — including your <strong>opposite-pole strengths</strong> (Convergent Focus, Abstract Thinking, Tactical Clarity).</p>
+
+      <h2 id="filter-for-real-life">Step 2: Filter for Pay Floor &amp; Non-Degree Bridges</h2>
+      <p>Inside your report's <strong>68-role Career &amp; Salary Explorer</strong>, set two hard guardrails before you fall in love with any idea:</p>
+      <ol>
+        <li>Set <strong>Entry Path</strong> to <em>Skill / Portfolio</em> or <em>Hands-On / Trade</em> (unless you are specifically open to a fast 12–18 month accelerated license like an ABSN in nursing).</li>
+        <li>Set your <strong>Min Pay</strong> floor and sort by <strong>Best Fit × Pay Sweet Spot</strong>.</li>
+      </ol>
+      <p>Notice how many solid \$75K–\$140K+ roles sit outside 4-year degree gates: industrial automation &amp; controls, solutions engineering, UX/product design, technical program management, construction estimating, clinical research coordination, and specialized trades.</p>
+
+      <h2 id="the-safe-bridge">Step 3: Use the "One-Hop" Rule Instead of a Blind Leap</h2>
+      <p>Every job has two halves: <strong>your industry</strong> (healthcare, finance, construction, SaaS, logistics, education) and <strong>your function</strong> (sales, ops, analysis, design, hands-on craft, management). Changing <em>both</em> at once is brutal and usually triggers a pay cut. Changing <strong>one at a time</strong> protects your paycheck:</p>
+      <ul>
+        <li><strong>Same industry, new function:</strong> A hospital nurse moving into clinical informatics or medical device field training. A field electrician moving into electrical estimating or project management.</li>
+        <li><strong>Same function, new industry:</strong> A corporate financial analyst moving into renewable energy or aerospace operations.</li>
+      </ul>
+
+      <h2 id="test-before-quitting">Step 4: Prototype Nights &amp; Weekends for 30 Days</h2>
+      <p>Never hand in your notice based on an article or a test score alone. Spend four weekends taking one focused micro-course, building one realistic work sample, and interviewing three people currently working in your top match. Ask them what drains them by Thursday afternoon. If their worst complaints sound totally fine to you — and your sample work felt crisp instead of heavy — you've found a real bridge worth crossing.</p>
+    `,
+    faqs: [
+      ['Will I have to take a huge pay cut if I change careers at 35 or 40?', 'Not if you use a diagonal one-hop pivot (keeping either your industry context or your core transferable function). Many switchers match or beat their prior salary within 12–18 months once they stop fighting low-fit work.'],
+      ['What are the best high-paying career changes without going back to college?', 'Depending on your cognitive profile: Industrial Controls & Automation Tech, Solutions / Sales Engineering, UX & Product Design, Construction Estimating, Technical Program Management, Commercial Aviation / Avionics, Supply Chain Operations, and Cybersecurity / Systems Ops.'],
+      ['Is 40 really not too late to switch?', 'At 40, you still have 25+ working years left — more than half of an adult career. Staying in draining work for 25 more years out of sunk cost is the real risk.']
+    ]
+  },
+
+  // =========================================================================
+  // 17. AI-PROOF CAREERS IN 2026 (~470 words — 2 min, Crisp 2-Col Contrast Table)
+  // =========================================================================
+  {
+    slug: 'ai-proof-careers-aptitude-guide',
+    category: '2026 Job Market',
+    byline: 'A calm, aptitude-first look at work automation actually struggles to replace',
+    shortLabel: 'AI-Proof Careers (2026)',
+    title: 'AI-Proof Careers in 2026: Match Automation-Resistant Work to Your Actual Brain | Worksample Lab',
+    description: 'Worried AI is eating entry-level desk jobs? Do not randomly force yourself into nursing or plumbing — match AI-resistant physical, clinical, strategic, and judgment-heavy roles to your cognitive wiring.',
+    h1: 'AI-Proof Careers in 2026: Don’t Just Pick Any Safe Job — Pick One Your Brain Won’t Hate',
+    subtitle: 'Yes, routine screen-only repetition is getting squeezed fast. No, the answer is not blindly forcing every anxious office worker into plumbing or nursing.',
+    ctaHref: '/?from=ai-proof',
+    ctaLabel: 'See Which Resilient Roles Fit You →',
+    relatedSlugs: ['career-change-at-30-40-without-degree', 'graduated-college-dont-know-what-to-do', 'no-idea-what-career-to-choose'],
+    comparisonRows: [
+      ['Routine screen-only work (basic copywriting, boilerplate code, data entry, simple ticket triage)', 'Physical-world 3D complexity (electrician, industrial controls, avionics, surgical craft, physical therapy)'],
+      ['Predictable rule-following on clean spreadsheets', 'High-trust human judgment & bedside care (nursing, counseling, speech/occupational therapy, teaching, trial law)'],
+      ['Isolated single-tool execution', 'Cross-domain diagnosis & accountability (systems architect, emergency ops, product leadership, executive chef, field engineering)']
+    ],
+    tableHeaders: ['High Automation Pressure', 'Resilient Human Cognitive Lanes'],
+    bodyHtml: `
+      <p>Every week in 2026, another wave of "AI-Proof Jobs" listicles tells stressed-out college grads and 30-something desk workers the exact same thing: <em>"Quit office work and become a nurse, therapist, or electrician."</em></p>
+      <p>Those are legitimately resilient, well-paid careers. They are also a fast track to misery if you force yourself into one without checking whether your brain fits the daily work. A deeply introverted abstract thinker who faints at blood will burn out in nursing inside a year. A high-idea-flow storyteller who hates cramped crawlspaces won't last six months as a residential electrician.</p>
+
+      <h2 id="four-human-moats">Where Humans Still Hold a Massive Edge</h2>
+      <p>Automation excels at predictable text, clean digital patterns, and isolated screen tasks. It still stumbles hard in four real-world arenas — and each maps to a completely different cognitive profile:</p>
+      <ul>
+        <li><strong>High 3D Spatial + Convergent Focus:</strong> Unpredictable physical environments — industrial controls, robotics maintenance, aviation/avionics, dentistry, surgery, master electrical/HVAC, physical therapy.</li>
+        <li><strong>High Diagnostic Synthesis + Team Generalist:</strong> High-stakes human ambiguity — nurse practitioner, mental health counselor, crisis/ER leadership, complex B2B solutions, principal product &amp; systems architecture.</li>
+        <li><strong>High Idea Flow + Verbal Precision:</strong> Original creative direction, live teaching &amp; coaching, investigative reporting, brand/experience architecture, culinary leadership.</li>
+        <li><strong>Short Tactical Horizon:</strong> Fast-moving live operations where the room changes every ten seconds — emergency medicine, live event &amp; hospitality ops, air traffic / dispatch, field service.</li>
+      </ul>
+      <p>Instead of panicking over generic headlines, take 15 minutes to measure your cognitive baseline and explore our <strong>68 whole-spectrum roles</strong> across trades, health, live ops, craft, and complex systems — so whatever resilient move you make next actually feels like home.</p>
+    `,
+    faqs: [
+      ['Are all tech and office careers doomed because of AI?', 'No. Routine, junior execution tasks are shrinking, while roles requiring cross-system architecture, client accountability, physical-digital integration, and ambiguous problem framing remain in strong demand.'],
+      ['How do I find AI-resistant jobs that do not require another 4-year degree?', 'In your Worksample Lab report, filter the 68-role explorer by Entry Path (Hands-On / Trade or Skill / Portfolio) alongside Trades, Craft & Live Ops or Health & Science.']
+    ]
   }
 ];
 
@@ -646,30 +886,40 @@ const SHARED_PROSE_CSS = `
 
 function renderFooterLinks() {
   return `
-    <footer class="pt-8 border-t border-[#E5DDD0] dark:border-[#35302A] text-xs text-[#625A52] dark:text-[#ACA397] space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="space-y-1.5">
-          <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Editorial Guides &amp; Comparisons</div>
-          <div class="flex flex-wrap gap-x-3 gap-y-1.5">
-            <a href="/guides" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">All Guides Hub</a>
-            <a href="/no-idea-what-career-to-choose" class="hover:underline">No Idea What Career?</a>
-            <a href="/best-career-aptitude-tests" class="hover:underline">Best Aptitude Tests (2026)</a>
-            <a href="/career-aptitude-test-for-adults" class="hover:underline">Adults (20s–40s) Guide</a>
-            <a href="/what-career-fits-my-brain" class="hover:underline">4 Cognitive Archetypes</a>
-            <a href="/aptitude-test-vs-personality-test" class="hover:underline">Aptitude vs. Personality</a>
-            <a href="/johnson-oconnor-alternative" class="hover:underline">In-Person Alternative</a>
-            <a href="/youscience-alternative" class="hover:underline">YouScience Alternative</a>
-            <a href="/highlands-ability-battery-alternative" class="hover:underline">Highlands Alternative</a>
-            <a href="/family-aptitude-test" class="hover:underline">Family Guide</a>
+    <footer class="pt-8 border-t border-[#E5DDD0] dark:border-[#35302A] text-xs text-[#625A52] dark:text-[#ACA397] space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="space-y-2">
+          <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">By Life Stage</div>
+          <div class="flex flex-col gap-1.5">
+            <a href="/high-school-career-aptitude-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">High School (Ages 16–18)</a>
+            <a href="/what-major-should-i-choose" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Choosing a College Major</a>
+            <a href="/graduated-college-dont-know-what-to-do" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">After College (New Grads)</a>
+            <a href="/no-idea-what-career-to-choose" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">No Idea What Career?</a>
+            <a href="/ai-proof-careers-aptitude-guide" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">AI-Proof Careers (2026)</a>
+            <a href="/career-change-at-30-40-without-degree" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Career Change (Ages 30–45)</a>
           </div>
         </div>
-        <div class="space-y-1.5">
-          <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Free 2-Min Puzzles &amp; App</div>
-          <div class="flex flex-wrap gap-x-3 gap-y-1.5">
-            <a href="/" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Home &amp; Live Sample Report</a>
-            <a href="/free-paper-folding-test" class="hover:underline">Paper Folding (2m)</a>
-            <a href="/free-idea-fluency-test" class="hover:underline">Idea Sprint (90s)</a>
-            <a href="/free-number-series-test" class="hover:underline">Number Series (2m)</a>
+        <div class="space-y-2">
+          <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Free 2-Min Puzzles &amp; Tools</div>
+          <div class="flex flex-col gap-1.5">
+            <a href="/" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Start Full Battery / Sample Report</a>
+            <a href="/free-paper-folding-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">3D Paper Folding Test (2m)</a>
+            <a href="/free-idea-fluency-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Idea Fluency Sprint (90s)</a>
+            <a href="/free-number-series-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Number Series Test (2m)</a>
+            <a href="/what-career-fits-my-brain" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">4 Cognitive Archetypes</a>
+            <a href="/family-aptitude-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Family &amp; Teen Guide</a>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Research &amp; Comparisons</div>
+          <div class="flex flex-col gap-1.5">
+            <a href="/guides" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">All 17 Guides Hub</a>
+            <a href="/best-career-aptitude-tests" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Best Aptitude Tests (2026)</a>
+            <a href="/career-aptitude-test-for-adults" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Escaping the Competence Trap</a>
+            <a href="/aptitude-test-vs-personality-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Aptitude vs. Personality</a>
+            <a href="/johnson-oconnor-alternative" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">In-Person Testing Alternative</a>
+            <a href="/youscience-alternative" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">YouScience Alternative</a>
+            <a href="/highlands-ability-battery-alternative" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Highlands Alternative</a>
           </div>
         </div>
       </div>
@@ -896,15 +1146,25 @@ export function renderSeoPageHtml(page, baseUrl) {
 
 export function renderGuidesHubHtml(pages, baseUrl) {
   const canonical = `${baseUrl}/guides`;
-  const guides = pages.filter(p => !p.slug.startsWith('free-'));
+  const stageOrder = [
+    'high-school-career-aptitude-test',
+    'what-major-should-i-choose',
+    'graduated-college-dont-know-what-to-do',
+    'no-idea-what-career-to-choose',
+    'career-aptitude-test-for-adults',
+    'ai-proof-careers-aptitude-guide',
+    'career-change-at-30-40-without-degree'
+  ];
+  const stageGuides = stageOrder.map(s => pages.find(p => p.slug === s)).filter(Boolean);
   const microTools = pages.filter(p => p.slug.startsWith('free-'));
+  const compareGuides = pages.filter(p => !stageOrder.includes(p.slug) && !p.slug.startsWith('free-'));
 
   const hubSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Career Aptitude Guides, Comparisons & Free Cognitive Puzzles | Worksample Lab',
+    name: 'Career Direction Guides by Life Stage, Comparisons & Free Puzzles | Worksample Lab',
     url: canonical,
-    description: 'Firsthand guides on performance-based aptitude testing, career pivots for adults (20s–40s), cognitive archetypes, family testing, and free 2-minute cognitive puzzles.',
+    description: 'Honest career direction guides for high school juniors & seniors, college students, new grads, young professionals, and career switchers (30–45), plus free 2-minute cognitive puzzles.',
     hasPart: pages.map(p => ({
       '@type': 'Article',
       headline: p.h1,
@@ -936,11 +1196,11 @@ export function renderGuidesHubHtml(pages, baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Aptitude Guides, Comparisons &amp; Free Puzzles | Worksample Lab</title>
-  <meta name="description" content="Firsthand editorial guides on performance-based aptitude testing, career pivots for adults (20s–40s), the 4 cognitive archetypes, family testing, and free 2-minute cognitive puzzles." />
+  <title>Career Direction Guides by Life Stage &amp; Free Puzzles | Worksample Lab</title>
+  <meta name="description" content="Practical career direction guides for high schoolers, college students, new grads, young pros, and career switchers (30–45) — plus free 2-minute cognitive puzzles and honest test comparisons." />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="Career Aptitude Guides &amp; Free Cognitive Puzzles | Worksample Lab" />
-  <meta property="og:description" content="Deep-dive guides comparing aptitude tests, decoding the 4 cognitive archetypes, and helping adults &amp; families discover natural career fit." />
+  <meta property="og:title" content="Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | Worksample Lab" />
+  <meta property="og:description" content="Pick your stage — High School, College, After College, Young Pro, or Career Switcher — and find work that fits how your brain actually works." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -962,24 +1222,40 @@ export function renderGuidesHubHtml(pages, baseUrl) {
       </div>
     </header>
 
-    <main class="space-y-10">
+    <main class="space-y-12">
       <div class="space-y-3 max-w-2xl">
         <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Worksample Lab Editorial</div>
-        <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Guides to Finding Work That Fits Your Wiring</h1>
-        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Firsthand notes comparing career aptitude tests, decoding the 4 cognitive archetypes, and helping adults &amp; families discover natural career fit.</p>
+        <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Pick Your Stage. Find Your Direction.</h1>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Straight-talk guides for high schoolers, college students, new grads, young pros, and mid-career switchers — backed by timed cognitive worksamples instead of personality horoscopes.</p>
       </div>
 
       <section class="space-y-4">
-        <h2 class="font-display text-2xl font-semibold">Deep-Dive Guides &amp; Honest Comparisons</h2>
+        <div class="space-y-1">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">Start Where You Are</div>
+          <h2 class="font-display text-2xl font-semibold">Career Direction by Life Stage</h2>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${guides.map(renderCard).join('')}
+          ${stageGuides.map(renderCard).join('')}
         </div>
       </section>
 
       <section class="space-y-4">
-        <h2 class="font-display text-2xl font-semibold">Free 2-Minute Cognitive Puzzles</h2>
+        <div class="space-y-1">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Try It First &middot; Zero Signup</div>
+          <h2 class="font-display text-2xl font-semibold">Free 2-Minute Cognitive Puzzles</h2>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           ${microTools.map(renderCard).join('')}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div class="space-y-1">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#625A52] dark:text-[#ACA397]">Go Deeper</div>
+          <h2 class="font-display text-2xl font-semibold">Research, Family &amp; Test Comparisons</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${compareGuides.map(renderCard).join('')}
         </div>
       </section>
 
