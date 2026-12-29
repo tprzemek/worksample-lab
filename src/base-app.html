@@ -594,6 +594,7 @@
         minPay: 0,
         outlook: 'all',
         workStyle: 'all',
+        entryPath: 'all',
         strongFitOnly: false,
         limit: 8
       },
@@ -1826,7 +1827,7 @@
                   <div class="space-y-0.5">
                     <div class="font-mono text-[11px] font-semibold" style="color: var(--success)">02</div>
                     <div class="text-xs font-semibold text-[var(--foreground)]">Archetype &amp; pay</div>
-                    <div class="text-[11px] text-[var(--muted-foreground)]">42 career role matches</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)]">${CAREERS.length} career role matches</div>
                   </div>
                   <div class="space-y-0.5">
                     <div class="font-mono text-[11px] font-semibold" style="color: var(--warning)">03</div>
@@ -4150,19 +4151,21 @@
       { id: 'all', label: 'All Fields' },
       { id: 'tech', label: 'Tech & AI' },
       { id: 'business', label: 'Business & Finance' },
-      { id: 'design', label: 'Design & Creative' },
+      { id: 'design', label: 'Design & Media' },
       { id: 'engineering', label: 'Engineering & Built' },
+      { id: 'trades', label: 'Trades, Craft & Live Ops' },
       { id: 'health', label: 'Health & Science' },
-      { id: 'law', label: 'Law, Policy & People' }
+      { id: 'law', label: 'Law, People & Care' }
     ];
 
     function careerCategoryOf(domain = '') {
       const d = domain.toLowerCase();
+      if (d.includes('medicine') || d.includes('health') || d.includes('clinical care') || (d.includes('science') && !d.includes('social science'))) return 'health';
+      if (d.includes('design') || d.includes('creative') || d.includes('visual') || d.includes('audio storytelling') || d.includes('media & communication') || d.includes('music')) return 'design';
       if (d.includes('technology') || d.includes('analytics') || d.includes('interactive media')) return 'tech';
-      if (d.includes('finance') || d.includes('strategy') || d.includes('leadership') || d.includes('assurance') || d.includes('growth & relationships') || d.includes('human resources')) return 'business';
-      if (d.includes('design') || d.includes('creative') || d.includes('visual') || d.includes('media') || d.includes('music')) return 'design';
-      if (d.includes('engineering') || d.includes('built') || d.includes('precision operations') || d.includes('logistics')) return 'engineering';
-      if (d.includes('medicine') || d.includes('health') || d.includes('science') && !d.includes('social science')) return 'health';
+      if (d.includes('trades') || d.includes('culinary') || d.includes('craft') || d.includes('manufacturing') || d.includes('field trades') || d.includes('public safety') || d.includes('emergency response') || d.includes('live production') || d.includes('hospitality') || d.includes('precision operations')) return 'trades';
+      if (d.includes('finance') || d.includes('strategy') || d.includes('leadership') || d.includes('assurance') || d.includes('growth & relationships') || d.includes('human resources') || d.includes('client relations') || d.includes('coordination') || d.includes('real estate & sales')) return 'business';
+      if (d.includes('engineering') || d.includes('built') || d.includes('logistics')) return 'engineering';
       return 'law';
     }
 
@@ -4189,6 +4192,14 @@
       if ((profile.wa || 0) > 0) return 'team';
       if ((profile.wa || 0) < 0) return 'solo';
       return 'hybrid';
+    }
+
+    function entryPathOf(c) {
+      if (c.path) return c.path;
+      const d = (c.domain || '').toLowerCase();
+      if (d.includes('trade') || d.includes('craft') || d.includes('emergency')) return 'hands-on';
+      if (d.includes('medicine') || d.includes('law') || d.includes('science') || d.includes('engineering')) return 'degree';
+      return 'portfolio';
     }
 
     function scoreCareers(scores) {
@@ -4229,7 +4240,8 @@
           category: careerCategoryOf(c.domain),
           salaryRange,
           outlookRank: outlookRankOf(c.outlook),
-          workStyle: workStyleOf(c.profile)
+          workStyle: workStyleOf(c.profile),
+          entryPath: entryPathOf(c)
         };
       })
       .sort((a, b) => (b.matchPct - a.matchPct) || (b.salaryRange.mid - a.salaryRange.mid))
@@ -4702,6 +4714,7 @@
         if (cf.outlook === 'fast' && c.outlookRank < 2) return false;
         if (cf.outlook === 'fastest' && c.outlookRank < 3) return false;
         if (cf.workStyle !== 'all' && c.workStyle !== cf.workStyle) return false;
+        if (cf.entryPath !== 'all' && c.entryPath !== cf.entryPath) return false;
         if (cf.strongFitOnly && c.matchPct < 75) return false;
         return true;
       };
@@ -4725,6 +4738,7 @@
       };
 
       const workStyleLabel = (ws) => ws === 'team' ? 'Team-Facing' : ws === 'solo' ? 'Deep Solo Focus' : 'Flexible Style';
+      const entryPathLabel = (ep) => ep === 'hands-on' ? 'Hands-On / Trade' : ep === 'portfolio' ? 'Skill / Portfolio' : 'Degree / Licensed';
 
       const renderCareerCardHtml = (c) => `
         <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition-colors">
@@ -4757,6 +4771,7 @@
                     ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">${esc(c.outlook)}</span>`
                     : ''}
               <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${workStyleLabel(c.workStyle)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${entryPathLabel(c.entryPath)}</span>
             </div>
 
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(c.summary)}</p>
@@ -5007,6 +5022,13 @@
                     <option value="hybrid" ${cf.workStyle === 'hybrid' ? 'selected' : ''}>Flexible / Hybrid</option>
                   </select>
 
+                  <select id="career-path-select" aria-label="Entry path" class="px-3 py-1.5 rounded-full bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+                    <option value="all" ${cf.entryPath === 'all' ? 'selected' : ''}>Any Entry Path</option>
+                    <option value="portfolio" ${cf.entryPath === 'portfolio' ? 'selected' : ''}>Skill / Portfolio</option>
+                    <option value="hands-on" ${cf.entryPath === 'hands-on' ? 'selected' : ''}>Hands-On / Trade</option>
+                    <option value="degree" ${cf.entryPath === 'degree' ? 'selected' : ''}>Degree / Licensed</option>
+                  </select>
+
                   <button type="button" id="career-strong-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors"></button>
 
                   <button type="button" id="career-reset-filters" class="hidden ml-auto px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--primary)] hover:bg-[var(--secondary)] transition-colors">
@@ -5069,7 +5091,7 @@
           }`;
         }
 
-        const isFiltered = Boolean(cf.query.trim() || cf.category !== 'all' || cf.sort !== 'fit' || cf.minPay > 0 || cf.outlook !== 'all' || cf.workStyle !== 'all' || cf.strongFitOnly);
+        const isFiltered = Boolean(cf.query.trim() || cf.category !== 'all' || cf.sort !== 'fit' || cf.minPay > 0 || cf.outlook !== 'all' || cf.workStyle !== 'all' || cf.entryPath !== 'all' || cf.strongFitOnly);
         if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
 
         const filtered = getFilteredSortedCareers();
@@ -5132,6 +5154,7 @@
         cf.minPay = 0;
         cf.outlook = 'all';
         cf.workStyle = 'all';
+        cf.entryPath = 'all';
         cf.strongFitOnly = false;
         cf.limit = 8;
         const si = document.getElementById('career-search-input');
@@ -5139,11 +5162,13 @@
         const ps = document.getElementById('career-pay-select');
         const os = document.getElementById('career-outlook-select');
         const ws = document.getElementById('career-workstyle-select');
+        const ep = document.getElementById('career-path-select');
         if (si) si.value = '';
         if (ss) ss.value = 'fit';
         if (ps) ps.value = '0';
         if (os) os.value = 'all';
         if (ws) ws.value = 'all';
+        if (ep) ep.value = 'all';
         updateCareerExplorer();
       };
 
@@ -5159,6 +5184,8 @@
         if (outSel) outSel.addEventListener('change', (e) => { cf.outlook = e.target.value; cf.limit = 12; updateCareerExplorer(); });
         const wsSel = document.getElementById('career-workstyle-select');
         if (wsSel) wsSel.addEventListener('change', (e) => { cf.workStyle = e.target.value; cf.limit = 12; updateCareerExplorer(); });
+        const epSel = document.getElementById('career-path-select');
+        if (epSel) epSel.addEventListener('change', (e) => { cf.entryPath = e.target.value; cf.limit = 12; updateCareerExplorer(); });
         const strongToggle = document.getElementById('career-strong-toggle');
         if (strongToggle) strongToggle.addEventListener('click', () => { cf.strongFitOnly = !cf.strongFitOnly; cf.limit = 12; updateCareerExplorer(); });
         const resetBtn = document.getElementById('career-reset-filters');

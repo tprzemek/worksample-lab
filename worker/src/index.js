@@ -4,7 +4,7 @@
 const PASS_TIERS = {
   solo: {
     name: 'Worksample Lab — Solo Lifetime Pass',
-    description: 'Lifetime unlock of all 11 cognitive puzzles, 42+ career & salary matches, downloadable dossier, and 20 AI Career Guide turns.',
+    description: 'Lifetime unlock of all 11 cognitive puzzles, 68 career & salary matches, downloadable dossier, and 20 AI Career Guide turns.',
     amountCents: 2900,
     aiCredits: 20,
     maxProfiles: 2,
@@ -13,7 +13,7 @@ const PASS_TIERS = {
     sub: 'One-time payment · No subscription',
     perks: [
       'All 11 timed puzzles unlocked forever',
-      'Full 42-role career & U.S. salary matcher',
+      'Full 68-role career & U.S. salary explorer',
       '20 turns with the AI Aptitude Counselor',
       'Printable dossier + JSON backup'
     ],
@@ -532,7 +532,7 @@ export default {
         const llms = [
           '# Worksample Lab',
           '',
-          '> Performance-based cognitive aptitude battery (11 timed puzzles, not self-report personality quizzes) with 42-role career & salary matching, multi-profile family comparison, and zero-account local privacy.',
+          '> Performance-based cognitive aptitude battery (11 timed puzzles, not self-report personality quizzes) with 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
           '',
           '## Key Facts',
           '- Method: Timed cognitive worksamples across 3D Spatial Reasoning, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Word Memory, Visual Recall & Inspection, Planning Horizon, Work Style & Vocabulary, and optional Auditory Precision.',

@@ -14,7 +14,7 @@ let html = fs.readFileSync(path.join(__dirname, 'src', 'base-app.html'), 'utf8')
 const qrCode = fs.readFileSync(path.join(__dirname, 'src', 'qr.js'), 'utf8');
 const cloudRuntime = fs.readFileSync(path.join(__dirname, 'src', 'cloud-runtime.js'), 'utf8');
 
-// 1. Replace the 24-role starter CAREERS array with the expanded 42-role CAREERS_CATALOG
+// 1. Replace the 24-role starter CAREERS array with the expanded 68-role CAREERS_CATALOG
 const careersStart = html.indexOf('const CAREERS = [');
 const careersEnd = html.indexOf('// =========================================================================\n    // 3. STATE MANAGEMENT', careersStart);
 if (careersStart < 0 || careersEnd < 0) {
@@ -34,7 +34,7 @@ const ldJson = JSON.stringify({
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any (Web Browser)',
   isAccessibleForFree: true,
-  description: 'Performance-based cognitive aptitude battery with 11 timed puzzles, 42-role career & salary matching, multi-profile family comparison, and zero-account local privacy.',
+  description: 'Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
   offers: [
     { '@type': 'Offer', name: 'Free Starter (3 Worksamples + 2x2 Archetype)', price: '0', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD' },
