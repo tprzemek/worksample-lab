@@ -351,7 +351,7 @@ const QR = (() => {
     return bestGrid;
   }
 
-  function toSVG(text, { fg = '#2B1E16', bg = '#FFFFFF', quiet = 3 } = {}) {
+  function toSVG(text, { fg = '#1E1B18', bg = '#FFFFFF', quiet = 4, size = 200 } = {}) {
     const grid = makeMatrix(text);
     const n = grid.length;
     const total = n + quiet * 2;
@@ -363,11 +363,12 @@ const QR = (() => {
         }
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="${total}" height="${total}" fill="${bg}"/><path d="${paths}" fill="${fg}"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${total} ${total}" style="display:block;width:100%;height:auto;" shape-rendering="crispEdges" role="img" aria-label="QR Code"><rect width="${total}" height="${total}" fill="${bg}"/><path d="${paths}" fill="${fg}"/></svg>`;
   }
 
   return { makeMatrix, toSVG };
 })();
 
+if (typeof window !== 'undefined') window.QR = QR;
 if (typeof module !== 'undefined') module.exports = QR;
 

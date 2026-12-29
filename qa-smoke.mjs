@@ -26,6 +26,12 @@ for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
 }
 console.log('   ✓ All bundled inline scripts passed JS syntax check');
 
+// Verify QR SVG generator produces explicit width/height and non-empty vector path
+const qrMod = (await import('./src/qr.js')).default;
+const testQr = qrMod.toSVG('https://worksample-lab.tprapps.workers.dev/?family=WJHVMZ', { size: 184, quiet: 4 });
+assert.ok(testQr.includes('width="184"') && testQr.includes('height="184"') && testQr.includes('<path d="M4,4'), 'QR.toSVG must include explicit width/height and vector modules');
+console.log('   ✓ QR SVG generator verified (explicit width/height + ISO quiet zone)');
+
 // Verify all 20 static SEO/GEO & trust pages exist and contain zero O*NET/USDOL/Reddit strings
 const seoFiles = [
   'about.html',

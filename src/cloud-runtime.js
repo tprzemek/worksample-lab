@@ -249,9 +249,15 @@
 
     if (modalOpen === 'family') {
       const shareUrl = activeRoomCode ? `${window.location.origin}/?family=${encodeURIComponent(activeRoomCode)}` : '';
-      const qrSvg = shareUrl && typeof QR !== 'undefined'
-        ? QR.toSVG(shareUrl, { fg: '#141824', bg: '#FFFFFF', quiet: 3 })
-        : '';
+      const qrApi = (typeof window !== 'undefined' && window.QR) || (typeof QR !== 'undefined' ? QR : null);
+      let qrSvg = '';
+      if (shareUrl && qrApi) {
+        try {
+          qrSvg = qrApi.toSVG(shareUrl, { fg: '#1E1B18', bg: '#FFFFFF', quiet: 4, size: 184 });
+        } catch (err) {
+          qrSvg = `<div class="text-[11px] text-[#B84F2C] text-center p-2">Could not render QR (${escHtml(err.message || 'error')}). Share the code or link instead.</div>`;
+        }
+      }
 
       inner = `
         <div class="space-y-4">
@@ -264,12 +270,15 @@
           </div>
 
           ${activeRoomCode ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center subtle-surface rounded-xl p-4">
-              <div class="max-w-[190px] mx-auto rounded-lg overflow-hidden border border-[var(--border)] bg-white p-2">${qrSvg}</div>
-              <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-[204px_1fr] gap-4 items-center subtle-surface rounded-xl p-4">
+              <div style="width:204px;height:204px;background:#FFFFFF;" class="mx-auto shrink-0 rounded-xl overflow-hidden border border-[var(--border)] p-2.5 shadow-sm flex items-center justify-center">${qrSvg}</div>
+              <div class="space-y-2.5 min-w-0">
                 <div class="text-xs text-[var(--muted-foreground)]">Room Code (scan QR or share link):</div>
                 <div class="text-2xl font-mono font-bold tracking-widest text-[var(--foreground)]">${escHtml(activeRoomCode)}</div>
-                <div class="text-xs font-mono break-all text-[var(--muted-foreground)]">${escHtml(shareUrl)}</div>
+                <div class="flex items-center gap-2">
+                  <div class="text-[11px] font-mono break-all text-[var(--muted-foreground)] flex-1">${escHtml(shareUrl)}</div>
+                  <button id="wl-sync-copy" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-medium shrink-0">Copy Link</button>
+                </div>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button id="wl-sync-push" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-medium">Upload My Profile to Room</button>
                   <button id="wl-sync-pull" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">Pull Family into Roster</button>
@@ -442,24 +451,48 @@
     }
 
     // Bind Family Sync handlers
+    const copyLinkBtn = document.getElementById('wl-sync-copy');
+    if (copyLinkBtn && activeRoomCode) {
+      copyLinkBtn.addEventListener('click', async () => {
+        const url = `${window.location.origin}/?family=${encodeURIComponent(activeRoomCode)}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          copyLinkBtn.textContent = 'Copied!';
+          setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 1600);
+        } catch (_) {
+          const st = document.getElementById('wl-sync-status');
+          if (st) st.textContent = 'Select and copy the link above.';
+        }
+      });
+    }
+
     const createRoomBtn = document.getElementById('wl-room-create');
     if (createRoomBtn) {
       createRoomBtn.addEventListener('click', async () => {
+        const st = document.getElementById('wl-sync-status');
         createRoomBtn.disabled = true;
+        createRoomBtn.textContent = 'Creating Room...';
+        if (st) st.textContent = '';
         try {
           const res = await fetch('/api/family/create', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ label: 'Family Session' })
           });
-          const j = await res.json();
-          if (j.code) {
+          const j = await res.json().catch(() => ({}));
+          if (res.ok && j.code) {
             activeRoomCode = j.code;
             localStorage.setItem(ROOM_CODE_KEY, j.code);
             renderCloudBar();
             renderModal();
+            return;
           }
-        } catch (_) {}
+          if (st) st.textContent = j.error || `Could not create room (HTTP ${res.status}).`;
+        } catch (_) {
+          if (st) st.textContent = 'Could not reach sync server. Please try again.';
+        }
+        createRoomBtn.disabled = false;
+        createRoomBtn.textContent = 'Create QR Room';
       });
     }
 
