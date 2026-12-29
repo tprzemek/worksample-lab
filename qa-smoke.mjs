@@ -14,9 +14,10 @@ execSync('node build.mjs', { cwd: __dirname, stdio: 'inherit' });
 const pubDir = path.join(__dirname, 'worker', 'public');
 const indexHtml = fs.readFileSync(path.join(pubDir, 'index.html'), 'utf8');
 assert.ok(indexHtml.includes('Worksample Lab'), 'index.html missing brand title');
-assert.ok(indexHtml.includes('Software & Systems Architect'), 'index.html missing expanded O*NET catalog');
-assert.ok(indexHtml.includes('$132K–$195K'), 'index.html missing BLS salary range');
+assert.ok(indexHtml.includes('Software & Systems Architect'), 'index.html missing expanded career catalog');
+assert.ok(indexHtml.includes('$132K–$195K'), 'index.html missing salary range');
 assert.ok(indexHtml.includes('wl-cloud-slot'), 'index.html missing cloud runtime slot');
+assert.ok(!/O\*NET|USDOL\/ETA/i.test(indexHtml), 'index.html must not contain O*NET or USDOL/ETA attribution');
 assert.ok(!indexHtml.includes('gstatic.com/antigravity'), 'index.html must not contain internal gstatic URL');
 
 // Verify all inline scripts compile cleanly

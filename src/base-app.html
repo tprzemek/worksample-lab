@@ -1345,13 +1345,12 @@
           <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span><strong class="text-[var(--foreground)]">Worksample Lab</strong> &middot; Independent &amp; unaffiliated &middot; Ages 14+ &middot; Private local storage</span>
-              <span class="opacity-80">O*NET&reg; (USDOL/ETA)</span>
             </div>
             <details class="text-[11px] leading-relaxed">
               <summary class="cursor-pointer font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none">Methodology, beta norms &amp; independence notice</summary>
               <div class="pt-2 space-y-1.5">
                 <p><strong>Research Background &amp; Independence:</strong> Worksample Lab is an independent, original assessment inspired by over a century of published psychometric worksample research (including spatial, inductive, associative, and fluency testing pioneered by researchers such as Alfred Binet, Clark Hull, and Johnson O'Connor). It is <strong>not affiliated with, endorsed by, or derived from proprietary test items or scoring norms</strong> of any third-party foundation or testing organization.</p>
-                <p><strong>Scope &amp; Beta Norms Notice:</strong> Scores represent a 0&ndash;99 <em>Relative Aptitude Index (Beta)</em> calibrated to task benchmarks rather than clinically normed population percentiles. Designed strictly for personal career discovery, education, and family exploration &mdash; <strong>not</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Occupational exploration references use O*NET&reg; taxonomy terminology (O*NET&reg; is a trademark of USDOL/ETA).</p>
+                <p><strong>Scope &amp; Beta Norms Notice:</strong> Scores represent a 0&ndash;99 <em>Relative Aptitude Index (Beta)</em> calibrated to task benchmarks rather than clinically normed population percentiles. Designed strictly for personal career discovery, education, and family exploration &mdash; <strong>not</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates for exploration only.</p>
               </div>
             </details>
           </div>
@@ -2583,7 +2582,7 @@
               <div class="space-y-1">
                 <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">All ${CORE_IDS.length} Core Puzzles Complete!</div>
                 <div class="font-display text-lg font-bold text-white">${esc(prof.name)}'s Full Aptitude Report is Ready</div>
-                <div class="text-xs text-slate-300">See your radar map, pattern insights, and top O*NET&reg; career matches.</div>
+                <div class="text-xs text-slate-300">See your radar map, pattern insights, and top career &amp; salary matches.</div>
               </div>
               <button id="btn-go-profile" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-bold shrink-0 transition-colors">
                 View Full Report &rarr;
@@ -4563,7 +4562,7 @@
             <div class="flex items-center gap-3 shrink-0">
               ${topCareer.salary ? `
                 <div class="text-right">
-                  <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">U.S. Range (BLS)</div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Typical U.S. Pay</div>
                   <div class="text-base font-extrabold font-mono text-[var(--foreground)]">${esc(topCareer.salary)}</div>
                 </div>
               ` : ''}
@@ -4583,7 +4582,7 @@
                 ${topCareer.hits.map(h => `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">&#10003; ${esc(h)}</span>`).join('')}
               </div>
             ` : ''}
-            <span class="text-[11px] text-[var(--muted-foreground)]">O*NET&reg;: ${esc(topCareer.onet)}</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">Related roles: ${esc(topCareer.relatedRoles || topCareer.onet)}</span>
           </div>
         </div>
       ` : '';
@@ -4623,7 +4622,7 @@
                 <strong style="color: var(--cat-ideas)">Side-outlet tip:</strong> Feed your high ${esc(c.unusedHighs.join(' & '))} outside work.
               </div>
             ` : ''}
-            <div class="text-[11px] text-[var(--muted-foreground)]">O*NET&reg;: ${esc(c.onet)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Related roles: ${esc(c.relatedRoles || c.onet)}</div>
           </div>
         </div>
       `).join('');
@@ -4780,7 +4779,7 @@
             <div class="space-y-4">
               <div>
                 <h2 class="font-display text-2xl font-bold tracking-tight text-[var(--foreground)]">Best-Fit Career &amp; Salary Matches</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Ranked across 42 O*NET&reg; career profiles — rewarding both your high peaks and your natural opposite-pole assets.</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Ranked across 42 career &amp; role profiles — rewarding both your high peaks and your natural opposite-pole assets.</p>
               </div>
               ${spotlightCareerHtml}
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

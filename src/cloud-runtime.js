@@ -209,7 +209,7 @@
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="text-base font-semibold text-[var(--foreground)]">One-Time Lifetime Pass (No Subscriptions)</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Try 3 worksamples free forever. Pay once to unlock all 11 worksamples, full O*NET&reg; salary matching, QR Family Sync, and AI Career Counselor.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Try 3 puzzles free forever. Pay once to unlock all 11 puzzles, full career &amp; salary matching, QR Family Sync, and AI Career Counselor.</p>
             </div>
             <button id="wl-close-modal" class="btn-ghost px-2.5 py-1 rounded-lg text-xs">&times;</button>
           </div>
@@ -593,7 +593,7 @@
     if (isModuleLocked(modId)) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      passModalNotice = 'You have 3 free worksamples (3D Spatial, Diagnostic Synthesis, Idea Fluency). Unlock all 11 worksamples + O*NET® salary matcher with a one-time Lifetime Pass!';
+      passModalNotice = 'You have 3 free puzzles (Paper Folding, Concept Links, Idea Sprint). Unlock all 11 puzzles + career & salary matcher with a one-time Lifetime Pass!';
       modalOpen = 'pass';
       renderModal();
     }

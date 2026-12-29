@@ -15,7 +15,7 @@
   9. **Planning Horizon** (abstract plate possibility scanning)
   10. **Work Style & Vocabulary** (Team Generalist ↔ Independent Specialist + Knowledge Multiplier)
   11. **Auditory Precision** *(optional Web Audio API pitch & tonal memory)*
-- **Expanded 42-Role O*NET®-Aligned Career Matcher** with SOC codes, BLS salary ranges, growth outlook, and opposite-pole matching.
+- **Expanded 42-Role Career & Salary Matcher** with typical U.S. pay ranges, growth outlook, related roles, and opposite-pole matching.
 - **Local-First Multi-Profile Family Memory** (`localStorage` + JSON backup/merge) + **QR Family Sync Room** (pure KV, 7-day TTL, zero Durable Objects) so family members can test on separate phones/laptops and view everyone on one overlaid Radar Chart & 2×2 Matrix.
 - **One-Time Lifetime Pricing (No Subscriptions):** \$29 Solo Lifetime · \$49 Family Pack (up to 6) · \$149 Coach Pack (15 seats) + private `VIP_HOST_CODE` for owner/family access.
 - **Metered AI Career Counselor** (Gemini 2.5 Flash — <\$0.02 per full user debrief).

@@ -45,7 +45,7 @@ export const SEO_PAGES = [
     ],
     bodyHtml: `
       <p>YouScience helped prove that timed brain exercises outperform interest surveys for high schoolers. However, individual adults and families often hit two frustrations: a 90-minute desktop commitment with zero preview before paying $49 per person, and no way to compare family members or co-founders side by side.</p>
-      <p><strong>Worksample Lab</strong> lets anyone try 3 real cognitive worksamples immediately for free, maps results to O*NET®-aligned careers and BLS salary ranges, and includes an interactive AI Career Counselor plus multi-person family comparison.</p>
+      <p><strong>Worksample Lab</strong> lets anyone try 3 real cognitive worksamples immediately for free, maps results to 42 career &amp; salary profiles, and includes an interactive AI Career Counselor plus multi-person family comparison.</p>
     `,
     faqs: [
       ['Do I have to create an account to try it?', 'No. Open the Test Bench and start your first puzzle in 5 seconds. Results save locally in your browser.'],
@@ -285,7 +285,7 @@ export function renderSeoPageHtml(page, baseUrl) {
         <a href="/free-idea-fluency-test" class="hover:underline">Idea Sprint (90s)</a>
         <a href="/free-number-series-test" class="hover:underline">Number Series (2m)</a>
       </div>
-      <p>Worksample Lab is an independent, original cognitive worksample battery for personal career discovery and education (ages 14+; not for employment screening). O*NET&reg; is a trademark of USDOL/ETA.</p>
+      <p>Worksample Lab is an independent, original cognitive aptitude battery for personal career discovery and education (ages 14+; not for employment screening).</p>
     </footer>
   </div>
 </body>
