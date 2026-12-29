@@ -4,7 +4,7 @@
 const PASS_TIERS = {
   solo: {
     name: 'Worksample Lab — Solo Lifetime Pass',
-    description: 'Lifetime unlock of all 11 cognitive puzzles, 68 career & salary matches, downloadable dossier, and 20 AI Career Guide turns.',
+    description: 'Lifetime unlock of all 11 cognitive puzzles, full 68-role whole-spectrum career & U.S. salary explorer, and printable PDF report.',
     amountCents: 2900,
     aiCredits: 20,
     maxProfiles: 2,
@@ -12,33 +12,35 @@ const PASS_TIERS = {
     title: 'Solo Lifetime Pass',
     sub: 'One-time payment · No subscription',
     perks: [
-      'All 11 timed puzzles unlocked forever',
-      'Full 68-role career & U.S. salary explorer',
-      '20 turns with the AI Aptitude Counselor',
-      'Printable PDF report + shareable summary'
+      'All 11 timed puzzles unlocked forever (10 core + audio bonus)',
+      'Full 68-role Career & U.S. Salary Explorer with Entry-Path filters',
+      'Printable PDF dossier + 1-click copyable summary',
+      'Up to 2 saved profiles on your device · Private local memory'
     ],
+    aiPerk: '20 turns with the AI Aptitude Counselor',
     featured: false
   },
   family: {
     name: 'Worksample Lab — Family Lifetime Pack (Up to 6)',
-    description: 'Lifetime unlock for up to 6 family members or co-founders: all 11 worksamples, QR Family Sync Room, overlaid Radar & 2x2 Matrix, and 60 AI Counselor turns.',
+    description: 'Lifetime unlock for up to 6 family members or partners: all 11 worksamples, QR Family Sync Room, and overlaid Radar & 2x2 Matrix.',
     amountCents: 4900,
     aiCredits: 60,
     maxProfiles: 6,
-    badge: 'BEST VALUE · UP TO 6',
+    badge: 'MOST POPULAR · UP TO 6',
     title: 'Family / Partner Pack',
     sub: 'One-time payment · Up to 6 people',
     perks: [
       'Everything in Solo for up to 6 family members or partners',
       'QR Family Sync Room — test on separate phones & merge live',
       'Overlaid Family Radar, 2×2 Matrix & Complementarity Dynamics',
-      '60 turns with the AI Aptitude Counselor (individual + group)'
+      'Permanent pass code works across every household device'
     ],
+    aiPerk: '60 turns with the AI Aptitude Counselor (individual + group)',
     featured: true
   },
   coach: {
     name: 'Worksample Lab — Coach & Counselor Pack (15 Seats)',
-    description: '15 lifetime client pass codes + 200 AI Counselor credits for independent career coaches, college counselors, and educators.',
+    description: 'Lifetime access for up to 15 client profiles, QR sync sessions, and printable client debrief reports with zero annual fees.',
     amountCents: 14900,
     aiCredits: 200,
     maxProfiles: 15,
@@ -47,16 +49,18 @@ const PASS_TIERS = {
     sub: 'One-time · 15 client seats · Receipt included',
     perks: [
       'Up to 15 client profiles & QR sync sessions',
-      '200 AI Career Counselor turns across clients',
+      'Full 68-role Career & Salary Explorer across Degree, Portfolio & Trade lanes',
       'Printable PDF & copyable client debrief summaries',
       'Zero annual certification fees or subscriptions'
     ],
+    aiPerk: '200 AI Career Counselor turns across clients',
     featured: false
   }
 };
 
 const FREE_MODULES = ['sv', 'id', 'ir'];
 const SEO_SLUGS = [
+  'pricing',
   'about',
   'contact',
   'guides',
@@ -79,17 +83,18 @@ const SEO_SLUGS = [
   'free-number-series-test'
 ];
 
-function publicTiers() {
+function publicTiers(env = {}) {
+  const withAI = !!env.GEMINI_API_KEY;
   return Object.entries(PASS_TIERS).map(([key, t]) => ({
     key,
     price: `$${(t.amountCents / 100).toFixed(2).replace(/\.00$/, '')}`,
     amountCents: t.amountCents,
-    aiCredits: t.aiCredits,
+    aiCredits: withAI ? t.aiCredits : 0,
     maxProfiles: t.maxProfiles,
     badge: t.badge,
     title: t.title,
     sub: t.sub,
-    perks: t.perks,
+    perks: withAI && t.aiPerk ? [...t.perks, t.aiPerk] : t.perks,
     featured: t.featured
   }));
 }
@@ -173,18 +178,37 @@ async function mintPaidPassForSession(env, session) {
   const tierKey = session.metadata?.tier && PASS_TIERS[session.metadata.tier] ? session.metadata.tier : 'solo';
   const tier = PASS_TIERS[tierKey];
   const code = makePassCode();
+  const email = String(session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
   const record = {
     code,
     tier: tierKey,
     aiCreditsRemaining: tier.aiCredits,
     aiCreditsTotal: tier.aiCredits,
     maxProfiles: tier.maxProfiles,
-    email: session.customer_details?.email || session.customer_email || '',
+    email,
+    amountTotal: typeof session.amount_total === 'number' ? session.amount_total : tier.amountCents,
     sessionId: session.id,
     createdAt: Date.now()
   };
   await env.STORE.put(`pass:${code}`, JSON.stringify(record));
-  await env.STORE.put(`stripe_session:${session.id}`, code, { expirationTtl: 86400 * 30 });
+  await env.STORE.put(`stripe_session:${session.id}`, code, { expirationTtl: 86400 * 60 });
+
+  // Index by customer email & recent sales audit log (non-blocking best-effort)
+  try {
+    if (email) {
+      const eRaw = await env.STORE.get(`email_passes:${email}`);
+      const codes = eRaw ? JSON.parse(eRaw) : [];
+      if (!codes.includes(code)) {
+        codes.unshift(code);
+        await env.STORE.put(`email_passes:${email}`, JSON.stringify(codes.slice(0, 20)));
+      }
+    }
+    const idxRaw = await env.STORE.get('passes:index');
+    const list = idxRaw ? JSON.parse(idxRaw) : [];
+    list.unshift({ code, tier: tierKey, email, amountTotal: record.amountTotal, sessionId: session.id, createdAt: record.createdAt });
+    await env.STORE.put('passes:index', JSON.stringify(list.slice(0, 500)));
+  } catch (_) {}
+
   return record;
 }
 
@@ -212,6 +236,15 @@ function sanitizeRoomCode(raw) {
   return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 }
 
+function resolveCheckoutOrigin(request, env, url) {
+  // Always return the buyer to the exact HTTPS/localhost domain they initiated checkout from,
+  // so localStorage profiles & saved scores match seamlessly across custom domains and workers.dev.
+  if (url.protocol === 'https:' || url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    return url.origin.replace(/\/+$/, '');
+  }
+  return String(env.PUBLIC_URL || url.origin).replace(/\/+$/, '');
+}
+
 async function handleApi(request, env, url) {
   const { pathname } = url;
 
@@ -221,11 +254,12 @@ async function handleApi(request, env, url) {
       mode: 'worker',
       managedAI: !!env.GEMINI_API_KEY,
       stripeEnabled: !!env.STRIPE_SECRET_KEY,
+      stripeMode: env.STRIPE_SECRET_KEY ? (env.STRIPE_SECRET_KEY.startsWith('sk_live_') ? 'live' : 'test') : 'off',
       vipEnabled: !!env.VIP_HOST_CODE,
       kvEnabled: !!env.STORE,
       freeModules: FREE_MODULES,
       publicUrl: env.PUBLIC_URL || url.origin,
-      tiers: publicTiers()
+      tiers: publicTiers(env)
     });
   }
 
@@ -241,28 +275,36 @@ async function handleApi(request, env, url) {
     return json({ ok: true, token, tier: 'vip', aiCreditsRemaining: 999, maxProfiles: 50 });
   }
 
-  // 3. Create Stripe Checkout Session (One-Time Lifetime Pass)
+  // 3. Create Stripe Checkout Session (One-Time Lifetime Pass — Cards, Apple Pay, Google Pay, Link)
   if (pathname === '/api/checkout' && request.method === 'POST') {
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'Stripe Checkout is not configured yet' }, 503);
     const body = await request.json().catch(() => ({}));
     const tierKey = PASS_TIERS[body.tier] ? body.tier : 'family';
     const tier = PASS_TIERS[tierKey];
-    const base = String(env.PUBLIC_URL || url.origin).replace(/\/+$/, '');
+    const base = resolveCheckoutOrigin(request, env, url);
 
     const params = new URLSearchParams({
       mode: 'payment',
-      'payment_method_types[0]': 'card',
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(tier.amountCents),
       'line_items[0][price_data][product_data][name]': tier.name,
       'line_items[0][price_data][product_data][description]': tier.description,
       'line_items[0][quantity]': '1',
+      customer_creation: 'always',
+      'invoice_creation[enabled]': 'true',
+      billing_address_collection: 'auto',
       'metadata[tier]': tierKey,
+      'metadata[product]': 'worksample_lab',
+      'metadata[origin]': base,
       allow_promotion_codes: 'true',
       submit_type: 'pay',
       success_url: `${base}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/?checkout=cancelled`
     });
+    const email = String(body.email || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      params.set('customer_email', email);
+    }
 
     const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
@@ -284,8 +326,11 @@ async function handleApi(request, env, url) {
     const valid = await verifyStripeSignature(rawBody, sig, env.STRIPE_WEBHOOK_SECRET);
     if (!valid) return json({ error: 'Invalid webhook signature' }, 400);
     const event = JSON.parse(rawBody);
-    if (event.type === 'checkout.session.completed') {
-      await mintPaidPassForSession(env, event.data?.object);
+    if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
+      const sess = event.data?.object;
+      if (sess && (sess.payment_status === 'paid' || sess.payment_status === 'no_payment_required' || !sess.payment_status)) {
+        await mintPaidPassForSession(env, sess);
+      }
     }
     return json({ received: true });
   }
@@ -316,12 +361,21 @@ async function handleApi(request, env, url) {
     return json({ error: 'Payment not confirmed yet. Please retry in a moment.' }, 404);
   }
 
-  // 6. Pass Status Check
+  // 6. Pass Status Check & Owner Sales Audit Export
   if (pathname === '/api/pass/status' && request.method === 'GET') {
     const token = request.headers.get('X-Pass-Token') || url.searchParams.get('token') || '';
     const pass = await resolvePass(env, token);
     if (!pass) return json({ active: false });
     return json(pass);
+  }
+
+  if (pathname === '/api/passes/export' && request.method === 'GET') {
+    const vip = url.searchParams.get('vip') || '';
+    if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+    const raw = env.STORE ? await env.STORE.get('passes:index') : null;
+    return json({ ok: true, passes: raw ? JSON.parse(raw) : [] });
   }
 
   // 7. Metered AI Aptitude Counselor (Gemini 2.5 Flash — <$0.02 per full user debrief!)

@@ -32,8 +32,9 @@ const testQr = qrMod.toSVG('https://worksample-lab.tprapps.workers.dev/?family=W
 assert.ok(testQr.includes('width="184"') && testQr.includes('height="184"') && testQr.includes('<path d="M4,4'), 'QR.toSVG must include explicit width/height and vector modules');
 console.log('   ✓ QR SVG generator verified (explicit width/height + ISO quiet zone)');
 
-// Verify all 20 static SEO/GEO & trust pages exist and contain zero O*NET/USDOL/Reddit strings
+// Verify all 21 static SEO/GEO, pricing & trust pages exist and contain zero O*NET/USDOL/Reddit strings
 const seoFiles = [
+  'pricing.html',
   'about.html',
   'contact.html',
   'guides.html',
@@ -63,7 +64,8 @@ for (const f of seoFiles) {
   assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
   assert.ok(!/30-day|refund guarantee|satisfaction guarantee/i.test(content), `${f} must not promise refunds`);
 }
-console.log(`   ✓ All ${seoFiles.length} static SEO/GEO editorial pages generated & clean`);
+assert.ok(indexHtml.includes('id="pricing"') && indexHtml.includes('data-wl-buy-direct="family"') && indexHtml.includes('WLCloud.canStartModule'), 'index.html missing Homepage pricing / WLCloud paywall guard');
+console.log(`   ✓ All ${seoFiles.length} static SEO/GEO, pricing & trust pages generated & clean`);
 
 // Verify all 8 Archetype illustrations exist (4 inclusive characters + 4 symbolic still-life)
 const imgFiles = [
@@ -87,6 +89,7 @@ const kvMap = new Map();
 const env = {
   PUBLIC_URL: 'https://worksamplelab.com',
   VIP_HOST_CODE: 'FamilyTest2026!',
+  STRIPE_SECRET_KEY: 'sk_test_mock_key_123',
   STRIPE_WEBHOOK_SECRET: 'whsec_test_secret_12345',
   STORE: {
     async get(k) { return kvMap.has(k) ? kvMap.get(k) : null; },
@@ -105,8 +108,8 @@ const env = {
   }
 };
 
-async function req(p, opts = {}) {
-  return worker.fetch(new Request(`https://worksamplelab.com${p}`, opts), env);
+async function req(p, opts = {}, origin = 'https://worksamplelab.com') {
+  return worker.fetch(new Request(`${origin}${p}`, opts), env);
 }
 
 // /api/info
@@ -114,9 +117,45 @@ const infoRes = await req('/api/info');
 assert.equal(infoRes.status, 200);
 const info = await infoRes.json();
 assert.equal(info.mode, 'worker');
+assert.equal(info.stripeEnabled, true);
+assert.equal(info.stripeMode, 'test');
 assert.equal(info.tiers.length, 3);
 assert.equal(info.tiers[1].price, '$49');
-console.log('   ✓ GET /api/info OK (3 lifetime tiers)');
+assert.ok(!info.tiers[0].perks.some(p => /AI Aptitude Counselor/i.test(p)), 'Tier perks must not promise AI Counselor when GEMINI_API_KEY is unset');
+console.log('   ✓ GET /api/info OK (3 lifetime tiers, Stripe enabled, truthful perks)');
+
+// /api/checkout (verify Stripe Checkout payload & same-origin custom-domain return URLs)
+const origFetch = globalThis.fetch;
+let capturedStripeBody = '';
+globalThis.fetch = async (target, init) => {
+  if (String(target) === 'https://api.stripe.com/v1/checkout/sessions') {
+    capturedStripeBody = String(init.body || '');
+    return new Response(JSON.stringify({ id: 'cs_test_live_checkout', url: 'https://checkout.stripe.com/c/pay/cs_test_live_checkout' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  return origFetch(target, init);
+};
+try {
+  const coRes = await req('/api/checkout', { method: 'POST', body: JSON.stringify({ tier: 'family' }) }, 'https://mycustomdomain.com');
+  assert.equal(coRes.status, 200);
+  const coJson = await coRes.json();
+  assert.equal(coJson.ok, true);
+  assert.ok(coJson.url.startsWith('https://checkout.stripe.com/'));
+  const coParams = new URLSearchParams(capturedStripeBody);
+  assert.equal(coParams.get('mode'), 'payment');
+  assert.equal(coParams.get('line_items[0][price_data][unit_amount]'), '4900');
+  assert.equal(coParams.get('invoice_creation[enabled]'), 'true');
+  assert.equal(coParams.get('allow_promotion_codes'), 'true');
+  assert.equal(coParams.get('customer_creation'), 'always');
+  assert.equal(coParams.get('payment_method_types[0]'), null, 'Must omit payment_method_types so Apple Pay/Google Pay/Link auto-enable');
+  assert.equal(coParams.get('success_url'), 'https://mycustomdomain.com/?session_id={CHECKOUT_SESSION_ID}');
+  assert.equal(coParams.get('cancel_url'), 'https://mycustomdomain.com/?checkout=cancelled');
+  console.log('   ✓ POST /api/checkout OK (Apple Pay/Google Pay/Invoices/Same-Origin Custom Domain)');
+} finally {
+  globalThis.fetch = origFetch;
+}
 
 // /api/vip-login
 const badVip = await req('/api/vip-login', { method: 'POST', body: JSON.stringify({ code: 'wrong' }) });
@@ -129,10 +168,10 @@ const vipStatus = await (await req('/api/pass/status', { headers: { 'X-Pass-Toke
 assert.equal(vipStatus.tier, 'vip');
 console.log('   ✓ POST /api/vip-login & GET /api/pass/status OK');
 
-// /api/stripe-webhook HMAC verification & /api/pass/claim
+// /api/stripe-webhook HMAC verification, /api/pass/claim & /api/passes/export
 const payload = JSON.stringify({
   type: 'checkout.session.completed',
-  data: { object: { id: 'cs_test_999', metadata: { tier: 'family' }, customer_details: { email: 'dad@example.com' } } }
+  data: { object: { id: 'cs_test_999', payment_status: 'paid', amount_total: 4900, metadata: { tier: 'family' }, customer_details: { email: 'dad@example.com' } } }
 });
 const ts = String(Math.floor(Date.now() / 1000));
 const enc = new TextEncoder();
@@ -148,9 +187,15 @@ assert.equal(goodWh.status, 200);
 const claim = await (await req('/api/pass/claim?session_id=cs_test_999')).json();
 assert.equal(claim.ok, true);
 assert.equal(claim.pass.tier, 'family');
-assert.equal(claim.pass.aiCreditsRemaining, 60);
+assert.equal(claim.pass.email, 'dad@example.com');
 assert.ok(claim.pass.code.startsWith('WL-'));
-console.log(`   ✓ Stripe HMAC webhook + instant /api/pass/claim OK (minted ${claim.pass.code})`);
+
+const unauthPasses = await req('/api/passes/export?vip=wrong');
+assert.equal(unauthPasses.status, 401);
+const exportedPasses = await (await req('/api/passes/export?vip=FamilyTest2026!')).json();
+assert.equal(exportedPasses.passes.length, 1);
+assert.equal(exportedPasses.passes[0].code, claim.pass.code);
+console.log(`   ✓ Stripe HMAC webhook + instant /api/pass/claim + /api/passes/export OK (minted ${claim.pass.code})`);
 
 // QR Family Sync Room
 const room = await (await req('/api/family/create', { method: 'POST', body: JSON.stringify({ label: 'Smith Family' }) })).json();
@@ -181,9 +226,9 @@ console.log('   ✓ Waitlist capture & VIP export OK');
 const robots = await (await req('/robots.txt')).text();
 assert.ok(robots.includes('Content-signal: search=yes'));
 const sitemap = await (await req('/sitemap.xml')).text();
-assert.ok(sitemap.includes('/johnson-oconnor-alternative'));
+assert.ok(sitemap.includes('/pricing') && sitemap.includes('/johnson-oconnor-alternative'));
 const llms = await (await req('/llms.txt')).text();
-assert.ok(llms.includes('# Worksample Lab'));
+assert.ok(llms.includes('# Worksample Lab') && llms.includes('/pricing'));
 const seoPage = await req('/johnson-oconnor-alternative');
 assert.equal(seoPage.status, 200);
 const seoHtml = await seoPage.text();
@@ -191,6 +236,10 @@ assert.ok(seoHtml.includes('Online Alternative'));
 assert.ok(seoHtml.includes("darkMode: 'class'") && seoHtml.includes('worksample_lab_theme'));
 const guidesPage = await req('/guides');
 assert.equal(guidesPage.status, 200);
+const pricingPage = await req('/pricing');
+assert.equal(pricingPage.status, 200);
+const pricingHtml = await pricingPage.text();
+assert.ok(pricingHtml.includes('data-pricing-buy="family"') && pricingHtml.includes('"@type":"Product"'));
 const aboutPage = await req('/about');
 assert.equal(aboutPage.status, 200);
 const aboutHtml = await aboutPage.text();
@@ -217,8 +266,8 @@ assert.equal(unauthContacts.status, 401);
 const exportedContacts = await (await req('/api/contact/export?vip=FamilyTest2026!')).json();
 assert.equal(exportedContacts.messages.length, 1);
 assert.equal(exportedContacts.messages[0].email, 'alex@example.com');
-console.log('   ✓ Contact form API (/api/contact + VIP export) & /about, /contact pages OK');
+console.log('   ✓ Contact form API (/api/contact + VIP export) & /pricing, /about, /contact pages OK');
 
-console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, /guides, static pages + theme sync) OK');
+console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, /guides, /pricing, static pages + theme sync) OK');
 
 console.log('\nALL QA SMOKE TESTS PASSED!');

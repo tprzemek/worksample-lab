@@ -1257,6 +1257,9 @@
     const app = document.getElementById('app');
 
     function navigate(view, moduleId = null, guided = false) {
+      if (view === 'test' && moduleId && window.WLCloud && typeof window.WLCloud.canStartModule === 'function' && !window.WLCloud.canStartModule(moduleId)) {
+        return;
+      }
       clearSessionHooks();
       state.view = view;
       state.activeModuleId = moduleId;
@@ -1391,6 +1394,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span><strong class="text-[var(--foreground)]">Worksample Lab</strong> &middot; Independent &amp; unaffiliated &middot; Ages 14+ &middot; Private local storage</span>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a href="/pricing" class="font-semibold text-[var(--foreground)] hover:underline">Pricing</a>
                 <a href="/about" class="font-semibold text-[var(--foreground)] hover:underline">About Us</a>
                 <a href="/contact" class="font-semibold text-[var(--foreground)] hover:underline">Contact &amp; Support</a>
                 <a href="/about#methodology" class="hover:text-[var(--foreground)] hover:underline">Methodology</a>
@@ -1973,6 +1977,91 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${moduleCards}
             </div>
+          </div>
+
+          <div id="pricing" data-wl-hide-if-paid class="space-y-4 pt-2">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">Simple One-Time Pricing &middot; Zero Subscriptions</div>
+                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">Try 3 Puzzles Free. Unlock Everything Once.</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <button type="button" data-wl-open-pass class="font-semibold text-[var(--primary)] hover:underline">Have a pass code?</button>
+                <a href="/pricing" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">Full plan details &rarr;</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Solo Lifetime</span>
+                    <span class="font-mono text-2xl font-bold text-[var(--foreground)]">$29</span>
+                  </div>
+                  <div class="font-display text-lg font-semibold text-[var(--foreground)]">Solo Lifetime Pass</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">One-time payment for individuals mapping their own career fit.</p>
+                  <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 pt-1">
+                    <li>&#10003; All 11 timed puzzles unlocked forever</li>
+                    <li>&#10003; Full 68-role Career &amp; U.S. Salary Explorer</li>
+                    <li>&#10003; Printable PDF dossier &amp; copyable summary</li>
+                    <li>&#10003; Up to 2 saved profiles &middot; Zero subscriptions</li>
+                  </ul>
+                </div>
+                <button type="button" data-wl-buy-direct="solo" class="btn-secondary w-full py-2.5 rounded-full text-xs font-semibold">
+                  Unlock Solo — $29 &rarr;
+                </button>
+              </div>
+
+              <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4 border-2 border-[var(--primary)] shadow-sm relative">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-white">Most Popular</span>
+                    <span class="font-mono text-2xl font-bold text-[var(--foreground)]">$49</span>
+                  </div>
+                  <div class="font-display text-lg font-semibold text-[var(--foreground)]">Family / Partner Pack</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">One-time household pack for up to 6 family members or partners.</p>
+                  <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 pt-1">
+                    <li>&#10003; Everything in Solo for up to 6 people</li>
+                    <li>&#10003; QR Family Sync Room across phones &amp; laptops</li>
+                    <li>&#10003; Overlaid Family Radar &amp; 2&times;2 Matrix</li>
+                    <li>&#10003; Permanent pass code for every family device</li>
+                  </ul>
+                </div>
+                <button type="button" data-wl-buy-direct="family" class="btn-primary w-full py-2.5 rounded-full text-xs font-semibold shadow-sm">
+                  Unlock Family (Up to 6) — $49 &rarr;
+                </button>
+              </div>
+
+              <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Coaches &amp; Educators</span>
+                    <span class="font-mono text-2xl font-bold text-[var(--foreground)]">$149</span>
+                  </div>
+                  <div class="font-display text-lg font-semibold text-[var(--foreground)]">Coach / Counselor Pack</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">For independent career coaches, school counselors, and advisors.</p>
+                  <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 pt-1">
+                    <li>&#10003; Up to 15 client profiles &amp; QR sync sessions</li>
+                    <li>&#10003; Printable PDF &amp; copyable client debriefs</li>
+                    <li>&#10003; Stripe invoice receipt emailed automatically</li>
+                    <li>&#10003; Zero annual certification or renewal fees</li>
+                  </ul>
+                </div>
+                <button type="button" data-wl-buy-direct="coach" class="btn-secondary w-full py-2.5 rounded-full text-xs font-semibold">
+                  Unlock Coach (15 Seats) — $149 &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
+              <span>&#128274; Secure Stripe checkout &middot; Apple Pay, Google Pay, Link &amp; Cards &middot; Instant pass code</span>
+              <span>First 3 puzzles always free &middot; One-time purchase (all sales final)</span>
+            </div>
+          </div>
+
+          <div data-wl-show-if-paid style="display:none; background: var(--forest-soft); border-color: color-mix(in srgb, var(--success) 35%, var(--border));" class="rounded-2xl px-4 py-3 border flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-[var(--foreground)]">&#10003; <strong data-wl-pass-label>Lifetime Pass Active</strong> — All 11 puzzles, 68-role explorer &amp; family tools are unlocked.</span>
+            <button type="button" data-wl-open-pass class="font-semibold text-[var(--primary)] hover:underline">View / Copy Pass Code &rarr;</button>
           </div>
 
           <div class="space-y-3.5 pt-2">
@@ -5138,6 +5227,20 @@
               </div>
             </div>
 
+            <div data-wl-hide-if-paid class="forest-banner rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#E8C074]">One-Time Lifetime Pass &middot; No Subscriptions</div>
+                <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#FAF6EF]">
+                  ${isDemo ? 'Ready to unlock your own 11-puzzle career report?' : (doneCore < CORE_IDS.length ? `Unlock the remaining ${CORE_IDS.length - doneCore} puzzles for full precision` : 'Share & sync reports across your whole family')}
+                </h3>
+                <p class="text-xs text-[#D3E3DC]">Instant access via Stripe (Apple Pay, Google Pay &amp; Cards). Solo $29 &middot; Family Pack (up to 6 + QR Sync) $49.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" data-wl-buy-direct="solo" class="px-4 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] hover:bg-white text-xs font-bold transition-colors">Unlock Solo — $29</button>
+                <button type="button" data-wl-buy-direct="family" class="px-4 py-2.5 rounded-full bg-[#D4623B] text-white hover:opacity-90 text-xs font-bold transition-colors">Family (6) — $49 &rarr;</button>
+              </div>
+            </div>
+
             <div class="space-y-4">
               <div class="flex flex-wrap items-end justify-between gap-2">
                 <div>
@@ -5797,6 +5900,19 @@
               <button id="fam-preview-demo" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium">Preview Sample 3-Person Family Comparison</button>
             </div>
           `}
+
+          <div data-wl-hide-if-paid class="forest-banner rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#E8C074]">Family / Partner Pack &middot; Up to 6 People</div>
+              <h3 class="font-display text-xl font-semibold text-[#FAF6EF]">Test everyone on their own phone &amp; merge live — $49 once.</h3>
+              <p class="text-xs text-[#D3E3DC]">Includes all 11 timed puzzles, 68-role Career Explorer, QR Family Sync Room, and permanent pass code for every household device.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-wl-buy-direct="family" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white hover:opacity-90 text-xs font-bold transition-colors">Unlock Family Pack — $49 &rarr;</button>
+              <button type="button" data-wl-open-pass class="px-4 py-2.5 rounded-full bg-white/15 text-[#FAF6EF] hover:bg-white/25 text-xs font-semibold transition-colors">All Plans / Code</button>
+            </div>
+          </div>
+
           ${renderLegalFooter()}
         </section>
       `;

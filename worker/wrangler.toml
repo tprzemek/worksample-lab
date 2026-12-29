@@ -2,10 +2,13 @@ name = "worksample-lab"
 main = "src/index.js"
 compatibility_date = "2026-01-15"
 
-# Bind your custom domain when ready (keep at top level, before [vars]):
+# Bind your custom domain once purchased in Cloudflare (keep at top level, before [vars]):
+# 1. Uncomment routes below and replace yourdomain.com with your actual domain
+# 2. Update PUBLIC_URL at the bottom of this file to "https://yourdomain.com"
+# 3. Run: npm run deploy
 # routes = [
-#   { pattern = "worksamplelab.com", custom_domain = true },
-#   { pattern = "www.worksamplelab.com", custom_domain = true }
+#   { pattern = "yourdomain.com", custom_domain = true },
+#   { pattern = "www.yourdomain.com", custom_domain = true }
 # ]
 
 # Static site + SEO pages generated automatically by `node ../build.mjs`
@@ -19,6 +22,32 @@ run_worker_first = [
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",
+  "/pricing",
+  "/pricing/",
+  "/about",
+  "/about/",
+  "/contact",
+  "/contact/",
+  "/guides",
+  "/guides/",
+  "/high-school-career-aptitude-test",
+  "/high-school-career-aptitude-test/",
+  "/what-major-should-i-choose",
+  "/what-major-should-i-choose/",
+  "/graduated-college-dont-know-what-to-do",
+  "/graduated-college-dont-know-what-to-do/",
+  "/no-idea-what-career-to-choose",
+  "/no-idea-what-career-to-choose/",
+  "/career-aptitude-test-for-adults",
+  "/career-aptitude-test-for-adults/",
+  "/ai-proof-careers-aptitude-guide",
+  "/ai-proof-careers-aptitude-guide/",
+  "/career-change-at-30-40-without-degree",
+  "/career-change-at-30-40-without-degree/",
+  "/best-career-aptitude-tests",
+  "/best-career-aptitude-tests/",
+  "/what-career-fits-my-brain",
+  "/what-career-fits-my-brain/",
   "/johnson-oconnor-alternative",
   "/johnson-oconnor-alternative/",
   "/youscience-alternative",
@@ -37,8 +66,7 @@ run_worker_first = [
   "/free-number-series-test/"
 ]
 
-# Single KV namespace for Lifetime Passes, QR Family Sync Rooms, Email Captures, and Anonymized Norm Histograms
-# Create with: npx wrangler kv namespace create WORKSAMPLE_LAB_STORE
+# Single KV namespace for Lifetime Passes, QR Family Sync Rooms, Email Captures, Contact Inbox & Norm Histograms
 [[kv_namespaces]]
 binding = "STORE"
 id = "bc3f307c5890405890b372f5a41ff7ca"

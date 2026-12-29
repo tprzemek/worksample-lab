@@ -124,6 +124,26 @@
     return { slot: document.getElementById('wl-cloud-slot'), modal };
   }
 
+  function syncPaywallVisibility() {
+    document.querySelectorAll('[data-wl-hide-if-paid]').forEach(el => {
+      el.style.display = passState.active ? 'none' : '';
+    });
+    document.querySelectorAll('[data-wl-show-if-paid]').forEach(el => {
+      el.style.display = passState.active ? '' : 'none';
+    });
+    document.querySelectorAll('[data-wl-pass-label]').forEach(el => {
+      if (passState.active) {
+        const lbl = passState.tier === 'vip' ? 'VIP Unlimited' : `${(passState.tier || 'Lifetime').toUpperCase()} Pass Active`;
+        el.textContent = lbl;
+      }
+    });
+    document.querySelectorAll('[data-wl-buy-direct]').forEach(btn => {
+      if (apiInfo.mode === 'worker' && !apiInfo.stripeEnabled && !btn.dataset.wlOrigText) {
+        btn.dataset.wlOrigText = btn.textContent;
+      }
+    });
+  }
+
   function renderCloudBar() {
     if (apiInfo.mode !== 'worker') return;
     const { slot } = ensurePortalRoot();
@@ -134,13 +154,13 @@
     slot.dataset.wlSig = sig;
 
     const passLabel = passState.active
-      ? (passState.tier === 'vip' ? 'VIP' : `${(passState.tier || 'Pass').toUpperCase()}`)
-      : (apiInfo.stripeEnabled ? 'Unlock' : 'Pass');
+      ? (passState.tier === 'vip' ? '✓ VIP' : `✓ ${(passState.tier || 'Pass').toUpperCase()}`)
+      : (apiInfo.stripeEnabled ? 'Unlock · $29' : 'Pricing');
 
     slot.innerHTML = `
       ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" title="Sync profiles across phones with a QR code" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${activeRoomCode ? `QR · ${escHtml(activeRoomCode)}` : 'QR Sync'}</button>` : ''}
       ${apiInfo.managedAI ? `<button id="wl-open-counselor" title="Chat with the AI Career Guide" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">AI Guide</button>` : ''}
-      ${apiInfo.stripeEnabled || apiInfo.vipEnabled || passState.active ? `<button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (apiInfo.stripeEnabled ? 'btn-primary' : 'btn-ghost')} px-2.5 py-1.5 rounded-lg text-xs font-medium">${passLabel}</button>` : ''}
+      <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (apiInfo.stripeEnabled ? 'btn-primary' : 'btn-secondary')} px-3 py-1.5 rounded-lg text-xs font-semibold">${passLabel}</button>
     `;
 
     const famBtn = document.getElementById('wl-open-family-sync');
@@ -167,12 +187,50 @@
         el.dataset.wlLocked = '1';
         const cta = el.querySelector('[data-mod-cta]');
         if (cta) {
-          cta.textContent = 'Unlock';
+          cta.textContent = '🔒 Unlock →';
         } else if (el.tagName === 'BUTTON') {
-          el.textContent = 'Unlock';
+          el.textContent = '🔒 Unlock';
         }
       }
     });
+  }
+
+  async function startStripeCheckout(tier, triggerBtn = null) {
+    if (!apiInfo.stripeEnabled) {
+      passModalNotice = 'Online card checkout activates as soon as Stripe live keys are connected. You can preview all 3 lifetime tiers below or enter an existing Pass / VIP code.';
+      modalOpen = 'pass';
+      renderModal();
+      return;
+    }
+    const origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Opening Stripe...';
+    }
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier: tier || 'family' })
+      });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.url) {
+        window.location.href = j.url;
+        return;
+      }
+      passModalNotice = j.error || 'Could not start Stripe Checkout. Please try again.';
+      modalOpen = 'pass';
+      renderModal();
+    } catch (_) {
+      passModalNotice = 'Network error starting checkout. Please check your connection and try again.';
+      modalOpen = 'pass';
+      renderModal();
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = origText;
+      }
+    }
   }
 
   function renderModal() {
@@ -186,45 +244,67 @@
 
     if (modalOpen === 'pass') {
       const tiersHtml = (apiInfo.tiers || []).map(t => `
-        <div class="subtle-surface rounded-xl p-4 flex flex-col justify-between gap-3 ${t.featured ? 'border-[var(--primary)]' : ''}">
+        <div class="subtle-surface rounded-2xl p-4 flex flex-col justify-between gap-3 ${t.featured ? 'border-2 border-[var(--primary)] shadow-sm' : ''}">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono uppercase text-[var(--primary)] font-semibold">${escHtml(t.badge)}</span>
-              <span class="text-lg font-bold font-mono text-[var(--foreground)]">${escHtml(t.price)}</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--primary)] font-semibold">${escHtml(t.badge)}</span>
+              <span class="text-xl font-bold font-mono text-[var(--foreground)]">${escHtml(t.price)}</span>
             </div>
             <div class="text-sm font-semibold text-[var(--foreground)]">${escHtml(t.title)}</div>
             <div class="text-xs text-[var(--muted-foreground)]">${escHtml(t.sub)}</div>
-            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 pt-1 list-disc pl-4">
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 pt-1 list-disc pl-4 leading-relaxed">
               ${(t.perks || []).map(p => `<li>${escHtml(p)}</li>`).join('')}
             </ul>
           </div>
-          <button data-wl-buy="${escHtml(t.key)}" ${!apiInfo.stripeEnabled ? 'disabled' : ''} class="${t.featured ? 'btn-primary' : 'btn-secondary'} w-full py-2 rounded-lg text-xs font-semibold">
-            ${apiInfo.stripeEnabled ? `Unlock ${escHtml(t.title)} (${escHtml(t.price)})` : 'Stripe Not Enabled Yet'}
+          <button data-wl-buy="${escHtml(t.key)}" ${!apiInfo.stripeEnabled ? 'disabled' : ''} class="${t.featured ? 'btn-primary' : 'btn-secondary'} w-full py-2.5 rounded-full text-xs font-semibold disabled:opacity-60">
+            ${apiInfo.stripeEnabled ? `Unlock ${escHtml(t.title.split(' ')[0])} — ${escHtml(t.price)} →` : `Checkout Coming Live (${escHtml(t.price)})`}
           </button>
         </div>
       `).join('');
+
+      const activePassBox = passState.active ? `
+        <div class="rounded-2xl p-4 space-y-3 border" style="background: var(--forest-soft); border-color: color-mix(in srgb, var(--success) 40%, var(--border));">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider font-bold" style="color: var(--success)">✓ Lifetime Access Active</div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">Pass Code: <code id="wl-active-pass-code" class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] select-all">${escHtml(passState.code || 'VIP')}</code></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${passState.code && passState.code !== 'VIP' ? `
+                <button id="wl-copy-pass" type="button" class="btn-secondary px-3 py-1.5 rounded-full text-xs font-semibold">Copy Code</button>
+                <button id="wl-download-pass" type="button" class="btn-secondary px-3 py-1.5 rounded-full text-xs font-semibold">Save Receipt (.txt)</button>
+              ` : ''}
+              <button id="wl-signout-pass" type="button" class="btn-ghost px-2.5 py-1.5 rounded-full text-xs underline">Remove</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)]">
+            ${passState.tier === 'vip' ? 'VIP Unlimited access active on this browser.' : `Save your code to unlock all 11 puzzles on any other phone, tablet, or computer (${passState.maxProfiles || 2} profiles included).`}
+          </p>
+        </div>
+      ` : '';
 
       inner = `
         <div class="space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h3 class="text-base font-semibold text-[var(--foreground)]">One-Time Lifetime Pass (No Subscriptions)</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Try 3 puzzles free forever. Pay once to unlock all 11 puzzles, full career &amp; salary matching, QR Family Sync, and AI Career Counselor.</p>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-[var(--primary)] font-semibold">One-Time Payment &middot; No Subscriptions</div>
+              <h3 class="font-display text-xl font-semibold text-[var(--foreground)] mt-0.5">Unlock All 11 Puzzles &amp; 68-Role Career Explorer</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Try your first 3 puzzles free forever. Pay once via Stripe (Cards, Apple Pay, Google Pay &amp; Link) for instant permanent access${apiInfo.managedAI ? ' + AI Career Counselor' : ''}.</p>
             </div>
-            <button id="wl-close-modal" class="btn-ghost px-2.5 py-1 rounded-lg text-xs">&times;</button>
+            <button id="wl-close-modal" class="btn-ghost px-2.5 py-1 rounded-lg text-base leading-none">&times;</button>
           </div>
-          ${passModalNotice ? `<div class="subtle-surface rounded-lg px-3 py-2 text-xs text-[var(--foreground)] border-[var(--primary)]">${escHtml(passModalNotice)}</div>` : ''}
-          ${passState.active ? `
-            <div class="subtle-surface rounded-lg p-3.5 text-xs flex flex-wrap items-center justify-between gap-2 border-[var(--success)]">
-              <span><strong>Active Pass:</strong> <code class="font-mono">${escHtml(passState.code || 'VIP')}</code> (${escHtml(passState.tier)} &middot; ${passState.aiCreditsRemaining} AI Counselor turns left)</span>
-              <button id="wl-signout-pass" class="btn-ghost px-2.5 py-1 rounded text-xs underline">Remove Pass</button>
-            </div>
-          ` : ''}
+          ${passModalNotice ? `<div class="subtle-surface rounded-xl px-3.5 py-2.5 text-xs text-[var(--foreground)] border-[var(--primary)]">${escHtml(passModalNotice)}</div>` : ''}
+          ${activePassBox}
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${tiersHtml}</div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
+            <span>🔒 Secured by Stripe &middot; Automatic email receipt &middot; Promo codes supported</span>
+            <span>Try 3 puzzles free first &middot; All digital pass sales are final</span>
+          </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">
             <form id="wl-redeem-form" class="subtle-surface rounded-xl p-3.5 space-y-2">
-              <div class="text-xs font-semibold text-[var(--foreground)]">Have a Pass Code or VIP Host Code?</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">Already have a Pass Code or VIP Code?</div>
               <div class="flex gap-2">
                 <input id="wl-redeem-inp" type="text" required placeholder="WL-XXXX-XXXX or VIP code"
                   class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono" />
@@ -234,7 +314,7 @@
             </form>
 
             <form id="wl-email-form" class="subtle-surface rounded-xl p-3.5 space-y-2">
-              <div class="text-xs font-semibold text-[var(--foreground)]">Not ready yet? Save a reminder &amp; get beta updates</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">Not ready yet? Save a reminder &amp; updates</div>
               <div class="flex gap-2">
                 <input id="wl-email-inp" type="email" required placeholder="you@example.com"
                   class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs" />
@@ -347,37 +427,65 @@
     }
 
     modal.innerHTML = `
-      <div class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(10, 14, 24, 0.62);">
+      <div id="wl-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(10, 14, 24, 0.62);">
         <div class="card-surface rounded-2xl p-5 sm:p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-in">
           ${inner}
         </div>
       </div>
     `;
 
+    const backdrop = document.getElementById('wl-modal-backdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) { modalOpen = null; renderModal(); }
+      });
+    }
     const closeBtn = document.getElementById('wl-close-modal');
     if (closeBtn) closeBtn.addEventListener('click', () => { modalOpen = null; renderModal(); });
 
     // Bind Pass Modal handlers
     modal.querySelectorAll('[data-wl-buy]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const tier = btn.getAttribute('data-wl-buy');
-        btn.disabled = true;
-        btn.textContent = 'Opening Stripe Checkout...';
-        try {
-          const res = await fetch('/api/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ tier })
-          });
-          const j = await res.json();
-          if (j.url) window.location.href = j.url;
-          else { passModalNotice = j.error || 'Checkout unavailable'; renderModal(); }
-        } catch (_) {
-          passModalNotice = 'Network error starting checkout.';
-          renderModal();
-        }
-      });
+      btn.addEventListener('click', () => startStripeCheckout(btn.getAttribute('data-wl-buy'), btn));
     });
+
+    const copyPassBtn = document.getElementById('wl-copy-pass');
+    if (copyPassBtn && passState.code) {
+      copyPassBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(passState.code);
+          copyPassBtn.textContent = 'Copied!';
+          setTimeout(() => { copyPassBtn.textContent = 'Copy Code'; }, 1600);
+        } catch (_) {}
+      });
+    }
+
+    const dlPassBtn = document.getElementById('wl-download-pass');
+    if (dlPassBtn && passState.code) {
+      dlPassBtn.addEventListener('click', () => {
+        const lines = [
+          'Worksample Lab — Lifetime Pass Receipt',
+          '======================================',
+          `Pass Code: ${passState.code}`,
+          `Plan Tier: ${(passState.tier || 'lifetime').toUpperCase()}`,
+          `Included Profiles: ${passState.maxProfiles || 2}`,
+          `Website: ${window.location.origin}/`,
+          `Saved On: ${new Date().toISOString().slice(0, 10)}`,
+          '',
+          'To unlock on any other device:',
+          `1. Open ${window.location.origin}/`,
+          '2. Click "Unlock" or "Pricing" in the top right',
+          `3. Paste your code (${passState.code}) and click Apply.`
+        ].join('\n');
+        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `worksample-lab-pass-${passState.code}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      });
+    }
 
     const signoutBtn = document.getElementById('wl-signout-pass');
     if (signoutBtn) {
@@ -385,6 +493,7 @@
         localStorage.removeItem(PASS_TOKEN_KEY);
         await refreshPassStatus();
         renderCloudBar();
+        syncPaywallVisibility();
         renderModal();
       });
     }
@@ -618,30 +727,81 @@
     }
   }
 
-  // Intercept locked module clicks in capture phase when Stripe commercial paywall is enabled
+  // Escape key closes open cloud modal
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalOpen) {
+      modalOpen = null;
+      renderModal();
+    }
+  });
+
+  // Expose public WLCloud API so core SPA router & pricing CTAs integrate cleanly
+  window.WLCloud = {
+    canStartModule(modId) {
+      if (!isModuleLocked(modId)) return true;
+      passModalNotice = 'You have 3 free puzzles included (Paper Folding, Concept Links, Idea Sprint). Unlock all 11 puzzles & the full 68-role Career Explorer with a one-time Lifetime Pass.';
+      modalOpen = 'pass';
+      renderModal();
+      return false;
+    },
+    openPassModal(notice = '') {
+      passModalNotice = notice;
+      modalOpen = 'pass';
+      renderModal();
+    },
+    startCheckout(tier = 'family', btn = null) {
+      return startStripeCheckout(tier, btn);
+    },
+    getStatus() {
+      return {
+        mode: apiInfo.mode,
+        stripeEnabled: !!apiInfo.stripeEnabled,
+        stripeMode: apiInfo.stripeMode || 'off',
+        active: !!passState.active,
+        tier: passState.tier || null,
+        code: passState.code || null,
+        freeModules: apiInfo.freeModules || ['sv', 'id', 'ir']
+      };
+    }
+  };
+
+  // Global click delegation for locked puzzles & purchase entry points anywhere on the site
   document.addEventListener('click', e => {
+    const buyDirect = e.target.closest('[data-wl-buy-direct]');
+    if (buyDirect) {
+      e.preventDefault();
+      startStripeCheckout(buyDirect.getAttribute('data-wl-buy-direct'), buyDirect);
+      return;
+    }
+    const openPass = e.target.closest('[data-wl-open-pass]');
+    if (openPass) {
+      e.preventDefault();
+      passModalNotice = openPass.getAttribute('data-wl-notice') || '';
+      modalOpen = 'pass';
+      renderModal();
+      return;
+    }
     const btn = e.target.closest('[data-start-mod],[data-jump-mod]');
     if (!btn) return;
     const modId = btn.getAttribute('data-start-mod') || btn.getAttribute('data-jump-mod');
     if (isModuleLocked(modId)) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      passModalNotice = 'You have 3 free puzzles (Paper Folding, Concept Links, Idea Sprint). Unlock all 11 puzzles + career & salary matcher with a one-time Lifetime Pass!';
-      modalOpen = 'pass';
-      renderModal();
+      window.WLCloud.canStartModule(modId);
     }
   }, true);
 
-  // Observe DOM updates from the core SPA to hydrate header cloud controls, decorate locked buttons & push anonymized norms
+  // Observe DOM updates from the core SPA to hydrate header cloud controls, sync upsell banners, decorate locked buttons & push anonymized norms
   const obs = new MutationObserver(() => {
     renderCloudBar();
     decorateLockedButtons();
+    syncPaywallVisibility();
     submitNewNormsAnonymously();
   });
   const appEl = document.getElementById('app');
   if (appEl) obs.observe(appEl, { childList: true, subtree: true });
 
-  // Bootstrap cloud capabilities + URL deep-links (?session_id=, ?family=, ?module=)
+  // Bootstrap cloud capabilities + URL deep-links (?session_id=, ?checkout=cancelled, ?buy=, ?family=, ?module=)
   (async function initCloud() {
     const params = new URLSearchParams(window.location.search);
 
@@ -654,25 +814,54 @@
       return; // Pure static offline mode — zero overhead!
     }
 
-    // Handle post-Stripe Checkout return (?session_id=cs_...)
+    // Handle post-Stripe Checkout return (?session_id=cs_...) with automatic short retry
     const sid = params.get('session_id');
     if (sid && sid.startsWith('cs_')) {
-      try {
-        const cRes = await fetch(`/api/pass/claim?session_id=${encodeURIComponent(sid)}`);
-        const cj = await cRes.json();
-        if (cj.ok && cj.pass?.code) {
-          localStorage.setItem(PASS_TOKEN_KEY, cj.pass.code);
-          passModalNotice = `Payment confirmed! Your permanent Lifetime Pass code is ${cj.pass.code} — save it anywhere to unlock on other devices.`;
-          modalOpen = 'pass';
-          window.history.replaceState({}, '', '/');
-        }
-      } catch (_) {}
+      let claimed = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const cRes = await fetch(`/api/pass/claim?session_id=${encodeURIComponent(sid)}`);
+          const cj = await cRes.json().catch(() => ({}));
+          if (cj.ok && cj.pass?.code) {
+            claimed = cj.pass;
+            break;
+          }
+        } catch (_) {}
+        if (attempt < 2) await new Promise(r => setTimeout(r, 700));
+      }
+      if (claimed?.code) {
+        localStorage.setItem(PASS_TOKEN_KEY, claimed.code);
+        passModalNotice = `Payment confirmed! All 11 puzzles & the 68-role Career Explorer are now unlocked. Save your permanent Pass Code (${claimed.code}) below so you can use it on any other device.`;
+        modalOpen = 'pass';
+        window.history.replaceState({}, '', '/');
+      } else {
+        passModalNotice = 'Your payment is being finalized by Stripe. Refresh in a few seconds, or reach out on our Contact page with your Stripe receipt email.';
+        modalOpen = 'pass';
+      }
+    }
+
+    if (params.get('checkout') === 'cancelled') {
+      passModalNotice = 'Checkout was canceled — your scores are safely saved locally, and your first 3 puzzles remain free anytime.';
+      modalOpen = 'pass';
+      window.history.replaceState({}, '', '/');
     }
 
     await refreshPassStatus();
     renderCloudBar();
     decorateLockedButtons();
+    syncPaywallVisibility();
     if (modalOpen) renderModal();
+
+    // Handle direct purchase deep-link (?buy=1 | ?buy=solo | ?buy=family | ?buy=coach)
+    const buyParam = params.get('buy');
+    if (buyParam && !modalOpen) {
+      window.history.replaceState({}, '', '/');
+      if (['solo', 'family', 'coach'].includes(buyParam) && apiInfo.stripeEnabled && !passState.active) {
+        passModalNotice = `Ready to unlock the ${buyParam.toUpperCase()} Lifetime Pass — click below to continue to secure Stripe Checkout.`;
+      }
+      modalOpen = 'pass';
+      renderModal();
+    }
 
     // Handle QR Family Room deep-link (?family=CODE)
     const famCode = params.get('family');

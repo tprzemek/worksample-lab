@@ -925,6 +925,7 @@ function renderFooterLinks() {
       </div>
       <div class="pt-3 border-t border-[#ECE5D8] dark:border-[#2D2823] flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="/pricing" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Pricing</a>
           <a href="/about" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">About Us</a>
           <a href="/contact" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Contact &amp; Support</a>
           <a href="/about#methodology" class="hover:underline">Methodology</a>
@@ -1081,7 +1082,8 @@ export function renderSeoPageHtml(page, baseUrl) {
         <span>Worksample Lab</span>
       </a>
       <div class="flex items-center gap-2">
-        <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">All Guides</a>
+        <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/pricing" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
         <a href="${page.ctaHref}" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
         <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
@@ -1103,7 +1105,7 @@ export function renderSeoPageHtml(page, baseUrl) {
         ${page.byline ? `<div class="text-xs font-medium text-[#625A52] dark:text-[#ACA397]">${page.byline}</div>` : ''}
         <div class="pt-1 flex flex-wrap items-center gap-3">
           <a href="${page.ctaHref}" class="inline-block px-5 py-3 rounded-full bg-[#D4623B] text-white text-sm font-semibold hover:opacity-90 shadow-sm">${page.ctaLabel}</a>
-          <a href="/" class="inline-block px-4 py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-semibold hover:opacity-90">Explore Live Sample Report</a>
+          <a href="/pricing" class="inline-block px-4 py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-semibold hover:opacity-90">See Pricing ($29 / $49)</a>
         </div>
       </div>
 
@@ -1133,7 +1135,10 @@ export function renderSeoPageHtml(page, baseUrl) {
           <h2 class="font-display text-2xl font-semibold">Find work that fits how your mind actually works.</h2>
           <p class="text-xs text-[#C7DBD2] mt-1">10 short timed puzzles (~15 min), 68 whole-spectrum careers, zero signup. Solo Lifetime $29 &middot; Family Pack (up to 6) $49.</p>
         </div>
-        <a href="${page.ctaHref}" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold shrink-0 hover:bg-white">${page.ctaLabel}</a>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="${page.ctaHref}" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold hover:bg-white">${page.ctaLabel}</a>
+          <a href="/pricing" class="px-4 py-2.5 rounded-full bg-white/15 text-[#FAF6EF] text-xs font-semibold hover:bg-white/25">Unlock Pass</a>
+        </div>
       </section>
     </main>
 
@@ -1217,6 +1222,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
         <span>Worksample Lab</span>
       </a>
       <div class="flex items-center gap-2">
+        <a href="/pricing" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
         <a href="/?from=guides-hub" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
         <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
@@ -1264,7 +1270,10 @@ export function renderGuidesHubHtml(pages, baseUrl) {
           <h2 class="font-display text-2xl font-semibold">Ready to map all 10 cognitive channels?</h2>
           <p class="text-xs text-[#C7DBD2] mt-1">Try 3 timed puzzles free (~6 min, zero signup), or unlock all 11 puzzles + 68 whole-spectrum careers for $29 Solo / $49 Family.</p>
         </div>
-        <a href="/?from=guides-bottom" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold shrink-0 hover:bg-white">Start Puzzle 1 Free &rarr;</a>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="/?from=guides-bottom" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold hover:bg-white">Start Puzzle 1 Free &rarr;</a>
+          <a href="/pricing" class="px-4 py-2.5 rounded-full bg-white/15 text-[#FAF6EF] text-xs font-semibold hover:bg-white/25">See Pricing</a>
+        </div>
       </section>
     </main>
 
@@ -1321,8 +1330,9 @@ export function renderAboutPageHtml(baseUrl) {
         <span>Worksample Lab</span>
       </a>
       <div class="flex items-center gap-2">
-        <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
-        <a href="/contact" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Contact</a>
+        <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/pricing" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
+        <a href="/contact" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Contact</a>
         <a href="/?from=about" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
         <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
@@ -1441,8 +1451,9 @@ export function renderContactPageHtml(baseUrl) {
         <span>Worksample Lab</span>
       </a>
       <div class="flex items-center gap-2">
-        <a href="/about" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">About</a>
-        <a href="/guides" class="px-3 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/about" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">About</a>
+        <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/pricing" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
         <a href="/?from=contact" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Start Free Puzzle &rarr;</a>
         <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
@@ -1574,3 +1585,304 @@ export function renderContactPageHtml(baseUrl) {
 </body>
 </html>`;
 }
+
+export function renderPricingPageHtml(baseUrl) {
+  const canonical = `${baseUrl}/pricing`;
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: 'Worksample Lab Cognitive Aptitude Battery',
+        description: '11 timed cognitive worksample puzzles, 68-role whole-spectrum Career & U.S. Salary Explorer, multi-profile family comparison, and QR Family Sync. One-time payment, no subscriptions.',
+        brand: { '@type': 'Brand', name: 'Worksample Lab' },
+        offers: [
+          { '@type': 'Offer', name: 'Free Starter (3 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/` },
+          { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
+          { '@type': 'Offer', name: 'Family / Partner Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
+          { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical }
+        ]
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Is Worksample Lab a subscription or a one-time payment?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Strictly a one-time payment. Pay once via Stripe (Apple Pay, Google Pay, Link, or Card) and receive a permanent pass code (WL-XXXX-XXXX) with zero recurring charges.' }
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I try Worksample Lab before paying?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes. Your first 3 timed cognitive puzzles (3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis), your live 2x2 Archetype, and full interactive Sample Reports are completely free with no account required.' }
+          },
+          {
+            '@type': 'Question',
+            name: 'Can my family take the puzzles on separate phones?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes. The $49 Family Pack covers up to 6 people and includes QR Family Sync Rooms so everyone can test on their own phone or laptop and merge live into a side-by-side comparison.' }
+          },
+          {
+            '@type': 'Question',
+            name: 'What is your return policy?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Because we let you play 3 real timed puzzles and explore full sample reports free before purchasing, paid passes unlock full digital access immediately and all sales are final.' }
+          }
+        ]
+      }
+    ]
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — One-Time Lifetime Passes ($29 Solo / $49 Family) | Worksample Lab</title>
+  <meta name="description" content="Try 3 timed cognitive puzzles free with zero signup. Unlock all 11 worksamples and the 68-role Career & Salary Explorer once: $29 Solo, $49 Family (up to 6), or $149 Coach (15 seats). No subscriptions." />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:title" content="Worksample Lab Pricing — One-Time Lifetime Passes (No Subscriptions)" />
+  <meta property="og:description" content="Play 3 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family." />
+  <meta property="og:url" content="${canonical}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ${THEME_HEAD_SCRIPTS}
+  <style>${SHARED_PROSE_CSS}</style>
+  <script type="application/ld+json">${schema}</script>
+</head>
+<body class="bg-[#FAF6EF] text-[#1E1B18] dark:bg-[#141210] dark:text-[#F6F1E8] antialiased">
+  <div class="max-w-4xl mx-auto px-5 py-8 space-y-10">
+    <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        ${BRAND_SVG}
+        <span>Worksample Lab</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
+        <a href="/?from=pricing-hdr" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Try 3 Puzzles Free &rarr;</a>
+        <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
+      </div>
+    </header>
+
+    <main class="space-y-10">
+      <div class="space-y-3 max-w-2xl">
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Simple One-Time Pricing &middot; Zero Subscriptions</div>
+        <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Try 3 Puzzles Free. Pay Once If It Clicks.</h1>
+        <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">No monthly renewals, no hidden upsells, and no account required. Play 3 real timed worksamples free first, then unlock the full 11-puzzle battery and 68-role Career &amp; Salary Explorer permanently.</p>
+      </div>
+
+      <div id="pricing-notice" class="hidden rounded-2xl px-4 py-3 text-xs bg-[#FBECE6] dark:bg-[#D4623B]/20 text-[#9B2C2C] dark:text-[#FCA5A5] border border-[#D4623B]/30"></div>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-3xl p-6 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] flex flex-col justify-between gap-5 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#625A52] dark:text-[#ACA397]">Solo Lifetime</span>
+              <span class="font-mono text-3xl font-bold">$29</span>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-semibold">Solo Lifetime Pass</h2>
+              <p class="text-xs text-[#625A52] dark:text-[#ACA397] mt-0.5">One-time payment &middot; Up to 2 saved profiles</p>
+            </div>
+            <ul class="text-xs text-[#4A433C] dark:text-[#DED5C8] space-y-2 pt-2 border-t border-[#ECE5D8] dark:border-[#2D2823]">
+              <li>&#10003; All 11 timed puzzles unlocked forever (10 core + audio bonus)</li>
+              <li>&#10003; Full 68-role Career &amp; U.S. Salary Explorer</li>
+              <li>&#10003; Entry Path filters (Degree, Skill/Portfolio, Hands-On/Trade)</li>
+              <li>&#10003; Printable PDF dossier + 1-click copyable summary</li>
+              <li>&#10003; Permanent pass code works across your devices</li>
+            </ul>
+          </div>
+          <button type="button" data-pricing-buy="solo" class="w-full py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-bold hover:border-[#D4623B] transition-colors">
+            Unlock Solo — $29 &rarr;
+          </button>
+        </div>
+
+        <div class="rounded-3xl p-6 bg-white dark:bg-[#221F1B] border-2 border-[#D4623B] flex flex-col justify-between gap-5 shadow-md">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#D4623B] text-white">Most Popular</span>
+              <span class="font-mono text-3xl font-bold">$49</span>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-semibold">Family / Partner Pack</h2>
+              <p class="text-xs text-[#625A52] dark:text-[#ACA397] mt-0.5">One-time payment &middot; Up to 6 household members</p>
+            </div>
+            <ul class="text-xs text-[#4A433C] dark:text-[#DED5C8] space-y-2 pt-2 border-t border-[#ECE5D8] dark:border-[#2D2823]">
+              <li>&#10003; Everything in Solo for up to 6 people (parents, teens 14+, partners)</li>
+              <li>&#10003; <strong>QR Family Sync Room</strong> — take puzzles on separate phones &amp; merge live</li>
+              <li>&#10003; Overlaid Family Radar &amp; 2&times;2 Archetype Matrix</li>
+              <li>&#10003; Automatic family complementarity &amp; team-dynamics insights</li>
+              <li>&#10003; One permanent pass code unlocks every family device</li>
+            </ul>
+          </div>
+          <button type="button" data-pricing-buy="family" class="w-full py-3 rounded-full bg-[#D4623B] text-white text-xs font-bold hover:opacity-90 shadow-sm transition-opacity">
+            Unlock Family (Up to 6) — $49 &rarr;
+          </button>
+        </div>
+
+        <div class="rounded-3xl p-6 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] flex flex-col justify-between gap-5 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#625A52] dark:text-[#ACA397]">Coaches &amp; Schools</span>
+              <span class="font-mono text-3xl font-bold">$149</span>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-semibold">Coach / Counselor Pack</h2>
+              <p class="text-xs text-[#625A52] dark:text-[#ACA397] mt-0.5">One-time payment &middot; 15 client seats</p>
+            </div>
+            <ul class="text-xs text-[#4A433C] dark:text-[#DED5C8] space-y-2 pt-2 border-t border-[#ECE5D8] dark:border-[#2D2823]">
+              <li>&#10003; Up to 15 client profiles &amp; QR sync sessions</li>
+              <li>&#10003; Clean printable PDF &amp; copyable debrief reports</li>
+              <li>&#10003; Full 68-role whole-spectrum Career &amp; Salary Explorer</li>
+              <li>&#10003; Automatic Stripe invoice emailed for expense records</li>
+              <li>&#10003; Zero annual certification fees or subscriptions</li>
+            </ul>
+          </div>
+          <button type="button" data-pricing-buy="coach" class="w-full py-3 rounded-full bg-[#EFE8DC] dark:bg-[#2B2722] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-bold hover:border-[#D4623B] transition-colors">
+            Unlock Coach (15 Seats) — $149 &rarr;
+          </button>
+        </div>
+      </section>
+
+      <section class="rounded-2xl p-5 bg-[#E5EFEA] dark:bg-[#1B2E27] border border-[#1B4338]/20 dark:border-[#59B394]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Free Starter &middot; $0 Forever</div>
+          <div class="font-display text-lg font-semibold">Not ready to buy yet? Play 3 real puzzles free right now.</div>
+          <p class="text-xs text-[#2C2723] dark:text-[#DED5C8]">Includes 3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis, your live 2&times;2 Archetype, and full Sample Reports — zero signup.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="/?from=pricing-free" class="px-5 py-2.5 rounded-full bg-[#1B4338] text-[#FAF6EF] text-xs font-bold hover:opacity-90">Start Free Puzzles &rarr;</a>
+          <a href="/?buy=1" class="px-4 py-2.5 rounded-full bg-white/80 dark:bg-[#221F1B] text-[#1E1B18] dark:text-[#F6F1E8] border border-[#E5DDD0] dark:border-[#35302A] text-xs font-semibold hover:border-[#D4623B]">Redeem Pass Code</a>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-display text-2xl font-semibold">Compare What’s Included</h2>
+        <div class="overflow-x-auto rounded-2xl border border-[#E5DDD0] dark:border-[#35302A] bg-white dark:bg-[#221F1B]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[#E5DDD0] dark:border-[#35302A] bg-[#F3ECE0] dark:bg-[#1D1A17]">
+                <th class="py-3 px-4 font-semibold">Feature</th>
+                <th class="py-3 px-3 font-semibold text-center">Free ($0)</th>
+                <th class="py-3 px-3 font-semibold text-center">Solo ($29)</th>
+                <th class="py-3 px-3 font-semibold text-center text-[#D4623B]">Family ($49)</th>
+                <th class="py-3 px-3 font-semibold text-center">Coach ($149)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ECE5D8] dark:divide-[#2D2823]">
+              <tr>
+                <td class="py-3 px-4 font-medium">Timed Cognitive Puzzles</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">3 core</td>
+                <td class="py-3 px-3 text-center font-semibold">All 11</td>
+                <td class="py-3 px-3 text-center font-semibold">All 11</td>
+                <td class="py-3 px-3 text-center font-semibold">All 11</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">Saved Profiles / Seats</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">1</td>
+                <td class="py-3 px-3 text-center">Up to 2</td>
+                <td class="py-3 px-3 text-center font-semibold">Up to 6</td>
+                <td class="py-3 px-3 text-center font-semibold">Up to 15</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">68-Role Career &amp; U.S. Salary Explorer</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">Sample</td>
+                <td class="py-3 px-3 text-center font-semibold">Full</td>
+                <td class="py-3 px-3 text-center font-semibold">Full</td>
+                <td class="py-3 px-3 text-center font-semibold">Full</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">QR Family Sync &amp; Overlaid Radar</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">&mdash;</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">Basic</td>
+                <td class="py-3 px-3 text-center font-semibold">Included</td>
+                <td class="py-3 px-3 text-center font-semibold">Included</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">Printable PDF Dossier &amp; Summary</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">&mdash;</td>
+                <td class="py-3 px-3 text-center font-semibold">Included</td>
+                <td class="py-3 px-3 text-center font-semibold">Included</td>
+                <td class="py-3 px-3 text-center font-semibold">Included</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">Billing Type</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">Free</td>
+                <td class="py-3 px-3 text-center">One-time</td>
+                <td class="py-3 px-3 text-center font-semibold">One-time</td>
+                <td class="py-3 px-3 text-center">One-time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-4 pt-4 border-t border-[#E5DDD0] dark:border-[#35302A]">
+        <h2 class="font-display text-2xl font-semibold">Pricing Questions</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h3 class="text-sm font-semibold">How does unlocking work right after I pay?</h3>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Stripe immediately returns you to Worksample Lab with your permanent <code>WL-XXXX-XXXX</code> pass code unlocked and ready to copy or download. You also receive an automatic Stripe email receipt.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h3 class="text-sm font-semibold">Can I use my pass on multiple devices?</h3>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Yes. Paste your <code>WL-XXXX-XXXX</code> pass code into any phone, tablet, or laptop in your household to unlock all 11 puzzles instantly.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h3 class="text-sm font-semibold">What payment methods are accepted?</h3>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">All major credit/debit cards, Apple Pay, Google Pay, and Stripe Link — plus promotion codes right inside checkout.</p>
+          </div>
+          <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
+            <h3 class="text-sm font-semibold">What is your return policy?</h3>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">You can play 3 full timed puzzles and explore live sample reports free before buying. Paid passes unlock full digital access immediately, so all purchases are final and non-refundable.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    ${renderFooterLinks()}
+  </div>
+  ${THEME_TOGGLE_SCRIPT}
+  <script>
+    (function(){
+      var notice = document.getElementById("pricing-notice");
+      function showNotice(msg){
+        if (!notice) return;
+        notice.textContent = msg;
+        notice.classList.remove("hidden");
+      }
+      document.querySelectorAll("[data-pricing-buy]").forEach(function(btn){
+        btn.addEventListener("click", async function(){
+          var tier = btn.getAttribute("data-pricing-buy");
+          var orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Opening Stripe Checkout...";
+          try {
+            var res = await fetch("/api/checkout", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ tier: tier })
+            });
+            var data = await res.json().catch(function(){ return {}; });
+            if (res.ok && data.url) {
+              window.location.href = data.url;
+              return;
+            }
+            if (res.status === 503) {
+              window.location.href = "/?buy=" + encodeURIComponent(tier);
+              return;
+            }
+            showNotice(data.error || "Could not open Stripe Checkout. Please try again.");
+          } catch (_) {
+            window.location.href = "/?buy=" + encodeURIComponent(tier);
+            return;
+          }
+          btn.disabled = false;
+          btn.textContent = orig;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>`;
+}
+
