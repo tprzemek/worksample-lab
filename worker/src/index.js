@@ -57,6 +57,10 @@ const PASS_TIERS = {
 
 const FREE_MODULES = ['sv', 'id', 'ir'];
 const SEO_SLUGS = [
+  'guides',
+  'best-career-aptitude-tests',
+  'career-aptitude-test-for-adults',
+  'what-career-fits-my-brain',
   'johnson-oconnor-alternative',
   'youscience-alternative',
   'highlands-ability-battery-alternative',

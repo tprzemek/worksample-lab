@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CAREERS_CATALOG } from './src/careers-catalog.js';
-import { SEO_PAGES, renderSeoPageHtml } from './src/seo-pages.mjs';
+import { SEO_PAGES, renderSeoPageHtml, renderGuidesHubHtml } from './src/seo-pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE_URL = (process.env.PUBLIC_URL || 'https://worksample-lab.tprapps.workers.dev').replace(/\/+$/, '');
@@ -67,10 +67,11 @@ if (fs.existsSync(srcImgDir)) {
   }
 }
 
-// 4. Generate all static SEO/GEO comparison & free micro-tool pages
+// 4. Generate all static SEO/GEO editorial guides, free micro-tool pages & /guides hub
 for (const page of SEO_PAGES) {
   const pageHtml = renderSeoPageHtml(page, BASE_URL);
   fs.writeFileSync(path.join(outDir, `${page.slug}.html`), pageHtml, 'utf8');
 }
+fs.writeFileSync(path.join(outDir, 'guides.html'), renderGuidesHubHtml(SEO_PAGES, BASE_URL), 'utf8');
 
-console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length} SEO/GEO landing pages.`);
+console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length + 1} SEO/GEO editorial pages.`);

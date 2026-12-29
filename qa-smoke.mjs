@@ -26,8 +26,12 @@ for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
 }
 console.log('   ✓ All bundled inline scripts passed JS syntax check');
 
-// Verify all 8 SEO pages exist
+// Verify all 12 SEO/GEO pages exist and contain zero O*NET/USDOL strings
 const seoFiles = [
+  'guides.html',
+  'best-career-aptitude-tests.html',
+  'career-aptitude-test-for-adults.html',
+  'what-career-fits-my-brain.html',
   'johnson-oconnor-alternative.html',
   'youscience-alternative.html',
   'highlands-ability-battery-alternative.html',
@@ -38,9 +42,12 @@ const seoFiles = [
   'free-number-series-test.html'
 ];
 for (const f of seoFiles) {
-  assert.ok(fs.existsSync(path.join(pubDir, f)), `Missing SEO page ${f}`);
+  const fp = path.join(pubDir, f);
+  assert.ok(fs.existsSync(fp), `Missing SEO page ${f}`);
+  const content = fs.readFileSync(fp, 'utf8');
+  assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
 }
-console.log(`   ✓ All ${seoFiles.length} static SEO/GEO pages generated`);
+console.log(`   ✓ All ${seoFiles.length} static SEO/GEO editorial pages generated & clean`);
 
 // Verify all 4 inclusive Archetype illustrations exist
 const imgFiles = [
