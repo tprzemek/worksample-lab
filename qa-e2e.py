@@ -177,24 +177,44 @@ def main():
             print("   ✓ Flow 4: Family profile rename, add member & Family Compare Demo OK")
 
             # ------------------------------------------------------------------
-            # FLOW 5: Stripe Paywall Enforcement (Cards + Guided Bypass Protection)
+            # FLOW 5: Step-by-Step 2-Free Progression + Paywall + Career #2-68 Lock
             # ------------------------------------------------------------------
-            # Header should show Unlock · $29 since STRIPE_SECRET_KEY is enabled
+            # Header should show Unlock · $29 since paywall is enabled
             assert "Unlock" in page.locator("#wl-open-pass").inner_text()
 
-            # Clicking locked puzzle #4 (ar) must open Pass Modal, NOT start puzzle
-            page.click("[data-start-mod='ar']")
+            # Step 5a: Puzzle #1 (sv) must start FREE via guided CTA
+            page.click("#btn-guided")
+            page.wait_for_selector("#btn-begin-test")
+            page.click("#btn-back-bench")
+            page.wait_for_selector("[data-start-mod='id']")
+
+            # Step 5b: Seed #1 (sv) done -> guided CTA MUST launch #2 (id) FREE (no paywall!)
+            page.evaluate("""() => {
+              const raw = JSON.parse(localStorage.getItem('worksample_lab_profiles_v1'));
+              const active = raw.profiles.find(p => p.id === raw.activeProfileId) || raw.profiles[0];
+              active.scores = { sv: { score: 86, completedAt: Date.now() } };
+              localStorage.setItem('worksample_lab_profiles_v1', JSON.stringify(raw));
+            }""")
+            page.reload(wait_until="load")
+            page.wait_for_selector("#wl-open-pass")
+            page.click("#btn-guided")
+            page.wait_for_selector("#btn-begin-test")
+            page.click("#btn-back-bench")
+            page.wait_for_selector("[data-start-mod='ir']")
+
+            # Step 5c: Clicking locked puzzle #3 (ir) must open Pass Modal, NOT start puzzle
+            page.click("[data-start-mod='ir']")
             page.wait_for_selector("text=Unlock All 11 Puzzles")
-            assert page.locator("#btn-begin-test").count() == 0, "Locked puzzle #4 must NOT start without a pass!"
+            assert page.locator("#btn-begin-test").count() == 0, "Locked puzzle #3 must NOT start without a pass!"
             page.click("#wl-close-modal")
 
-            # Seed 3 free puzzles done (sv, ir, id) -> guided Next/Play in Order must ALSO hit paywall on #4 (ar)!
+            # Step 5d: Seed both free puzzles done (sv, id) -> guided CTA hits paywall on #3 (ir)
+            # AND Personal Report shows Live Archetype + #1 Match while blurring Careers #2-#68!
             page.evaluate("""() => {
               const raw = JSON.parse(localStorage.getItem('worksample_lab_profiles_v1'));
               const active = raw.profiles.find(p => p.id === raw.activeProfileId) || raw.profiles[0];
               active.scores = {
                 sv: { score: 86, completedAt: Date.now() },
-                ir: { score: 82, completedAt: Date.now() },
                 id: { score: 78, completedAt: Date.now() }
               };
               localStorage.setItem('worksample_lab_profiles_v1', JSON.stringify(raw));
@@ -203,9 +223,20 @@ def main():
             page.wait_for_selector("#wl-open-pass")
             page.click("#btn-guided")
             page.wait_for_selector("text=Unlock All 11 Puzzles")
-            assert page.locator("#btn-begin-test").count() == 0, "Guided Next button bypassed Stripe paywall!"
+            assert page.locator("#btn-begin-test").count() == 0, "Guided Next button bypassed Stripe paywall on #3!"
             page.click("#wl-close-modal")
-            print("   ✓ Flow 5: Stripe paywall enforces locked cards AND guided Next/Continue button OK")
+
+            # Open Personal Report while unpaid -> verify #1 Match visible, Careers #2-#68 blurred & locked!
+            page.click("button[data-nav='profile']")
+            page.wait_for_selector("[data-wl-career-lock]")
+            assert page.locator("#career-explorer-results").count() == 0, "Unpaid personal report leaked full 68-role explorer!"
+            assert page.locator("text=#1 Career Match").is_visible(), "#1 Career Match teaser should be visible free"
+            page.click("#btn-print-report")
+            page.wait_for_selector("text=Unlock All 11 Puzzles")
+            page.click("#wl-close-modal")
+            page.click("button[data-nav='home']")
+            page.wait_for_selector("#pricing")
+            print("   ✓ Flow 5: Step-by-step 2-free progression (#1 sv -> #2 id -> #3 ir lock) & Careers #2-#68 lock OK")
 
             # ------------------------------------------------------------------
             # FLOW 6: Direct Stripe Checkout + Post-Checkout Claim + Hide Upsells
@@ -230,7 +261,7 @@ def main():
             # ------------------------------------------------------------------
             # FLOW 7: ALL 11 Puzzle Runners Launch Cleanly (Intro + Begin Play)
             # ------------------------------------------------------------------
-            all_mods = ["sv", "ir", "id", "ar", "gr", "ns", "sil", "md", "fo", "wa", "aud"]
+            all_mods = ["sv", "id", "ir", "ar", "gr", "ns", "sil", "md", "fo", "wa", "aud"]
             for mod_id in all_mods:
                 page.click(f"[data-start-mod='{mod_id}']")
                 page.wait_for_selector("#btn-begin-test")
@@ -245,17 +276,18 @@ def main():
             print("   ✓ Flow 7: All 11 puzzle runners (intro + active timer/play screen) launched with 0 errors")
 
             # ------------------------------------------------------------------
-            # FLOW 8: Personal Report + Pick Avatar Switcher + Copy Summary
+            # FLOW 8: Personal Report Unlocked + Pick Avatar Switcher + 68-Role Explorer
             # ------------------------------------------------------------------
             page.click("button[data-nav='profile']")
-            page.wait_for_selector("text=Explore All 68 Career")
+            page.wait_for_selector("#career-explorer-results")
+            assert page.locator("[data-wl-career-lock]").count() == 0, "Paid report must NOT show career lock overlay!"
             assert_all_images_loaded(page, "Personal Report")
             page.locator("[data-toggle-avatar-picker]").first.click()
             page.wait_for_selector("[data-pick-avatar]")
             page.locator("[data-pick-avatar]").nth(1).click()
             page.wait_for_timeout(120)
             assert_all_images_loaded(page, "Personal Report after Pick Avatar")
-            print("   ✓ Flow 8: Personal Report, Pick Avatar switcher & 68-role explorer OK")
+            print("   ✓ Flow 8: Personal Report unlocked (all 68 careers + Pick Avatar) OK")
 
             # ------------------------------------------------------------------
             # FLOW 9: QR Family Sync Room (Verify real non-zero SVG dimensions!)

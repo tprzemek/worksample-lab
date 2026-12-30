@@ -44,7 +44,7 @@ const ldJson = JSON.stringify({
   isAccessibleForFree: true,
   description: 'Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
   offers: [
-    { '@type': 'Offer', name: 'Free Starter (3 Worksamples + 2x2 Archetype)', price: '0', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Free Starter (2 Worksamples + 2x2 Archetype)', price: '0', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Family Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD' }

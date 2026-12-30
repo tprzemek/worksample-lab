@@ -43,7 +43,7 @@ npx wrangler secret put STRIPE_SECRET_KEY
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 ```
 
-> **Note:** Until `STRIPE_SECRET_KEY` is set, all 11 puzzles remain open for testing. The instant you set `STRIPE_SECRET_KEY`, puzzles #1–#3 stay free (`Paper Folding`, `Idea Sprint`, `Diagnostic Synthesis`) and puzzles #4–#11 automatically activate the Stripe paywall across the entire site (cards, guided `Next Puzzle` button, Report banner, Homepage pricing, and `/pricing`).
+> **Note:** `PAYWALL_ENABLED = "true"` is already active in `wrangler.toml`, so new users see the real 2-free-puzzle experience (`Paper Folding` + `Idea Sprint` → live 2×2 Archetype + #1 career preview) with puzzles #3–#11 and Careers #2–#68 gated behind a one-time Lifetime Pass. The instant you set `STRIPE_SECRET_KEY`, the live Stripe Checkout buttons activate automatically across the entire site.
 
 ---
 

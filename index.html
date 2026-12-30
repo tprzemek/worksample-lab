@@ -229,7 +229,7 @@
       #app { max-width: 100% !important; padding: 0 !important; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Worksample Lab","url":"https://worksample-lab.tprapps.workers.dev/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"description":"Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.","offers":[{"@type":"Offer","name":"Free Starter (3 Worksamples + 2x2 Archetype)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Solo Lifetime Pass","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Family Lifetime Pack (Up to 6)","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Coach / Counselor Pack (15 Seats)","price":"149","priceCurrency":"USD"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Worksample Lab","url":"https://worksample-lab.tprapps.workers.dev/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"description":"Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.","offers":[{"@type":"Offer","name":"Free Starter (2 Worksamples + 2x2 Archetype)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Solo Lifetime Pass","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Family Lifetime Pack (Up to 6)","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Coach / Counselor Pack (15 Seats)","price":"149","priceCurrency":"USD"}]}</script>
 </head>
 <body class="antialiased min-h-screen">
   <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6"></div>
@@ -255,18 +255,6 @@
         whatItMeasures: 'The natural ability to visualize three-dimensional structure and spatial transformations from two-dimensional cues. High scores align with engineering, architecture, surgery, and physical design; lower scores indicate an Abstract/Non-Spatial orientation well-suited to law, business, writing, economics, and human-centered fields.'
       },
       {
-        id: 'ir',
-        code: 'SYN',
-        name: 'Diagnostic Synthesis',
-        worksample: 'Concept Grouping',
-        cluster: 'Reasoning',
-        durationLabel: '~2 min',
-        lowPole: 'Deliberate / Empirical',
-        highPole: 'Rapid Pattern Synthesis',
-        shortDesc: 'Spot the unifying principle linking 3 of 6 concepts under time pressure.',
-        whatItMeasures: 'Inductive reasoning speed — how quickly you sense a unifying thread running through disparate facts. Crucial in troubleshooting, medical diagnosis, consulting, investigative work, and fast strategic synthesis.'
-      },
-      {
         id: 'id',
         code: 'FLW',
         name: 'Idea Fluency',
@@ -277,6 +265,18 @@
         highPole: 'High Idea Flow',
         shortDesc: 'Generate a continuous stream of ideas on an open prompt.',
         whatItMeasures: 'Measures divergent thinking fluency — raw rate of idea flow rather than self-censorship. High Idea Fluency thrives in creative direction, entrepreneurship, writing, and teaching; lower Idea Fluency (Convergent Focus) is an asset in precision engineering, auditing, aviation, and surgery where tangential ideas can distract.'
+      },
+      {
+        id: 'ir',
+        code: 'SYN',
+        name: 'Diagnostic Synthesis',
+        worksample: 'Concept Grouping',
+        cluster: 'Reasoning',
+        durationLabel: '~2 min',
+        lowPole: 'Deliberate / Empirical',
+        highPole: 'Rapid Pattern Synthesis',
+        shortDesc: 'Spot the unifying principle linking 3 of 6 concepts under time pressure.',
+        whatItMeasures: 'Inductive reasoning speed — how quickly you sense a unifying thread running through disparate facts. Crucial in troubleshooting, medical diagnosis, consulting, investigative work, and fast strategic synthesis.'
       },
       {
         id: 'ar',
@@ -377,7 +377,7 @@
       }
     ];
 
-    const CORE_IDS = ['sv', 'ir', 'ar', 'id', 'gr', 'ns', 'sil', 'md', 'fo', 'wa'];
+    const CORE_IDS = MODULES.filter(m => !m.optional).map(m => m.id);
 
     // =========================================================================
     // 2. CAREER / DOMAIN PROFILES (MULTI-APTITUDE PATTERN MATCHING)
@@ -2592,8 +2592,8 @@
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
 
-      // Right-hand Archetype Preview Card: follows Light/Dark mode naturally and auto-switches to YOUR LIVE MAP once 3+ core puzzles are done!
-      const canShowSelf = doneCore >= 3;
+      // Right-hand Archetype Preview Card: follows Light/Dark mode naturally and auto-switches to YOUR LIVE MAP once 2+ core puzzles are done!
+      const canShowSelf = doneCore >= 2;
       const showingSelf = canShowSelf && (state.homeShowcaseTab === 'self' || state.homeShowcaseTab === 'auto');
       const sampleIdx = state.demoProfileIndex || 0;
       const showcaseProf = showingSelf ? prof : (DEMO_FAMILY_PROFILES[sampleIdx] || DEMO_FAMILY_PROFILES[0]);
@@ -2789,7 +2789,7 @@
                           ? `Next: ${nextVis.label} &rarr;`
                           : `Open Full Report &rarr;`}
                   </button>
-                  ${doneCore >= 3 && doneCore < CORE_IDS.length ? `
+                  ${doneCore >= 2 && doneCore < CORE_IDS.length ? `
                     <button id="btn-open-own-report" class="btn-forest px-5 py-3 rounded-full text-sm font-semibold">
                       Open Report
                     </button>
@@ -2940,7 +2940,7 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">Simple One-Time Pricing &middot; Zero Subscriptions</div>
-                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">Try 3 Puzzles Free. Unlock Everything Once.</h2>
+                <h2 class="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">Try 2 Puzzles Free. Unlock Everything Once.</h2>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-xs">
                 <button type="button" data-wl-open-pass class="font-semibold text-[var(--primary)] hover:underline">Have a pass code?</button>
@@ -3012,7 +3012,7 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
               <span>&#128274; Secure Stripe checkout &middot; Apple Pay, Google Pay, Link &amp; Cards &middot; Instant pass code</span>
-              <span>First 3 puzzles always free &middot; One-time payment, zero subscriptions</span>
+              <span>First 2 puzzles always free &middot; One-time payment, zero subscriptions</span>
             </div>
           </div>
 
@@ -3761,7 +3761,7 @@
               <button id="btn-to-bench" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">&larr; All Puzzles</button>
               <button id="btn-retake" class="btn-ghost px-3 py-2 rounded-lg text-xs">Retake ${vis.label}</button>
             </div>
-            ${nextCore && doneCore >= 3 ? `
+            ${nextCore && doneCore >= 2 ? `
               <button id="btn-go-profile" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">View Report So Far (${doneCore}/${CORE_IDS.length}) &rarr;</button>
             ` : ''}
           </div>
@@ -5999,6 +5999,35 @@
         </div>
       `;
 
+      const isReportLocked = !state.demoMode && typeof window.WLCloud !== 'undefined' && typeof window.WLCloud.isPaywallLocked === 'function' && window.WLCloud.isPaywallLocked();
+      const lockedCareerTeaserHtml = isReportLocked ? `
+        <div data-wl-career-lock class="relative rounded-3xl border border-[var(--border)] bg-[var(--card)] overflow-hidden p-4 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 select-none pointer-events-none opacity-65" style="filter: blur(5px);">
+            ${rankedCareers.slice(1, 5).map(renderCareerCardHtml).join('')}
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center p-4 sm:p-6" style="background: linear-gradient(180deg, color-mix(in srgb, var(--background) 35%, transparent) 0%, color-mix(in srgb, var(--background) 92%, transparent) 60%);">
+            <div class="card-surface rounded-3xl p-6 sm:p-7 max-w-lg w-full text-center space-y-3.5 shadow-xl border-2 border-[var(--primary)]">
+              <div class="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[var(--primary)] text-white">
+                &#128274; ${Math.max(0, rankedCareers.length - 1)} More Career &amp; Salary Matches Locked
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-semibold text-[var(--foreground)] leading-snug">
+                Unlock All ${rankedCareers.length} Career Matches &amp; Remaining ${Math.max(1, CORE_IDS.length - doneCore)} Puzzles
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                Get full fit scores across all 68 careers, U.S. pay &amp; growth filters, Entry-Path filters (Degree, Portfolio, Trade), and your printable PDF dossier — one-time payment, zero subscriptions.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button type="button" data-wl-buy-direct="solo" class="btn-secondary px-5 py-2.5 rounded-full text-xs font-bold">Unlock Solo — $29</button>
+                <button type="button" data-wl-buy-direct="family" class="btn-primary px-5 py-2.5 rounded-full text-xs font-bold shadow-sm">Unlock Family (6) — $49 &rarr;</button>
+              </div>
+              <div class="pt-1 text-xs">
+                <button type="button" data-wl-open-pass class="text-[var(--primary)] font-semibold hover:underline">Already have a pass code? Apply it &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
       app.innerHTML = `
         ${renderHeader()}
         <section class="animate-in space-y-7">
@@ -6017,7 +6046,7 @@
           ` : doneCore === 0 ? `
             <div class="card-surface rounded-3xl p-8 text-center space-y-3">
               <h1 class="font-display text-2xl font-semibold text-[var(--foreground)]">No puzzles completed yet</h1>
-              <p class="text-sm text-[var(--muted-foreground)] max-w-md mx-auto">Complete at least 3 short puzzles to unlock your personal archetype &amp; career dossier, or explore one of our 3 full sample dossiers.</p>
+              <p class="text-sm text-[var(--muted-foreground)] max-w-md mx-auto">Complete your 2 free puzzles (~3.5 min) to unlock your live 2&times;2 Archetype &amp; #1 career match, or explore one of our 3 full sample dossiers.</p>
               <div class="flex justify-center gap-2.5 pt-2">
                 <button id="btn-start-first" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold">Start Puzzle 1 &rarr;</button>
                 <button id="btn-load-demo" class="btn-secondary px-5 py-2.5 rounded-full text-sm font-semibold">Explore Sample Report</button>
@@ -6207,6 +6236,7 @@
                 <div id="career-results-summary" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
               </div>
 
+              ${isReportLocked ? lockedCareerTeaserHtml : `
               <div class="card-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
                   <div class="md:col-span-7 relative">
@@ -6264,6 +6294,7 @@
               </div>
 
               <div id="career-explorer-results" class="space-y-4"></div>
+              `}
             </div>
           ` : ''}
           ${renderLegalFooter()}
@@ -6436,7 +6467,15 @@
       if (loadDemo) loadDemo.addEventListener('click', () => { state.demoMode = true; renderProfile(); });
 
       const printBtn = document.getElementById('btn-print-report');
-      if (printBtn) printBtn.addEventListener('click', () => window.print());
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          if (isReportLocked && window.WLCloud && typeof window.WLCloud.openPassModal === 'function') {
+            window.WLCloud.openPassModal('Unlock a one-time Lifetime Pass to print or save your full 11-puzzle PDF dossier & all 68 Career Matches.');
+            return;
+          }
+          window.print();
+        });
+      }
 
       const finishRest = document.getElementById('btn-finish-rest');
       if (finishRest) finishRest.addEventListener('click', () => {
@@ -7033,6 +7072,10 @@
       if (state.view === 'compare') renderCompare();
     });
 
+    window.addEventListener('wl-cloud-ready', () => {
+      if (state.view === 'profile') renderProfile();
+    });
+
     render();
   })();
   </script>
@@ -7432,7 +7475,7 @@ if (typeof module !== 'undefined') module.exports = QR;
     paywallEnabled: false,
     vipEnabled: false,
     kvEnabled: false,
-    freeModules: ['sv', 'id', 'ir'],
+    freeModules: ['sv', 'id'],
     tiers: []
   };
 
@@ -7470,10 +7513,13 @@ if (typeof module !== 'undefined') module.exports = QR;
     return !!(apiInfo.paywallEnabled || apiInfo.stripeEnabled || freePreviewMode);
   }
 
+  function isPaywallLocked() {
+    return isPaywallActive() && !(passState.active && !freePreviewMode);
+  }
+
   function isModuleLocked(modId) {
-    if (!isPaywallActive()) return false;
-    if (passState.active && !freePreviewMode) return false;
-    return !(apiInfo.freeModules || ['sv', 'id', 'ir']).includes(modId);
+    if (!isPaywallLocked()) return false;
+    return !(apiInfo.freeModules || ['sv', 'id']).includes(modId);
   }
 
   async function refreshPassStatus() {
@@ -7720,7 +7766,7 @@ if (typeof module !== 'undefined') module.exports = QR;
             <div>
               <div class="text-[10px] font-mono uppercase tracking-widest text-[var(--primary)] font-semibold">One-Time Payment &middot; No Subscriptions</div>
               <h3 class="font-display text-xl font-semibold text-[var(--foreground)] mt-0.5">Unlock All 11 Puzzles &amp; 68-Role Career Explorer</h3>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Try your first 3 puzzles free forever. Pay once via Stripe (Cards, Apple Pay, Google Pay &amp; Link) for instant permanent access${apiInfo.managedAI ? ' + AI Career Counselor' : ''}.</p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Try your first 2 puzzles free forever (3D Paper Folding &amp; Idea Sprint). Pay once via Stripe (Cards, Apple Pay, Google Pay &amp; Link) for instant permanent access${apiInfo.managedAI ? ' + AI Career Counselor' : ''}.</p>
             </div>
             <button id="wl-close-modal" class="btn-ghost px-2.5 py-1 rounded-lg text-base leading-none">&times;</button>
           </div>
@@ -7730,7 +7776,7 @@ if (typeof module !== 'undefined') module.exports = QR;
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
             <span>🔒 Secured by Stripe &middot; Automatic email receipt &middot; Promo codes supported</span>
-            <span>Try 3 puzzles free first &middot; One-time payment, zero subscriptions</span>
+            <span>Try 2 puzzles free first &middot; One-time payment, zero subscriptions</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">
@@ -8168,9 +8214,12 @@ if (typeof module !== 'undefined') module.exports = QR;
 
   // Expose public WLCloud API so core SPA router & pricing CTAs integrate cleanly
   window.WLCloud = {
+    isPaywallLocked() {
+      return isPaywallLocked();
+    },
     canStartModule(modId) {
       if (!isModuleLocked(modId)) return true;
-      passModalNotice = 'You have 3 free puzzles included (Paper Folding, Concept Links, Idea Sprint). Unlock all 11 puzzles & the full 68-role Career Explorer with a one-time Lifetime Pass.';
+      passModalNotice = 'Your first 2 puzzles (3D Paper Folding & Idea Sprint) + live 2×2 Archetype are free. Unlock all 11 puzzles & all 68 Career & Salary Matches with a one-time Lifetime Pass.';
       modalOpen = 'pass';
       renderModal();
       return false;
@@ -8187,11 +8236,13 @@ if (typeof module !== 'undefined') module.exports = QR;
       return {
         mode: apiInfo.mode,
         stripeEnabled: !!apiInfo.stripeEnabled,
+        paywallEnabled: isPaywallActive(),
+        locked: isPaywallLocked(),
         stripeMode: apiInfo.stripeMode || 'off',
         active: !!passState.active,
         tier: passState.tier || null,
         code: passState.code || null,
-        freeModules: apiInfo.freeModules || ['sv', 'id', 'ir']
+        freeModules: apiInfo.freeModules || ['sv', 'id']
       };
     }
   };
@@ -8277,7 +8328,7 @@ if (typeof module !== 'undefined') module.exports = QR;
     }
 
     if (params.get('checkout') === 'cancelled') {
-      passModalNotice = 'Checkout was canceled — your scores are safely saved locally, and your first 3 puzzles remain free anytime.';
+      passModalNotice = 'Checkout was canceled — your scores are safely saved locally, and your first 2 puzzles remain free anytime.';
       modalOpen = 'pass';
       window.history.replaceState({}, '', '/');
     }
@@ -8286,6 +8337,7 @@ if (typeof module !== 'undefined') module.exports = QR;
     renderCloudBar();
     decorateLockedButtons();
     syncPaywallVisibility();
+    window.dispatchEvent(new CustomEvent('wl-cloud-ready'));
     if (modalOpen) renderModal();
 
     // Handle direct purchase deep-link (?buy=1 | ?buy=solo | ?buy=family | ?buy=coach)

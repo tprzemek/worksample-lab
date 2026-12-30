@@ -16,7 +16,7 @@
     paywallEnabled: false,
     vipEnabled: false,
     kvEnabled: false,
-    freeModules: ['sv', 'id', 'ir'],
+    freeModules: ['sv', 'id'],
     tiers: []
   };
 
@@ -54,10 +54,13 @@
     return !!(apiInfo.paywallEnabled || apiInfo.stripeEnabled || freePreviewMode);
   }
 
+  function isPaywallLocked() {
+    return isPaywallActive() && !(passState.active && !freePreviewMode);
+  }
+
   function isModuleLocked(modId) {
-    if (!isPaywallActive()) return false;
-    if (passState.active && !freePreviewMode) return false;
-    return !(apiInfo.freeModules || ['sv', 'id', 'ir']).includes(modId);
+    if (!isPaywallLocked()) return false;
+    return !(apiInfo.freeModules || ['sv', 'id']).includes(modId);
   }
 
   async function refreshPassStatus() {
@@ -304,7 +307,7 @@
             <div>
               <div class="text-[10px] font-mono uppercase tracking-widest text-[var(--primary)] font-semibold">One-Time Payment &middot; No Subscriptions</div>
               <h3 class="font-display text-xl font-semibold text-[var(--foreground)] mt-0.5">Unlock All 11 Puzzles &amp; 68-Role Career Explorer</h3>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Try your first 3 puzzles free forever. Pay once via Stripe (Cards, Apple Pay, Google Pay &amp; Link) for instant permanent access${apiInfo.managedAI ? ' + AI Career Counselor' : ''}.</p>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Try your first 2 puzzles free forever (3D Paper Folding &amp; Idea Sprint). Pay once via Stripe (Cards, Apple Pay, Google Pay &amp; Link) for instant permanent access${apiInfo.managedAI ? ' + AI Career Counselor' : ''}.</p>
             </div>
             <button id="wl-close-modal" class="btn-ghost px-2.5 py-1 rounded-lg text-base leading-none">&times;</button>
           </div>
@@ -314,7 +317,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
             <span>🔒 Secured by Stripe &middot; Automatic email receipt &middot; Promo codes supported</span>
-            <span>Try 3 puzzles free first &middot; One-time payment, zero subscriptions</span>
+            <span>Try 2 puzzles free first &middot; One-time payment, zero subscriptions</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">
@@ -752,9 +755,12 @@
 
   // Expose public WLCloud API so core SPA router & pricing CTAs integrate cleanly
   window.WLCloud = {
+    isPaywallLocked() {
+      return isPaywallLocked();
+    },
     canStartModule(modId) {
       if (!isModuleLocked(modId)) return true;
-      passModalNotice = 'You have 3 free puzzles included (Paper Folding, Concept Links, Idea Sprint). Unlock all 11 puzzles & the full 68-role Career Explorer with a one-time Lifetime Pass.';
+      passModalNotice = 'Your first 2 puzzles (3D Paper Folding & Idea Sprint) + live 2×2 Archetype are free. Unlock all 11 puzzles & all 68 Career & Salary Matches with a one-time Lifetime Pass.';
       modalOpen = 'pass';
       renderModal();
       return false;
@@ -771,11 +777,13 @@
       return {
         mode: apiInfo.mode,
         stripeEnabled: !!apiInfo.stripeEnabled,
+        paywallEnabled: isPaywallActive(),
+        locked: isPaywallLocked(),
         stripeMode: apiInfo.stripeMode || 'off',
         active: !!passState.active,
         tier: passState.tier || null,
         code: passState.code || null,
-        freeModules: apiInfo.freeModules || ['sv', 'id', 'ir']
+        freeModules: apiInfo.freeModules || ['sv', 'id']
       };
     }
   };
@@ -861,7 +869,7 @@
     }
 
     if (params.get('checkout') === 'cancelled') {
-      passModalNotice = 'Checkout was canceled — your scores are safely saved locally, and your first 3 puzzles remain free anytime.';
+      passModalNotice = 'Checkout was canceled — your scores are safely saved locally, and your first 2 puzzles remain free anytime.';
       modalOpen = 'pass';
       window.history.replaceState({}, '', '/');
     }
@@ -870,6 +878,7 @@
     renderCloudBar();
     decorateLockedButtons();
     syncPaywallVisibility();
+    window.dispatchEvent(new CustomEvent('wl-cloud-ready'));
     if (modalOpen) renderModal();
 
     // Handle direct purchase deep-link (?buy=1 | ?buy=solo | ?buy=family | ?buy=coach)

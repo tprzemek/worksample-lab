@@ -75,7 +75,7 @@ export const SEO_PAGES = [
       </ul>
 
       <h3>Step 3: Measure Your Real Cognitive Wiring (~15 Minutes)</h3>
-      <p>Skip opinion-based personality quizzes that echo your current burnout back at you. Run through timed cognitive worksamples on <a href="/?from=no-idea-step3">Worksample Lab</a> (your first 3 puzzles are free, no signup). Pay close attention to your top 2–3 peaks, your <strong>opposite-pole advantages</strong> (low Idea Flow = Convergent Precision; short Planning Horizon = Tactical In-the-Moment Clarity; low 3D Spatial = Abstract Thinking), and whether you recharge as a Team Generalist or Independent Specialist.</p>
+      <p>Skip opinion-based personality quizzes that echo your current burnout back at you. Run through timed cognitive worksamples on <a href="/?from=no-idea-step3">Worksample Lab</a> (your first 2 puzzles are free, no signup). Pay close attention to your top 2–3 peaks, your <strong>opposite-pole advantages</strong> (low Idea Flow = Convergent Precision; short Planning Horizon = Tactical In-the-Moment Clarity; low 3D Spatial = Abstract Thinking), and whether you recharge as a Team Generalist or Independent Specialist.</p>
 
       <h3>Step 4: Build a Realistic 3-Role Bridge Shortlist</h3>
       <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the bottom of your report and filter for real life. Don't want another 4-year degree? Filter by <strong>Entry Path → Skill / Portfolio</strong> or <strong>Hands-On / Trade</strong>. Sick of desks? Click <strong>Trades, Craft &amp; Live Ops</strong> or <strong>Health &amp; Science</strong>. Need a specific income floor? Set <strong>Min Pay</strong> and sort by <strong>Best Fit × Pay Sweet Spot</strong>. Pick just three roles that clear your "Never Again" list.</p>
@@ -109,10 +109,10 @@ export const SEO_PAGES = [
     h1: 'Best Career Aptitude Tests in 2026: What Actually Works vs. What Feels Like a Horoscope',
     subtitle: 'Most "best career test" roundups lump 5-minute personality quizzes right next to $950 cognitive labs. Here is how the seven real options actually differ.',
     ctaHref: '/?from=best-tests',
-    ctaLabel: 'Try 3 Timed Puzzles Free →',
+    ctaLabel: 'Try 2 Timed Puzzles Free →',
     relatedSlugs: ['no-idea-what-career-to-choose', 'aptitude-test-vs-personality-test', 'johnson-oconnor-alternative'],
     comparisonRows: [
-      ['Worksample Lab', '11 timed cognitive puzzles', '3 free · $29 Solo · $49 Family (6)', '~15 min (any device)', 'Adults (20s–40s), families & teens wanting fast objective data'],
+      ['Worksample Lab', '11 timed cognitive puzzles', '2 free · $29 Solo · $49 Family (6)', '~15 min (any device)', 'Adults (20s–40s), families & teens wanting fast objective data'],
       ['Johnson O’Connor (JOCRF)', 'In-person physical & cognitive tasks', '~$950 + travel', '6–8 hrs (2 days)', 'Physical dexterity testing + live in-person debrief'],
       ['Highlands Ability Battery', 'Online timed worksamples + coach', '$450–$600+ via consultant', '~3 hrs + call', 'Professionals who specifically want 1-on-1 paid coaching'],
       ['YouScience', 'Online timed games + interest survey', '$49 per person upfront', '~90 min (desktop)', 'High schools & students using school-provided accounts'],
@@ -154,7 +154,7 @@ export const SEO_PAGES = [
 
       <h2 id="how-to-choose">Quick Decision Rule</h2>
       <ul>
-        <li><strong>22–40 and restless in your career:</strong> Start with timed worksamples, not quizzes. Try <a href="/?from=best-tests-mid">3 free puzzles here</a>.</li>
+        <li><strong>22–40 and restless in your career:</strong> Start with timed worksamples, not quizzes. Try <a href="/?from=best-tests-mid">2 free puzzles here</a>.</li>
         <li><strong>Testing with a spouse or teens (14+):</strong> Use a tool with side-by-side family overlays (<a href="/family-aptitude-test">Family Guide</a>).</li>
         <li><strong>Eyeing micro-surgery, dentistry, or watchmaking:</strong> Book an in-person center that times physical manual dexterity.</li>
       </ul>
@@ -339,7 +339,7 @@ export const SEO_PAGES = [
     h1: 'Why I Looked for an Online Alternative to $950 In-Person Aptitude Testing',
     subtitle: 'Timed worksamples are the sharpest idea in career testing. Here is when paying $950 in person still makes sense, and when a 15-minute browser battery is the smarter move.',
     ctaHref: '/?from=jocrf-alt',
-    ctaLabel: 'Try 3 Free Worksamples Now →',
+    ctaLabel: 'Try 2 Free Worksamples Now →',
     relatedSlugs: ['best-career-aptitude-tests', 'highlands-ability-battery-alternative', 'family-aptitude-test'],
     comparisonRows: [
       ['Time & Format', '6–8 hrs across 2 days in person', '~15 min in any browser (save & resume)'],
@@ -354,7 +354,7 @@ export const SEO_PAGES = [
 
       <h2 id="how-worksample-lab-works">What You Get Online in 15 Minutes</h2>
       <p>Worksample Lab was built from scratch as an original digital battery covering 10 core cognitive channels (3D Paper Folding, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Memory, Visual Design Recall &amp; Observation, Planning Horizon, and Work Style + Vocabulary) plus an optional Web Audio pitch &amp; tonal puzzle.</p>
-      <p>You can test-drive <strong>3 puzzles free with zero signup</strong>, finish the full suite in ~15 minutes on your phone or laptop, and filter <strong>68 whole-spectrum careers</strong> by U.S. pay, growth, work style, and Entry Path. And for \$49 total, up to 6 family members can sync results live onto one shared Radar Chart.</p>
+      <p>You can test-drive <strong>2 puzzles free with zero signup</strong>, finish the full suite in ~15 minutes on your phone or laptop, and filter <strong>68 whole-spectrum careers</strong> by U.S. pay, growth, work style, and Entry Path. And for \$49 total, up to 6 family members can sync results live onto one shared Radar Chart.</p>
 
       <div class="callout">
         <strong>When paying \$950 in person IS still worth it:</strong> If you are weighing careers where fine physical hand-eye dexterity is make-or-break (micro-surgery, dentistry, watchmaking, fine lab benchwork) — or you specifically want a century-old clinical norm book and a live 2-hour counselor session — an in-person center is still extraordinary. If you want fast, affordable cognitive clarity for yourself or your family today, Worksample Lab gets you the core breakthrough at 1/30th the cost.
@@ -364,7 +364,7 @@ export const SEO_PAGES = [
     `,
     faqs: [
       ['Is Worksample Lab affiliated with the Johnson O’Connor Research Foundation?', 'No. Worksample Lab is completely independent with 100% original puzzles, scoring models, and career profiles.'],
-      ['Can I try it before paying anything?', 'Yes. Your first 3 timed puzzles plus your 2×2 Archetype are completely free with no account or credit card required.'],
+      ['Can I try it before paying anything?', 'Yes. Your first 2 timed puzzles (3D Paper Folding & Idea Sprint) plus your 2×2 Archetype are completely free with no account or credit card required.'],
       ['Is there any monthly subscription?', 'Never. Every paid pass ($29 Solo, $49 Family up to 6) is a one-time lifetime unlock.']
     ]
   },
@@ -413,11 +413,11 @@ export const SEO_PAGES = [
     byline: 'A quick adult & parent take',
     shortLabel: 'YouScience Alternative',
     title: 'YouScience Alternative — Try Free Before Paying + Family Mode | Worksample Lab',
-    description: 'Compare Worksample Lab vs. YouScience: try 3 timed puzzles free before paying, finish in 15 minutes on phone or laptop, and compare up to 6 family members for one $49 price.',
+    description: 'Compare Worksample Lab vs. YouScience: try 2 timed puzzles free before paying, finish in 15 minutes on phone or laptop, and compare up to 6 family members for one $49 price.',
     h1: 'A Faster, Try-Before-You-Pay Alternative to YouScience',
     subtitle: 'If your teen’s high school gives them YouScience for free, take it. If you’re an adult or parent paying out of pocket, here is what felt clunky — and what we built instead.',
     ctaHref: '/?from=youscience-alt',
-    ctaLabel: 'Try Your First 3 Puzzles Free →',
+    ctaLabel: 'Try Your First 2 Puzzles Free →',
     relatedSlugs: ['family-aptitude-test', 'best-career-aptitude-tests', 'career-aptitude-test-for-adults'],
     comparisonRows: [
       ['Free Preview', 'None ($49 upfront per person)', '3 full timed puzzles + 2×2 Archetype free'],
@@ -452,19 +452,19 @@ export const SEO_PAGES = [
     h1: 'Online Aptitude Worksamples Without the $500 Consultant Gate',
     subtitle: 'The Highlands Ability Battery is a solid 3-hour worksample test — if you want a $500+ coaching bundle. Most people just want their cognitive data tonight.',
     ctaHref: '/?from=hab-alt',
-    ctaLabel: 'Try 3 Free Worksamples Now →',
+    ctaLabel: 'Try 2 Free Worksamples Now →',
     relatedSlugs: ['best-career-aptitude-tests', 'johnson-oconnor-alternative', 'career-aptitude-test-for-adults'],
     comparisonRows: null,
     bodyHtml: `
       <p>The first time I looked up the Highlands Ability Battery (HAB), I thought, <em>"Awesome, an online worksample battery I can take tonight."</em> Twenty minutes later I was filling out an intake form for a certified consultant who quoted \$550 and had an opening three weeks out.</p>
       <p>There's nothing wrong with HAB's worksamples. If you're an executive who genuinely wants a human career psychologist walking you through a 30-page binder over live sessions, paying \$500+ for that relationship can be well worth it.</p>
-      <p>If you're a 28-year-old weighing two job offers, a 37-year-old rethinking your career, or a parent helping a teen, you shouldn't need a gatekeeper just to see how your brain works. Worksample Lab is <strong>100% self-serve</strong>: play 3 timed puzzles free right now, finish all 10 core puzzles in 15 minutes instead of 3 hours, and unlock the complete 68-role explorer and interactive AI Career Counselor for <strong>\$29 Solo</strong> or <strong>\$49 Family (up to 6)</strong>.</p>
+      <p>If you're a 28-year-old weighing two job offers, a 37-year-old rethinking your career, or a parent helping a teen, you shouldn't need a gatekeeper just to see how your brain works. Worksample Lab is <strong>100% self-serve</strong>: play 2 timed puzzles free right now, finish all 10 core puzzles in 15 minutes instead of 3 hours, and unlock the complete 68-role explorer and interactive AI Career Counselor for <strong>\$29 Solo</strong> or <strong>\$49 Family (up to 6)</strong>.</p>
 
       <h2 id="for-coaches">Note for Independent Career Coaches</h2>
       <p>If you coach clients and want real performance-based aptitude data without spending thousands on annual certification renewals, our one-time <strong>\$149 Coach Pack</strong> gives you 15 lifetime client seats, QR sync sessions, and clean printable PDF reports — zero subscriptions.</p>
     `,
     faqs: [
-      ['Can I buy Worksample Lab without hiring a consultant?', 'Yes. It is completely self-serve — start 3 puzzles free immediately, then unlock anytime for $29 Solo or $49 Family.'],
+      ['Can I buy Worksample Lab without hiring a consultant?', 'Yes. It is completely self-serve — start 2 puzzles free immediately, then unlock anytime for $29 Solo or $49 Family.'],
       ['Can independent career coaches use it with paying clients?', 'Yes. The one-time $149 Coach Pack includes 15 client seats and printable PDF summaries with zero annual certification fees.']
     ]
   },
@@ -533,8 +533,8 @@ export const SEO_PAGES = [
     description: '10 progressive number sequences in 2 minutes. Tests quantitative pattern intuition, not memorized school formulas. Free, instant, zero signup.',
     h1: 'Free Quantitative Number Series Test (2 Minutes)',
     subtitle: '10 progressive integer sequences — measuring quantitative pattern intuition, not high school math drills.',
-    ctaHref: '/?module=ns',
-    ctaLabel: 'Launch 2-Min Number Series Test →',
+    ctaHref: '/?from=ns-guide',
+    ctaLabel: 'Try 2 Free Puzzles First →',
     relatedSlugs: ['free-paper-folding-test', 'free-idea-fluency-test', 'career-aptitude-test-for-adults'],
     comparisonRows: null,
     bodyHtml: `
@@ -560,7 +560,7 @@ export const SEO_PAGES = [
     h1: 'High School Juniors & Seniors: Stop Picking Your Future Based on School Grades',
     subtitle: 'Grades mostly reward sitting still, memorizing notes, and turning in homework on time. They say almost nothing about how your brain solves real problems after graduation.',
     ctaHref: '/?from=high-school',
-    ctaLabel: 'Try 3 Free Cognitive Puzzles →',
+    ctaLabel: 'Try 2 Free Cognitive Puzzles →',
     relatedSlugs: ['what-major-should-i-choose', 'family-aptitude-test', 'youscience-alternative'],
     comparisonRows: [
       ['4-Year College Degree', 'High Abstract/Verbal, Quantitative Patterns, or Licensed STEM/Health', 'Deep research, medicine, law, engineering, finance, teaching'],
@@ -587,7 +587,7 @@ export const SEO_PAGES = [
     faqs: [
       ['Is 16 or 17 too young for a real career aptitude test?', 'No — core cognitive aptitudes largely stabilize around ages 14–16. Worksample Lab is built for ages 14+, making junior and senior year of high school the ideal window before committing to college tuition or trade training.'],
       ['How is this different from the career quiz my high school gave me?', 'Most school quizzes ask whether you "like helping people" or "like working outdoors." Worksample Lab uses short timed cognitive puzzles that measure how your brain actually performs on spatial, diagnostic, numerical, and creative tasks.'],
-      ['Can my teen try it before we pay anything?', 'Yes. The first 3 timed puzzles and your live 2×2 Cognitive Archetype are completely free with no account required.']
+      ['Can my teen try it before we pay anything?', 'Yes. The first 2 timed puzzles (3D Paper Folding & Idea Sprint) and your live 2×2 Cognitive Archetype are completely free with no account required.']
     ]
   },
 
@@ -666,7 +666,7 @@ export const SEO_PAGES = [
       <h2 id="three-step-first-direction">A 90-Day Post-Grad Reset That Actually Works</h2>
 
       <h3>1. Get Objective Data on Your Brain First (15 Minutes)</h3>
-      <p>You probably don't have enough work experience yet to know what drains you at work. Timed cognitive worksamples shortcut that guesswork. Play through the core puzzles on <a href="/?from=after-college-step1">Worksample Lab</a> (the first 3 are free, no signup) and look at your top two peaks plus your Work Style (Team Generalist vs. Independent Specialist) and Planning Horizon (Tactical vs. Long-Range).</p>
+      <p>You probably don't have enough work experience yet to know what drains you at work. Timed cognitive worksamples shortcut that guesswork. Play through the core puzzles on <a href="/?from=after-college-step1">Worksample Lab</a> (the first 2 are free, no signup) and look at your top two peaks plus your Work Style (Team Generalist vs. Independent Specialist) and Planning Horizon (Tactical vs. Long-Range).</p>
 
       <h3>2. Filter for Realistic Entry Doors</h3>
       <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the end of your report. Filter by <strong>Entry Path → Skill / Portfolio</strong> (for roles you can break into with a small project portfolio) or <strong>Hands-On / Trade</strong> (if you realized senior year you never want to sit in a cubicle). Shortlist just <strong>two realistic roles</strong> — not ten.</p>
@@ -719,7 +719,7 @@ export const SEO_PAGES = [
 
       <h2 id="audit-your-wiring">Step 1: Separate Your Learned Resume From Your Natural Wiring</h2>
       <p>By age 35, your resume reflects whatever job happened to pay you for the last decade — not necessarily what your brain enjoys. A former software engineer might discover high <em>Tactical Horizon + Spatial Reasoning</em> and realize they're happier as a field robotics or biomedical systems engineer than staring at sprint tickets. A former nurse or teacher with high <em>Diagnostic Synthesis + Abstract Organization</em> might thrive in healthcare operations, compliance, or instructional design.</p>
-      <p>Start with a 15-minute timed aptitude baseline on <a href="/?from=career-change-step1">Worksample Lab</a> (3 puzzles free, zero signup). Unlike personality quizzes that mirror your burnout, timed worksamples reveal raw spatial, diagnostic, numerical, visual, and fluency peaks — including your <strong>opposite-pole strengths</strong> (Convergent Focus, Abstract Thinking, Tactical Clarity).</p>
+      <p>Start with a 15-minute timed aptitude baseline on <a href="/?from=career-change-step1">Worksample Lab</a> (2 puzzles free, zero signup). Unlike personality quizzes that mirror your burnout, timed worksamples reveal raw spatial, diagnostic, numerical, visual, and fluency peaks — including your <strong>opposite-pole strengths</strong> (Convergent Focus, Abstract Thinking, Tactical Clarity).</p>
 
       <h2 id="filter-for-real-life">Step 2: Filter for Pay Floor &amp; Non-Degree Bridges</h2>
       <p>Inside your report's <strong>68-role Career &amp; Salary Explorer</strong>, set two hard guardrails before you fall in love with any idea:</p>
@@ -1121,9 +1121,9 @@ export function renderSeoPageHtml(page, baseUrl) {
         <div class="space-y-1">
           <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">Experience It Yourself</div>
           <div class="font-display text-lg font-semibold">Curious where your own brain peaks?</div>
-          <p class="text-xs text-[#625A52] dark:text-[#ACA397]">Play 3 timed cognitive puzzles free right now (6 min, zero signup) and see your live 2&times;2 Archetype.</p>
+          <p class="text-xs text-[#625A52] dark:text-[#ACA397]">Play 2 timed cognitive puzzles free right now (~3.5 min, zero signup) and see your live 2&times;2 Archetype.</p>
         </div>
-        <a href="${page.ctaHref}" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white text-xs font-bold shrink-0 hover:opacity-90 text-center">Try 3 Puzzles Free &rarr;</a>
+        <a href="${page.ctaHref}" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white text-xs font-bold shrink-0 hover:opacity-90 text-center">Try 2 Puzzles Free &rarr;</a>
       </aside>` : ''}
 
       ${faqHtml}
@@ -1268,7 +1268,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
       <section class="rounded-3xl p-6 sm:p-7 bg-[#1B4338] text-[#FAF6EF] border border-[#245446] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 class="font-display text-2xl font-semibold">Ready to map all 10 cognitive channels?</h2>
-          <p class="text-xs text-[#C7DBD2] mt-1">Try 3 timed puzzles free (~6 min, zero signup), or unlock all 11 puzzles + 68 whole-spectrum careers for $29 Solo / $49 Family.</p>
+          <p class="text-xs text-[#C7DBD2] mt-1">Try 2 timed puzzles free (~3.5 min, zero signup), or unlock all 11 puzzles + 68 whole-spectrum careers for $29 Solo / $49 Family.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a href="/?from=guides-bottom" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold hover:bg-white">Start Puzzle 1 Free &rarr;</a>
@@ -1377,7 +1377,7 @@ export function renderAboutPageHtml(baseUrl) {
         <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-2">
           <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#2B6777] dark:text-[#6BB4C4]">04 &middot; Local-First &amp; Honest Pricing</div>
           <h3 class="font-display text-lg font-semibold">Zero accounts, zero subscriptions</h3>
-          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">Start 3 puzzles free with no email wall. Results stay privately in your browser, and paid passes are one-time lifetime unlocks because aptitudes stay steady over time.</p>
+          <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">Start 2 puzzles free with no email wall. Results stay privately in your browser, and paid passes are one-time lifetime unlocks because aptitudes stay steady over time.</p>
         </div>
       </div>
 
@@ -1392,7 +1392,7 @@ export function renderAboutPageHtml(baseUrl) {
           <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores stay saved privately in your browser by default, and you can clear all data in one click anytime.</li>
           <li><strong>Temporary QR Family Sync Rooms:</strong> If you optionally launch a Family Sync Room to play across multiple phones, room payloads are stored temporarily and automatically expire and delete after 7 days.</li>
           <li><strong>Zero Tracking Ads or Data Resale:</strong> We never sell personal test scores or email addresses to recruiters, ad networks, or data brokers.</li>
-          <li><strong>Try Before You Buy:</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are one-time payments processed securely via Stripe with instant access and zero recurring subscriptions.</li>
+          <li><strong>Try Before You Buy:</strong> You can explore our live Sample Report and complete 2 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are one-time payments processed securely via Stripe with instant access and zero recurring subscriptions.</li>
         </ul>
       </article>
 
@@ -1403,7 +1403,7 @@ export function renderAboutPageHtml(baseUrl) {
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
           <a href="/contact" class="px-5 py-2.5 rounded-full bg-[#FAF6EF] text-[#1B4338] text-xs font-bold hover:bg-white">Contact Us &rarr;</a>
-          <a href="/?from=about-cta" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white text-xs font-bold hover:opacity-95">Try 3 Puzzles Free</a>
+          <a href="/?from=about-cta" class="px-5 py-2.5 rounded-full bg-[#D4623B] text-white text-xs font-bold hover:opacity-95">Try 2 Puzzles Free</a>
         </div>
       </section>
     </main>
@@ -1523,8 +1523,8 @@ export function renderContactPageHtml(baseUrl) {
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
-            <h2 class="font-display text-base font-semibold">Try 3 Puzzles Free First</h2>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Try our 3 free timed puzzles and live Sample Report anytime with zero signup before unlocking the full battery.</p>
+            <h2 class="font-display text-base font-semibold">Try 2 Puzzles Free First</h2>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Try our 2 free timed puzzles and live Sample Report anytime with zero signup before unlocking the full battery.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
@@ -1597,7 +1597,7 @@ export function renderPricingPageHtml(baseUrl) {
         description: '11 timed cognitive worksample puzzles, 68-role whole-spectrum Career & U.S. Salary Explorer, multi-profile family comparison, and QR Family Sync. One-time payment, no subscriptions.',
         brand: { '@type': 'Brand', name: 'Worksample Lab' },
         offers: [
-          { '@type': 'Offer', name: 'Free Starter (3 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/` },
+          { '@type': 'Offer', name: 'Free Starter (2 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/` },
           { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
           { '@type': 'Offer', name: 'Family / Partner Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
           { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical }
@@ -1614,7 +1614,7 @@ export function renderPricingPageHtml(baseUrl) {
           {
             '@type': 'Question',
             name: 'Can I try Worksample Lab before paying?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes. Your first 3 timed cognitive puzzles (3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis), your live 2x2 Archetype, and full interactive Sample Reports are completely free with no account required.' }
+            acceptedAnswer: { '@type': 'Answer', text: 'Yes. Your first 2 timed cognitive puzzles (3D Paper Folding & Idea Fluency Sprint), your live 2x2 Archetype, and full interactive Sample Reports are completely free with no account required.' }
           },
           {
             '@type': 'Question',
@@ -1624,7 +1624,7 @@ export function renderPricingPageHtml(baseUrl) {
           {
             '@type': 'Question',
             name: 'What is your return policy?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Because we let you play 3 real timed puzzles and explore full sample reports free before purchasing, paid passes unlock full digital access immediately and all sales are final.' }
+            acceptedAnswer: { '@type': 'Answer', text: 'Because we let you play 2 real timed puzzles and explore full sample reports free before purchasing, paid passes unlock full digital access immediately and all sales are final.' }
           }
         ]
       }
@@ -1637,10 +1637,10 @@ export function renderPricingPageHtml(baseUrl) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pricing — One-Time Lifetime Passes ($29 Solo / $49 Family) | Worksample Lab</title>
-  <meta name="description" content="Try 3 timed cognitive puzzles free with zero signup. Unlock all 11 worksamples and the 68-role Career & Salary Explorer once: $29 Solo, $49 Family (up to 6), or $149 Coach (15 seats). No subscriptions." />
+  <meta name="description" content="Try 2 timed cognitive puzzles free with zero signup. Unlock all 11 worksamples and the 68-role Career & Salary Explorer once: $29 Solo, $49 Family (up to 6), or $149 Coach (15 seats). No subscriptions." />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:title" content="Worksample Lab Pricing — One-Time Lifetime Passes (No Subscriptions)" />
-  <meta property="og:description" content="Play 3 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family." />
+  <meta property="og:description" content="Play 2 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1658,7 +1658,7 @@ export function renderPricingPageHtml(baseUrl) {
       </a>
       <div class="flex items-center gap-2">
         <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
-        <a href="/?from=pricing-hdr" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Try 3 Puzzles Free &rarr;</a>
+        <a href="/?from=pricing-hdr" class="px-4 py-2 rounded-full bg-[#D4623B] text-white text-xs font-semibold hover:opacity-90">Try 2 Puzzles Free &rarr;</a>
         <button id="seo-theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme" class="px-2.5 py-1.5 rounded-lg text-xs text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white hover:bg-[#EFE8DC] dark:hover:bg-[#2B2722]">☾</button>
       </div>
     </header>
@@ -1666,8 +1666,8 @@ export function renderPricingPageHtml(baseUrl) {
     <main class="space-y-10">
       <div class="space-y-3 max-w-2xl">
         <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Simple One-Time Pricing &middot; Zero Subscriptions</div>
-        <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Try 3 Puzzles Free. Pay Once If It Clicks.</h1>
-        <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">No monthly renewals, no hidden upsells, and no account required. Play 3 real timed worksamples free first, then unlock the full 11-puzzle battery and 68-role Career &amp; Salary Explorer permanently.</p>
+        <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Try 2 Puzzles Free. Pay Once If It Clicks.</h1>
+        <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">No monthly renewals, no hidden upsells, and no account required. Play 2 real timed worksamples free first, then unlock the full 11-puzzle battery and 68-role Career &amp; Salary Explorer permanently.</p>
       </div>
 
       <div id="pricing-notice" class="hidden rounded-2xl px-4 py-3 text-xs bg-[#FBECE6] dark:bg-[#D4623B]/20 text-[#9B2C2C] dark:text-[#FCA5A5] border border-[#D4623B]/30"></div>
@@ -1746,8 +1746,8 @@ export function renderPricingPageHtml(baseUrl) {
       <section class="rounded-2xl p-5 bg-[#E5EFEA] dark:bg-[#1B2E27] border border-[#1B4338]/20 dark:border-[#59B394]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Free Starter &middot; $0 Forever</div>
-          <div class="font-display text-lg font-semibold">Not ready to buy yet? Play 3 real puzzles free right now.</div>
-          <p class="text-xs text-[#2C2723] dark:text-[#DED5C8]">Includes 3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis, your live 2&times;2 Archetype, and full Sample Reports — zero signup.</p>
+          <div class="font-display text-lg font-semibold">Not ready to buy yet? Play 2 real puzzles free right now.</div>
+          <p class="text-xs text-[#2C2723] dark:text-[#DED5C8]">Includes 3D Paper Folding, Idea Fluency Sprint, your live 2&times;2 Archetype, #1 career match preview, and full Sample Reports — zero signup.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a href="/?from=pricing-free" class="px-5 py-2.5 rounded-full bg-[#1B4338] text-[#FAF6EF] text-xs font-bold hover:opacity-90">Start Free Puzzles &rarr;</a>
@@ -1771,7 +1771,7 @@ export function renderPricingPageHtml(baseUrl) {
             <tbody class="divide-y divide-[#ECE5D8] dark:divide-[#2D2823]">
               <tr>
                 <td class="py-3 px-4 font-medium">Timed Cognitive Puzzles</td>
-                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">3 core</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">2 core</td>
                 <td class="py-3 px-3 text-center font-semibold">All 11</td>
                 <td class="py-3 px-3 text-center font-semibold">All 11</td>
                 <td class="py-3 px-3 text-center font-semibold">All 11</td>
@@ -1785,7 +1785,7 @@ export function renderPricingPageHtml(baseUrl) {
               </tr>
               <tr>
                 <td class="py-3 px-4 font-medium">68-Role Career &amp; U.S. Salary Explorer</td>
-                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">Sample</td>
+                <td class="py-3 px-3 text-center text-[#625A52] dark:text-[#ACA397]">#1 Match + Sample</td>
                 <td class="py-3 px-3 text-center font-semibold">Full</td>
                 <td class="py-3 px-3 text-center font-semibold">Full</td>
                 <td class="py-3 px-3 text-center font-semibold">Full</td>
@@ -1833,7 +1833,7 @@ export function renderPricingPageHtml(baseUrl) {
           </div>
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h3 class="text-sm font-semibold">What is your return policy?</h3>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">You can play 3 full timed puzzles and explore live sample reports free before buying. Paid passes unlock full digital access immediately, so all purchases are final and non-refundable.</p>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">You can play 2 full timed puzzles and explore live sample reports free before buying. Paid passes unlock full digital access immediately, so all purchases are final and non-refundable.</p>
           </div>
         </div>
       </section>

@@ -58,7 +58,7 @@ const PASS_TIERS = {
   }
 };
 
-const FREE_MODULES = ['sv', 'id', 'ir'];
+const FREE_MODULES = ['sv', 'id'];
 const SEO_SLUGS = [
   'pricing',
   'about',
@@ -636,7 +636,7 @@ export default {
           '',
           '## Key Facts',
           '- Method: Timed cognitive worksamples across 3D Spatial Reasoning, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Word Memory, Visual Recall & Inspection, Planning Horizon, Work Style & Vocabulary, and optional Auditory Precision.',
-          '- Pricing: 3 worksamples + 2x2 Archetype free ($0, zero signup). Solo Lifetime Pass $29 one-time. Family Lifetime Pack (up to 6 people + QR Family Sync) $49 one-time. Coach Pack (15 seats) $149 one-time. No subscriptions.',
+          '- Pricing: 2 worksamples + 2x2 Archetype free ($0, zero signup). Solo Lifetime Pass $29 one-time. Family Lifetime Pack (up to 6 people + QR Family Sync) $49 one-time. Coach Pack (15 seats) $149 one-time. No subscriptions.',
           '- Privacy: Local-first browser storage, zero mandatory login, recommended ages 14+.',
           '- Independence: Independent, original digital worksample battery; not affiliated with any third-party foundation or testing organization.',
           '',
