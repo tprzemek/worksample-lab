@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import worker from './worker/src/index.js';
@@ -21,10 +22,65 @@ assert.ok(!/O\*NET|USDOL\/ETA/i.test(indexHtml), 'index.html must not contain O*
 assert.ok(!indexHtml.includes('gstatic.com/antigravity'), 'index.html must not contain internal gstatic URL');
 
 // Verify all inline scripts compile cleanly
+const inlineScripts = [];
 for (const m of indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
   new Function(m[1]);
+  inlineScripts.push(m[1]);
 }
 console.log('   ✓ All bundled inline scripts passed JS syntax check');
+
+// Verify core SPA views execute with zero runtime ReferenceErrors / TypeErrors
+{
+  const makeEl = (id = '') => ({
+    id, innerHTML: '', textContent: '', value: '', className: '', style: {}, dataset: {},
+    classList: { add() {}, remove() {}, toggle() { return false; }, contains() { return false; } },
+    addEventListener() {}, removeEventListener() {}, appendChild() {}, remove() {}, focus() {}, select() {}, click() {},
+    setAttribute() {}, getAttribute() { return null; },
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    closest() { return null; }, children: [], childElementCount: 0
+  });
+  const appEl = makeEl('app');
+  const store = new Map();
+  const sandbox = {
+    console, Math, Date, JSON, Array, Object, Set, Map, RegExp, Number, String, Boolean, Error, Promise, URLSearchParams, Uint8Array, TextEncoder, CSS: { escape: s => s },
+    setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {},
+    localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) },
+    window: { location: { origin: 'https://example.com', search: '', href: 'https://example.com/' }, scrollTo() {}, print() {}, history: { replaceState() {} }, addEventListener() {} },
+    document: {
+      documentElement: makeEl('html'),
+      body: makeEl('body'),
+      getElementById: id => id === 'app' ? appEl : (appEl.innerHTML.includes(`id="${id}"`) ? makeEl(id) : null),
+      createElement: () => makeEl(),
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      addEventListener() {}
+    },
+    MutationObserver: class { observe() {} },
+    fetch: async () => ({ ok: false, status: 404, json: async () => ({}) })
+  };
+  sandbox.window.document = sandbox.document;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  const mainScript = inlineScripts.find(s => s.includes('function renderProfile()'));
+  assert.ok(mainScript, 'Could not locate main SPA script');
+  const instrumented = mainScript.replace(/\}\)\(\);\s*$/, 'window.__TEST__ = { state, renderHome, renderProfile, renderCompare };\n})();');
+  vm.runInContext(instrumented, sandbox);
+  const T = sandbox.window.__TEST__;
+  T.renderHome();
+  assert.ok(appEl.innerHTML.includes('id="pricing"'), 'renderHome failed to render pricing section');
+  T.state.demoMode = true;
+  T.renderProfile();
+  assert.ok(appEl.innerHTML.includes('Sample Dossier') && appEl.innerHTML.length > 20000, 'renderProfile(demoMode=true) failed');
+  T.state.demoMode = false;
+  T.renderProfile();
+  assert.ok(appEl.innerHTML.includes('No puzzles completed yet'), 'renderProfile(empty) failed');
+  T.state.compareDemoMode = true;
+  T.renderCompare();
+  assert.ok(appEl.innerHTML.includes('Family') && appEl.innerHTML.length > 15000, 'renderCompare(demo) failed');
+  T.state.compareDemoMode = false;
+  T.renderCompare();
+  console.log('   ✓ All core SPA views executed cleanly (Home, Sample Report, Personal Report, Family Demo & Roster)');
+}
 
 // Verify QR SVG generator produces explicit width/height and non-empty vector path
 const qrMod = (await import('./src/qr.js')).default;

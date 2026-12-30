@@ -6197,7 +6197,7 @@
               <div class="space-y-1">
                 <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#E8C074]">One-Time Lifetime Pass &middot; No Subscriptions</div>
                 <h3 class="font-display text-xl sm:text-2xl font-semibold text-[#FAF6EF]">
-                  ${isDemo ? 'Ready to unlock your own 11-puzzle career report?' : (doneCore < CORE_IDS.length ? `Unlock the remaining ${CORE_IDS.length - doneCore} puzzles for full precision` : 'Share & sync reports across your whole family')}
+                  ${state.demoMode ? 'Ready to unlock your own 11-puzzle career report?' : (doneCore < CORE_IDS.length ? `Unlock the remaining ${CORE_IDS.length - doneCore} puzzles for full precision` : 'Share & sync reports across your whole family')}
                 </h3>
                 <p class="text-xs text-[#D3E3DC]">Instant access via Stripe (Apple Pay, Google Pay &amp; Cards). Solo $29 &middot; Family Pack (up to 6 + QR Sync) $49.</p>
               </div>
