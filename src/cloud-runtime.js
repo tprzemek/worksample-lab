@@ -13,6 +13,7 @@
     mode: 'static',
     managedAI: false,
     stripeEnabled: false,
+    paywallEnabled: false,
     vipEnabled: false,
     kvEnabled: false,
     freeModules: ['sv', 'id', 'ir'],
@@ -20,6 +21,7 @@
   };
 
   let passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+  const freePreviewMode = new URLSearchParams(window.location.search).get('free_preview') === '1';
   let activeRoomCode = localStorage.getItem(ROOM_CODE_KEY) || '';
   let counselorHistory = [];
   let modalOpen = null; // null | 'pass' | 'family' | 'counselor'
@@ -48,13 +50,21 @@
     return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
+  function isPaywallActive() {
+    return !!(apiInfo.paywallEnabled || apiInfo.stripeEnabled || freePreviewMode);
+  }
+
   function isModuleLocked(modId) {
-    if (!apiInfo.stripeEnabled) return false;
-    if (passState.active) return false;
+    if (!isPaywallActive()) return false;
+    if (passState.active && !freePreviewMode) return false;
     return !(apiInfo.freeModules || ['sv', 'id', 'ir']).includes(modId);
   }
 
   async function refreshPassStatus() {
+    if (freePreviewMode) {
+      passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+      return;
+    }
     const token = localStorage.getItem(PASS_TOKEN_KEY);
     if (!token || apiInfo.mode !== 'worker') {
       passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
@@ -146,18 +156,18 @@
     const { slot } = ensurePortalRoot();
     if (!slot) return;
 
-    const sig = `${passState.active ? (passState.tier + ':' + passState.aiCreditsRemaining) : 'free'}|${activeRoomCode}|${apiInfo.stripeEnabled}|${apiInfo.managedAI}|${apiInfo.kvEnabled}`;
+    const sig = `${passState.active ? (passState.tier + ':' + passState.aiCreditsRemaining) : 'free'}|${activeRoomCode}|${apiInfo.stripeEnabled}|${isPaywallActive()}|${apiInfo.managedAI}|${apiInfo.kvEnabled}`;
     if (slot.dataset.wlSig === sig && slot.childElementCount > 0) return;
     slot.dataset.wlSig = sig;
 
     const passLabel = passState.active
       ? (passState.tier === 'vip' ? '✓ VIP' : `✓ ${(passState.tier || 'Pass').toUpperCase()}`)
-      : (apiInfo.stripeEnabled ? 'Unlock · $29' : 'Pricing');
+      : (isPaywallActive() ? 'Unlock · $29' : 'Pricing');
 
     slot.innerHTML = `
       ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" title="Sync profiles across phones with a QR code" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${activeRoomCode ? `QR · ${escHtml(activeRoomCode)}` : 'QR Sync'}</button>` : ''}
       ${apiInfo.managedAI ? `<button id="wl-open-counselor" title="Chat with the AI Career Guide" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">AI Guide</button>` : ''}
-      <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (apiInfo.stripeEnabled ? 'btn-primary' : 'btn-secondary')} px-3 py-1.5 rounded-lg text-xs font-semibold">${passLabel}</button>
+      <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (isPaywallActive() ? 'btn-primary' : 'btn-secondary')} px-3 py-1.5 rounded-lg text-xs font-semibold">${passLabel}</button>
     `;
 
     const famBtn = document.getElementById('wl-open-family-sync');
@@ -177,16 +187,24 @@
   }
 
   function decorateLockedButtons() {
-    if (!apiInfo.stripeEnabled || passState.active) return;
+    if (!isPaywallActive() || (passState.active && !freePreviewMode)) return;
     document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(el => {
       const modId = el.getAttribute('data-start-mod') || el.getAttribute('data-jump-mod');
-      if (isModuleLocked(modId) && !el.dataset.wlLocked) {
-        el.dataset.wlLocked = '1';
+      if (isModuleLocked(modId)) {
+        if (!el.dataset.wlLocked) {
+          el.dataset.wlLocked = '1';
+          const cta = el.querySelector('[data-mod-cta]');
+          if (cta) {
+            cta.textContent = '🔒 Unlock →';
+          } else if (el.tagName === 'BUTTON') {
+            el.textContent = '🔒 Unlock';
+          }
+        }
+      } else if (!el.dataset.wlFreeTag) {
+        el.dataset.wlFreeTag = '1';
         const cta = el.querySelector('[data-mod-cta]');
-        if (cta) {
-          cta.textContent = '🔒 Unlock →';
-        } else if (el.tagName === 'BUTTON') {
-          el.textContent = '🔒 Unlock';
+        if (cta && !cta.textContent.includes('Free')) {
+          cta.textContent = cta.textContent.replace('→', '· Free →');
         }
       }
     });
@@ -296,7 +314,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
             <span>🔒 Secured by Stripe &middot; Automatic email receipt &middot; Promo codes supported</span>
-            <span>Try 3 puzzles free first &middot; All digital pass sales are final</span>
+            <span>Try 3 puzzles free first &middot; One-time payment, zero subscriptions</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">

@@ -254,6 +254,7 @@ async function handleApi(request, env, url) {
       mode: 'worker',
       managedAI: !!env.GEMINI_API_KEY,
       stripeEnabled: !!env.STRIPE_SECRET_KEY,
+      paywallEnabled: env.PAYWALL_ENABLED === 'true' || !!env.STRIPE_SECRET_KEY,
       stripeMode: env.STRIPE_SECRET_KEY ? (env.STRIPE_SECRET_KEY.startsWith('sk_live_') ? 'live' : 'test') : 'off',
       vipEnabled: !!env.VIP_HOST_CODE,
       kvEnabled: !!env.STORE,

@@ -119,8 +119,12 @@ for (const f of seoFiles) {
   assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
   assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
   assert.ok(!/30-day|refund guarantee|satisfaction guarantee/i.test(content), `${f} must not promise refunds`);
+  if (f !== 'pricing.html') {
+    assert.ok(!/all sales final|final sale|non-refundable/i.test(content), `${f} must not repeat final-sale copy (keep in /pricing FAQ only)`);
+  }
 }
 assert.ok(indexHtml.includes('id="pricing"') && indexHtml.includes('data-wl-buy-direct="family"') && indexHtml.includes('WLCloud.canStartModule'), 'index.html missing Homepage pricing / WLCloud paywall guard');
+assert.ok(!/Private local storage|Methodology, beta norms &amp; independence notice|all sales final/i.test(indexHtml), 'index.html must not contain cluttered footer notices or repeated all-sales-final copy');
 console.log(`   ✓ All ${seoFiles.length} static SEO/GEO, pricing & trust pages generated & clean`);
 
 // Verify all 8 Archetype illustrations exist (4 inclusive characters + 4 symbolic still-life)

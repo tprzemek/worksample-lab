@@ -2356,24 +2356,15 @@
               </div>
             </div>
           </div>
-          <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span><strong class="text-[var(--foreground)]">Worksample Lab</strong> &middot; Independent &amp; unaffiliated &middot; Ages 14+ &middot; Private local storage</span>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <a href="/pricing" class="font-semibold text-[var(--foreground)] hover:underline">Pricing</a>
-                <a href="/about" class="font-semibold text-[var(--foreground)] hover:underline">About Us</a>
-                <a href="/contact" class="font-semibold text-[var(--foreground)] hover:underline">Contact &amp; Support</a>
-                <a href="/about#methodology" class="hover:text-[var(--foreground)] hover:underline">Methodology</a>
-                <a href="/about#privacy" class="hover:text-[var(--foreground)] hover:underline">Privacy &amp; Terms</a>
-              </div>
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+            <span>&copy; 2026 <strong class="text-[var(--foreground)]">Worksample Lab</strong> &middot; Personal &amp; family career discovery</span>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a href="/pricing" class="font-semibold text-[var(--foreground)] hover:underline">Pricing</a>
+              <a href="/about" class="font-semibold text-[var(--foreground)] hover:underline">About Us</a>
+              <a href="/contact" class="font-semibold text-[var(--foreground)] hover:underline">Contact &amp; Support</a>
+              <a href="/about#methodology" class="hover:text-[var(--foreground)] hover:underline">Methodology</a>
+              <a href="/about#privacy" class="hover:text-[var(--foreground)] hover:underline">Privacy &amp; Terms</a>
             </div>
-            <details class="text-[11px] leading-relaxed">
-              <summary class="cursor-pointer font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] select-none">Methodology, beta norms &amp; independence notice</summary>
-              <div class="pt-2 space-y-1.5">
-                <p><strong>Research Background &amp; Independence:</strong> Worksample Lab is an independent, original digital assessment inspired by over a century of published psychometric worksample research across spatial, inductive, associative, and fluency testing. It is <strong>not affiliated with, endorsed by, or derived from proprietary test items or scoring norms</strong> of any third-party foundation or testing organization.</p>
-                <p><strong>Scope &amp; Beta Norms Notice:</strong> Scores represent a 0&ndash;99 <em>Relative Aptitude Index (Beta)</em> calibrated to task benchmarks rather than clinically normed population percentiles. Designed strictly for personal career discovery, education, and family exploration &mdash; <strong>not</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates for exploration only.</p>
-              </div>
-            </details>
           </div>
         </footer>
       `;
@@ -3021,7 +3012,7 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
               <span>&#128274; Secure Stripe checkout &middot; Apple Pay, Google Pay, Link &amp; Cards &middot; Instant pass code</span>
-              <span>First 3 puzzles always free &middot; One-time purchase (all sales final)</span>
+              <span>First 3 puzzles always free &middot; One-time payment, zero subscriptions</span>
             </div>
           </div>
 
@@ -7438,6 +7429,7 @@ if (typeof module !== 'undefined') module.exports = QR;
     mode: 'static',
     managedAI: false,
     stripeEnabled: false,
+    paywallEnabled: false,
     vipEnabled: false,
     kvEnabled: false,
     freeModules: ['sv', 'id', 'ir'],
@@ -7445,6 +7437,7 @@ if (typeof module !== 'undefined') module.exports = QR;
   };
 
   let passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+  const freePreviewMode = new URLSearchParams(window.location.search).get('free_preview') === '1';
   let activeRoomCode = localStorage.getItem(ROOM_CODE_KEY) || '';
   let counselorHistory = [];
   let modalOpen = null; // null | 'pass' | 'family' | 'counselor'
@@ -7473,13 +7466,21 @@ if (typeof module !== 'undefined') module.exports = QR;
     return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
+  function isPaywallActive() {
+    return !!(apiInfo.paywallEnabled || apiInfo.stripeEnabled || freePreviewMode);
+  }
+
   function isModuleLocked(modId) {
-    if (!apiInfo.stripeEnabled) return false;
-    if (passState.active) return false;
+    if (!isPaywallActive()) return false;
+    if (passState.active && !freePreviewMode) return false;
     return !(apiInfo.freeModules || ['sv', 'id', 'ir']).includes(modId);
   }
 
   async function refreshPassStatus() {
+    if (freePreviewMode) {
+      passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+      return;
+    }
     const token = localStorage.getItem(PASS_TOKEN_KEY);
     if (!token || apiInfo.mode !== 'worker') {
       passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
@@ -7571,18 +7572,18 @@ if (typeof module !== 'undefined') module.exports = QR;
     const { slot } = ensurePortalRoot();
     if (!slot) return;
 
-    const sig = `${passState.active ? (passState.tier + ':' + passState.aiCreditsRemaining) : 'free'}|${activeRoomCode}|${apiInfo.stripeEnabled}|${apiInfo.managedAI}|${apiInfo.kvEnabled}`;
+    const sig = `${passState.active ? (passState.tier + ':' + passState.aiCreditsRemaining) : 'free'}|${activeRoomCode}|${apiInfo.stripeEnabled}|${isPaywallActive()}|${apiInfo.managedAI}|${apiInfo.kvEnabled}`;
     if (slot.dataset.wlSig === sig && slot.childElementCount > 0) return;
     slot.dataset.wlSig = sig;
 
     const passLabel = passState.active
       ? (passState.tier === 'vip' ? '✓ VIP' : `✓ ${(passState.tier || 'Pass').toUpperCase()}`)
-      : (apiInfo.stripeEnabled ? 'Unlock · $29' : 'Pricing');
+      : (isPaywallActive() ? 'Unlock · $29' : 'Pricing');
 
     slot.innerHTML = `
       ${apiInfo.kvEnabled ? `<button id="wl-open-family-sync" title="Sync profiles across phones with a QR code" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${activeRoomCode ? `QR · ${escHtml(activeRoomCode)}` : 'QR Sync'}</button>` : ''}
       ${apiInfo.managedAI ? `<button id="wl-open-counselor" title="Chat with the AI Career Guide" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">AI Guide</button>` : ''}
-      <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (apiInfo.stripeEnabled ? 'btn-primary' : 'btn-secondary')} px-3 py-1.5 rounded-lg text-xs font-semibold">${passLabel}</button>
+      <button id="wl-open-pass" class="${passState.active ? 'btn-secondary' : (isPaywallActive() ? 'btn-primary' : 'btn-secondary')} px-3 py-1.5 rounded-lg text-xs font-semibold">${passLabel}</button>
     `;
 
     const famBtn = document.getElementById('wl-open-family-sync');
@@ -7602,16 +7603,24 @@ if (typeof module !== 'undefined') module.exports = QR;
   }
 
   function decorateLockedButtons() {
-    if (!apiInfo.stripeEnabled || passState.active) return;
+    if (!isPaywallActive() || (passState.active && !freePreviewMode)) return;
     document.querySelectorAll('[data-start-mod],[data-jump-mod]').forEach(el => {
       const modId = el.getAttribute('data-start-mod') || el.getAttribute('data-jump-mod');
-      if (isModuleLocked(modId) && !el.dataset.wlLocked) {
-        el.dataset.wlLocked = '1';
+      if (isModuleLocked(modId)) {
+        if (!el.dataset.wlLocked) {
+          el.dataset.wlLocked = '1';
+          const cta = el.querySelector('[data-mod-cta]');
+          if (cta) {
+            cta.textContent = '🔒 Unlock →';
+          } else if (el.tagName === 'BUTTON') {
+            el.textContent = '🔒 Unlock';
+          }
+        }
+      } else if (!el.dataset.wlFreeTag) {
+        el.dataset.wlFreeTag = '1';
         const cta = el.querySelector('[data-mod-cta]');
-        if (cta) {
-          cta.textContent = '🔒 Unlock →';
-        } else if (el.tagName === 'BUTTON') {
-          el.textContent = '🔒 Unlock';
+        if (cta && !cta.textContent.includes('Free')) {
+          cta.textContent = cta.textContent.replace('→', '· Free →');
         }
       }
     });
@@ -7721,7 +7730,7 @@ if (typeof module !== 'undefined') module.exports = QR;
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] px-1">
             <span>🔒 Secured by Stripe &middot; Automatic email receipt &middot; Promo codes supported</span>
-            <span>Try 3 puzzles free first &middot; All digital pass sales are final</span>
+            <span>Try 3 puzzles free first &middot; One-time payment, zero subscriptions</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)]">

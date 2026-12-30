@@ -931,7 +931,7 @@ function renderFooterLinks() {
           <a href="/about#methodology" class="hover:underline">Methodology</a>
           <a href="/about#privacy" class="hover:underline">Privacy &amp; Terms</a>
         </div>
-        <span>Independent &amp; unaffiliated &middot; Ages 14+ &middot; Not for employment screening</span>
+        <span>&copy; 2026 Worksample Lab &middot; Personal &amp; family career discovery</span>
       </div>
     </footer>
   `;
@@ -1392,7 +1392,7 @@ export function renderAboutPageHtml(baseUrl) {
           <li><strong>Local-First Browser Memory:</strong> Your profiles, names, and puzzle scores stay saved privately in your browser by default, and you can clear all data in one click anytime.</li>
           <li><strong>Temporary QR Family Sync Rooms:</strong> If you optionally launch a Family Sync Room to play across multiple phones, room payloads are stored temporarily and automatically expire and delete after 7 days.</li>
           <li><strong>Zero Tracking Ads or Data Resale:</strong> We never sell personal test scores or email addresses to recruiters, ad networks, or data brokers.</li>
-          <li><strong>Try Before You Buy (All Sales Final):</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are processed securely via Stripe and unlock full digital access immediately — therefore all purchases are final and non-refundable.</li>
+          <li><strong>Try Before You Buy:</strong> You can explore our live Sample Report and complete 3 timed cognitive puzzles plus your 2&times;2 Archetype free before purchasing. Paid Solo (\$29), Family (\$49), and Coach (\$149) passes are one-time payments processed securely via Stripe with instant access and zero recurring subscriptions.</li>
         </ul>
       </article>
 
@@ -1524,7 +1524,7 @@ export function renderContactPageHtml(baseUrl) {
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h2 class="font-display text-base font-semibold">Try 3 Puzzles Free First</h2>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">All paid passes unlock full digital access immediately and are final sale — so we encourage trying our 3 free puzzles and Sample Report first.</p>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Try our 3 free timed puzzles and live Sample Report anytime with zero signup before unlocking the full battery.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">

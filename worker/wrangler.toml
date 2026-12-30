@@ -73,4 +73,5 @@ id = "bc3f307c5890405890b372f5a41ff7ca"
 
 [vars]
 PUBLIC_URL = "https://worksample-lab.tprapps.workers.dev"
+PAYWALL_ENABLED = "true"
 GEMINI_MODEL = "gemini-2.5-flash"
