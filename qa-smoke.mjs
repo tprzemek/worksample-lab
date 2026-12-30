@@ -112,6 +112,12 @@ const seoFiles = [
   'free-idea-fluency-test.html',
   'free-number-series-test.html'
 ];
+const cloudSrc = fs.readFileSync(path.join(__dirname, 'src', 'cloud-runtime.js'), 'utf8');
+const freeModsMatch = cloudSrc.match(/freeModules:\s*\[([^\]]+)\]/);
+assert.ok(freeModsMatch, 'Could not parse freeModules from src/cloud-runtime.js');
+const freeModules = [...freeModsMatch[1].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m => m[1]);
+assert.deepEqual(freeModules, ['sv', 'id'], 'Expected freeModules to be [sv, id]');
+
 for (const f of seoFiles) {
   const fp = path.join(pubDir, f);
   assert.ok(fs.existsSync(fp), `Missing SEO page ${f}`);
@@ -119,13 +125,39 @@ for (const f of seoFiles) {
   assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
   assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
   assert.ok(!/30-day|refund guarantee|satisfaction guarantee/i.test(content), `${f} must not promise refunds`);
+  assert.ok(!/\b(?:3 free|three free|3 starter)\b/i.test(content), `${f} contains stale "3 free" copy (free tier is ${freeModules.length} puzzles)`);
   if (f !== 'pricing.html') {
     assert.ok(!/all sales final|final sale|non-refundable/i.test(content), `${f} must not repeat final-sale copy (keep in /pricing FAQ only)`);
   }
+  // Every /?module=... deep-link across static pages must point ONLY to an unlocked FREE_MODULE
+  for (const m of content.matchAll(/href="\/\?module=([a-z0-9_-]+)"/gi)) {
+    assert.ok(freeModules.includes(m[1]), `${f} links to locked module /?module=${m[1]} (only ${freeModules.join(', ')} are free!)`);
+  }
 }
+
+// Verify /guides Free Puzzles section matches FREE_MODULES count & slugs (no paid puzzles advertised as free)
+const guidesHtml = fs.readFileSync(path.join(pubDir, 'guides.html'), 'utf8');
+const freeGridMatch = guidesHtml.match(/data-wl-free-puzzles-grid[^>]*>([\s\S]*?)<\/section>/);
+assert.ok(freeGridMatch, 'guides.html missing [data-wl-free-puzzles-grid] section');
+const freeGridHrefs = [...freeGridMatch[1].matchAll(/<a\s+href="\/([^"]+)"/g)].map(m => m[1]);
+assert.equal(freeGridHrefs.length, freeModules.length, `/guides Free Puzzles grid has ${freeGridHrefs.length} cards (${freeGridHrefs.join(', ')}), expected ${freeModules.length} matching FREE_MODULES`);
+assert.ok(!freeGridHrefs.includes('free-number-series-test'), '/guides Free Puzzles grid must NOT include locked Number Series test');
+
+// Verify free-number-series-test.html does NOT falsely claim to be a Free puzzle, and footers omit it from Free column
+const nsHtml = fs.readFileSync(path.join(pubDir, 'free-number-series-test.html'), 'utf8');
+const nsTitle = (nsHtml.match(/<title>([^<]+)<\/title>/i) || [])[1] || '';
+const nsH1 = (nsHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
+assert.ok(!/\bfree\b/i.test(nsTitle) && !/\bfree\b/i.test(nsH1), `free-number-series-test.html title/H1 must not promise a free Number Series puzzle (title="${nsTitle}", h1="${nsH1}")`);
+assert.ok(nsHtml.includes('Worksample Guide'), 'free-number-series-test.html should be categorized as Worksample Guide');
+for (const [label, html] of [['index.html', indexHtml], ['guides.html', guidesHtml]]) {
+  const freeFooterCol = html.match(/Free 2-Min Puzzles &amp; Tools<\/div>([\s\S]*?)<\/div>\s*<\/div>/);
+  assert.ok(freeFooterCol, `${label} missing Free 2-Min Puzzles & Tools footer column`);
+  assert.ok(!freeFooterCol[1].includes('/free-number-series-test'), `${label} footer Free column must NOT list locked /free-number-series-test`);
+}
+
 assert.ok(indexHtml.includes('id="pricing"') && indexHtml.includes('data-wl-buy-direct="family"') && indexHtml.includes('WLCloud.canStartModule'), 'index.html missing Homepage pricing / WLCloud paywall guard');
-assert.ok(!/Private local storage|Methodology, beta norms &amp; independence notice|all sales final/i.test(indexHtml), 'index.html must not contain cluttered footer notices or repeated all-sales-final copy');
-console.log(`   ✓ All ${seoFiles.length} static SEO/GEO, pricing & trust pages generated & clean`);
+assert.ok(!/Private local storage|Methodology, beta norms &amp; independence notice|all sales final|\b(?:3 free|three free|3 starter)\b/i.test(indexHtml), 'index.html must not contain cluttered footer notices, repeated all-sales-final copy, or stale 3-free copy');
+console.log(`   ✓ All ${seoFiles.length} static SEO/GEO, pricing & trust pages generated, clean & aligned with ${freeModules.length} FREE_MODULES (${freeModules.join(', ')})`);
 
 // Verify all 8 Archetype illustrations exist (4 inclusive characters + 4 symbolic still-life)
 const imgFiles = [
@@ -181,8 +213,9 @@ assert.equal(info.stripeEnabled, true);
 assert.equal(info.stripeMode, 'test');
 assert.equal(info.tiers.length, 3);
 assert.equal(info.tiers[1].price, '$49');
+assert.deepEqual(info.freeModules, freeModules, 'Worker /api/info freeModules must match cloud-runtime.js freeModules');
 assert.ok(!info.tiers[0].perks.some(p => /AI Aptitude Counselor/i.test(p)), 'Tier perks must not promise AI Counselor when GEMINI_API_KEY is unset');
-console.log('   ✓ GET /api/info OK (3 lifetime tiers, Stripe enabled, truthful perks)');
+console.log('   ✓ GET /api/info OK (3 lifetime tiers, Stripe enabled, truthful perks, freeModules synced)');
 
 // /api/checkout (verify Stripe Checkout payload & same-origin custom-domain return URLs)
 const origFetch = globalThis.fetch;

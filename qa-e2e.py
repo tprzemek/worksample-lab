@@ -13,6 +13,7 @@ Exercises EVERY critical user flow against the real Cloudflare Worker + compiled
   9. QR Family Sync Room (Create Room -> verify QR SVG >= 150x150px -> Upload -> Pull -> Copy Link)
  10. Dedicated /pricing page (1-click Stripe Checkout + Light/Dark theme sync)
  11. /contact live form submission + /guides + /about + all key life-stage SEO pages
+ 12. Fresh unpaid user click-through from /guides Free Puzzles -> live puzzle launch (0 paywalls)
 """
 
 import json
@@ -347,11 +348,43 @@ def main():
                 assert_all_images_loaded(page, route)
             print(f"   ✓ Flow 11: /contact live submit + {len(seo_routes)} static editorial/hub/trust pages OK")
 
+            # ------------------------------------------------------------------
+            # FLOW 12: Fresh UNPAID User Click-Through from /guides Free Puzzles
+            # Proves every puzzle advertised as Free on /guides actually launches
+            # unlocked (#btn-begin-test) with ZERO paywall modal!
+            # ------------------------------------------------------------------
+            unpaid_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            unpaid_page = unpaid_ctx.new_page()
+            unpaid_page.on("pageerror", on_page_error)
+            unpaid_page.on("console", on_console)
+
+            unpaid_page.goto(f"{BASE}/guides", wait_until="load")
+            free_cards = unpaid_page.locator("[data-wl-free-puzzles-grid] a")
+            card_count = free_cards.count()
+            assert card_count == 2, f"/guides advertised {card_count} free puzzles, expected exactly 2!"
+            free_hrefs = [free_cards.nth(i).get_attribute("href") for i in range(card_count)]
+            assert "/free-number-series-test" not in free_hrefs, "Locked Number Series must NOT appear in /guides Free Puzzles!"
+
+            for href in free_hrefs:
+                unpaid_page.goto(f"{BASE}{href}", wait_until="load")
+                cta = unpaid_page.locator("a[href^='/?module=']").first
+                assert cta.count() == 1, f"{href} missing /?module= launch CTA"
+                cta.click()
+                unpaid_page.wait_for_selector("#btn-begin-test")
+                assert unpaid_page.locator("#wl-close-modal").count() == 0, f"Free puzzle {href} hit a paywall modal for an unpaid user!"
+
+            # Also verify /free-number-series-test honestly frames itself as a Worksample Guide (not a Free test)
+            unpaid_page.goto(f"{BASE}/free-number-series-test", wait_until="load")
+            ns_h1 = unpaid_page.locator("h1").inner_text()
+            assert "free" not in ns_h1.lower(), f"/free-number-series-test H1 falsely promises free test: {ns_h1}"
+            unpaid_ctx.close()
+            print(f"   ✓ Flow 12: Fresh unpaid user click-through from /guides ({', '.join(free_hrefs)}) launched unlocked with 0 paywalls")
+
             browser.close()
 
         assert not page_errors, f"Uncaught page errors detected:\n" + "\n".join(page_errors)
         assert not console_errors, f"Browser console errors detected:\n" + "\n".join(console_errors)
-        print("\nALL 11 REAL-BROWSER E2E USER FLOWS PASSED WITH ZERO ERRORS!")
+        print("\nALL 12 REAL-BROWSER E2E USER FLOWS PASSED WITH ZERO ERRORS!")
     finally:
         srv.terminate()
         try:

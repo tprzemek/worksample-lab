@@ -321,7 +321,7 @@ export const SEO_PAGES = [
       <p>From there, your Work Style (Team Generalist vs. Independent Specialist) and the remaining channels fine-tune whether a Spatial Inventor thrives as a solo bespoke furniture maker or a VP of Product Design leading 25 people.</p>
     `,
     faqs: [
-      ['Can I see my 2×2 Archetype for free?', 'Yes. Play the 3 free starter puzzles (about 6 minutes, no signup) and your 2×2 Archetype and live radar appear right away.'],
+      ['Can I see my 2×2 Archetype for free?', 'Yes. Play the 2 free starter puzzles (about 3.5 minutes, no signup) and your 2×2 Archetype and #1 career match appear right away.'],
       ['What if I land right in the middle (45–55)?', 'Bridge profiles are huge assets in cross-functional roles like Product Management, Construction Development, or UX Research because you translate effortlessly between builders and strategists.']
     ]
   },
@@ -343,7 +343,7 @@ export const SEO_PAGES = [
     relatedSlugs: ['best-career-aptitude-tests', 'highlands-ability-battery-alternative', 'family-aptitude-test'],
     comparisonRows: [
       ['Time & Format', '6–8 hrs across 2 days in person', '~15 min in any browser (save & resume)'],
-      ['Typical Cost', '~$950 per person + travel', '3 free · $29 Solo · $49 Family (up to 6)'],
+      ['Typical Cost', '~$950 per person + travel', '2 free · $29 Solo · $49 Family (up to 6)'],
       ['Physical Dexterity', 'Live pegboard & tweezer tests', 'Cognitive & auditory channels only'],
       ['Family Compare', 'Separate $950 bookings', 'Overlaid Family Radar, 2×2 Matrix & QR Sync']
     ],
@@ -523,16 +523,16 @@ export const SEO_PAGES = [
   },
 
   // =========================================================================
-  // 12. QUICK MICRO-TOOL BRIEFING (~290 words — Number Series)
+  // 12. WORKSAMPLE GUIDE (~290 words — Number Series, included in full battery)
   // =========================================================================
   {
     slug: 'free-number-series-test',
-    category: 'Free 2-Min Puzzle',
-    shortLabel: 'Number Series (2m)',
-    title: 'Free Quantitative Number Series Aptitude Test Online (2 Min) | Worksample Lab',
-    description: '10 progressive number sequences in 2 minutes. Tests quantitative pattern intuition, not memorized school formulas. Free, instant, zero signup.',
-    h1: 'Free Quantitative Number Series Test (2 Minutes)',
-    subtitle: '10 progressive integer sequences — measuring quantitative pattern intuition, not high school math drills.',
+    category: 'Worksample Guide',
+    shortLabel: 'Number Series Guide',
+    title: 'Quantitative Number Series Aptitude Test: What It Measures | Worksample Lab',
+    description: 'How progressive integer sequences measure quantitative pattern intuition rather than memorized school formulas — included in the full 11-puzzle Worksample Lab battery.',
+    h1: 'Quantitative Number Series: Pattern Intuition vs. School Math',
+    subtitle: '10 progressive integer sequences inside the full 11-puzzle battery — measuring quantitative pattern intuition, not high school math drills.',
     ctaHref: '/?from=ns-guide',
     ctaLabel: 'Try 2 Free Puzzles First →',
     relatedSlugs: ['free-paper-folding-test', 'free-idea-fluency-test', 'career-aptitude-test-for-adults'],
@@ -540,10 +540,11 @@ export const SEO_PAGES = [
     bodyHtml: `
       <p>Lots of smart adults got a rough grade in high school calculus and spent ten years calling themselves "bad at math" — then score an 84 on Number Series. School math grades heavily on memorized notation and long arithmetic. Progressive number sequences strip all of that out to test pure <strong>quantitative pattern spotting</strong>.</p>
       <p>High scorers tend to enjoy roles where numbers model real-world systems: data science, actuarial risk, quant finance, trading, economics, supply chain, and engineering. Lower scorers get an equally freeing takeaway: stop forcing yourself into spreadsheet-heavy careers just because they sound lucrative, and lean into qualitative diagnosis, narrative, design, leadership, or physical craft instead.</p>
-      <p>Skip the calculator so the reading stays clean — every sequence uses simple whole numbers.</p>
+      <p>Number Series is one of the 11 timed puzzles in the full Worksample Lab battery. Skip the calculator when you play it so the reading stays clean — every sequence uses simple whole numbers. Start with our 2 free starter puzzles (<a href="/free-paper-folding-test">3D Paper Folding</a> and <a href="/free-idea-fluency-test">Idea Fluency</a>) to see your live 2×2 Archetype first.</p>
     `,
     faqs: [
-      ['Can I use a calculator?', 'Best to skip it — every sequence uses clean integers designed for spotting patterns mentally, not tedious arithmetic.']
+      ['Can I use a calculator?', 'Best to skip it — every sequence uses clean integers designed for spotting patterns mentally, not tedious arithmetic.'],
+      ['Is Number Series included in the free starter puzzles?', 'Start with 2 free starter puzzles (3D Paper Folding and Idea Fluency) to unlock your live 2×2 Archetype and #1 career match, then unlock Number Series and all 11 puzzles with a one-time Lifetime Pass.']
     ]
   },
 
@@ -905,7 +906,6 @@ function renderFooterLinks() {
             <a href="/" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">Start Full Battery / Sample Report</a>
             <a href="/free-paper-folding-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">3D Paper Folding Test (2m)</a>
             <a href="/free-idea-fluency-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Idea Fluency Sprint (90s)</a>
-            <a href="/free-number-series-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Number Series Test (2m)</a>
             <a href="/what-career-fits-my-brain" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">4 Cognitive Archetypes</a>
             <a href="/family-aptitude-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Family &amp; Teen Guide</a>
           </div>
@@ -1160,16 +1160,17 @@ export function renderGuidesHubHtml(pages, baseUrl) {
     'ai-proof-careers-aptitude-guide',
     'career-change-at-30-40-without-degree'
   ];
+  const freePuzzleSlugs = ['free-paper-folding-test', 'free-idea-fluency-test'];
   const stageGuides = stageOrder.map(s => pages.find(p => p.slug === s)).filter(Boolean);
-  const microTools = pages.filter(p => p.slug.startsWith('free-'));
-  const compareGuides = pages.filter(p => !stageOrder.includes(p.slug) && !p.slug.startsWith('free-'));
+  const microTools = freePuzzleSlugs.map(s => pages.find(p => p.slug === s)).filter(Boolean);
+  const compareGuides = pages.filter(p => !stageOrder.includes(p.slug) && !freePuzzleSlugs.includes(p.slug));
 
   const hubSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Career Direction Guides by Life Stage, Comparisons & Free Puzzles | Worksample Lab',
     url: canonical,
-    description: 'Honest career direction guides for high school juniors & seniors, college students, new grads, young professionals, and career switchers (30–45), plus free 2-minute cognitive puzzles.',
+    description: 'Honest career direction guides for high school juniors & seniors, college students, new grads, young professionals, and career switchers (30–45), plus 2 free cognitive starter puzzles.',
     hasPart: pages.map(p => ({
       '@type': 'Article',
       headline: p.h1,
@@ -1190,7 +1191,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
           <p class="text-xs sm:text-sm text-[#625A52] dark:text-[#ACA397] leading-relaxed">${p.subtitle}</p>
         </div>
         <div class="text-xs font-semibold text-[#1B4338] dark:text-[#59B394] pt-2 border-t border-[#ECE5D8] dark:border-[#2D2823]">
-          ${p.slug.startsWith('free-') ? 'Try puzzle &rarr;' : 'Read &rarr;'}
+          ${freePuzzleSlugs.includes(p.slug) ? 'Try puzzle &rarr;' : 'Read &rarr;'}
         </div>
       </a>
     `;
@@ -1202,7 +1203,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Career Direction Guides by Life Stage &amp; Free Puzzles | Worksample Lab</title>
-  <meta name="description" content="Practical career direction guides for high schoolers, college students, new grads, young pros, and career switchers (30–45) — plus free 2-minute cognitive puzzles and honest test comparisons." />
+  <meta name="description" content="Practical career direction guides for high schoolers, college students, new grads, young pros, and career switchers (30–45) — plus 2 free cognitive starter puzzles and honest test comparisons." />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:title" content="Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | Worksample Lab" />
   <meta property="og:description" content="Pick your stage — High School, College, After College, Young Pro, or Career Switcher — and find work that fits how your brain actually works." />
@@ -1248,9 +1249,9 @@ export function renderGuidesHubHtml(pages, baseUrl) {
       <section class="space-y-4">
         <div class="space-y-1">
           <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Try It First &middot; Zero Signup</div>
-          <h2 class="font-display text-2xl font-semibold">Free 2-Minute Cognitive Puzzles</h2>
+          <h2 class="font-display text-2xl font-semibold">2 Free Starter Cognitive Puzzles</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div data-wl-free-puzzles-grid class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${microTools.map(renderCard).join('')}
         </div>
       </section>

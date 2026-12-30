@@ -903,7 +903,7 @@
       window.history.replaceState({}, '', '/');
     }
 
-    // Handle Free Micro-Tool deep-link (?module=sv|id|ns)
+    // Handle Free Micro-Tool deep-link (?module=sv|id)
     const modParam = params.get('module');
     if (modParam) {
       const targetBtn = document.querySelector(`[data-start-mod="${CSS.escape(modParam)}"]`);

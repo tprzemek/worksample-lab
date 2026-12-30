@@ -2338,7 +2338,6 @@
               <div class="flex flex-col gap-1.5">
                 <a href="/free-paper-folding-test" class="hover:text-[var(--foreground)] hover:underline">3D Paper Folding Test (2m)</a>
                 <a href="/free-idea-fluency-test" class="hover:text-[var(--foreground)] hover:underline">Idea Fluency Sprint (90s)</a>
-                <a href="/free-number-series-test" class="hover:text-[var(--foreground)] hover:underline">Number Series Test (2m)</a>
                 <a href="/what-career-fits-my-brain" class="hover:text-[var(--foreground)] hover:underline">4 Cognitive Archetypes</a>
                 <a href="/family-aptitude-test" class="hover:text-[var(--foreground)] hover:underline">Family &amp; Teen Guide</a>
               </div>
@@ -8362,7 +8361,7 @@ if (typeof module !== 'undefined') module.exports = QR;
       window.history.replaceState({}, '', '/');
     }
 
-    // Handle Free Micro-Tool deep-link (?module=sv|id|ns)
+    // Handle Free Micro-Tool deep-link (?module=sv|id)
     const modParam = params.get('module');
     if (modParam) {
       const targetBtn = document.querySelector(`[data-start-mod="${CSS.escape(modParam)}"]`);
