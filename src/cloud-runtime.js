@@ -126,20 +126,17 @@
 
   function syncPaywallVisibility() {
     document.querySelectorAll('[data-wl-hide-if-paid]').forEach(el => {
-      el.style.display = passState.active ? 'none' : '';
+      const want = passState.active ? 'none' : '';
+      if (el.style.display !== want) el.style.display = want;
     });
     document.querySelectorAll('[data-wl-show-if-paid]').forEach(el => {
-      el.style.display = passState.active ? '' : 'none';
+      const want = passState.active ? '' : 'none';
+      if (el.style.display !== want) el.style.display = want;
     });
     document.querySelectorAll('[data-wl-pass-label]').forEach(el => {
       if (passState.active) {
         const lbl = passState.tier === 'vip' ? 'VIP Unlimited' : `${(passState.tier || 'Lifetime').toUpperCase()} Pass Active`;
-        el.textContent = lbl;
-      }
-    });
-    document.querySelectorAll('[data-wl-buy-direct]').forEach(btn => {
-      if (apiInfo.mode === 'worker' && !apiInfo.stripeEnabled && !btn.dataset.wlOrigText) {
-        btn.dataset.wlOrigText = btn.textContent;
+        if (el.textContent !== lbl) el.textContent = lbl;
       }
     });
   }
@@ -792,13 +789,18 @@
   }, true);
 
   // Observe DOM updates from the core SPA to hydrate header cloud controls, sync upsell banners, decorate locked buttons & push anonymized norms
-  const obs = new MutationObserver(() => {
-    renderCloudBar();
-    decorateLockedButtons();
-    syncPaywallVisibility();
-    submitNewNormsAnonymously();
-  });
   const appEl = document.getElementById('app');
+  const obs = new MutationObserver(() => {
+    obs.disconnect();
+    try {
+      renderCloudBar();
+      decorateLockedButtons();
+      syncPaywallVisibility();
+      submitNewNormsAnonymously();
+    } finally {
+      if (appEl) obs.observe(appEl, { childList: true, subtree: true });
+    }
+  });
   if (appEl) obs.observe(appEl, { childList: true, subtree: true });
 
   // Bootstrap cloud capabilities + URL deep-links (?session_id=, ?checkout=cancelled, ?buy=, ?family=, ?module=)

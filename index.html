@@ -267,18 +267,6 @@
         whatItMeasures: 'Inductive reasoning speed — how quickly you sense a unifying thread running through disparate facts. Crucial in troubleshooting, medical diagnosis, consulting, investigative work, and fast strategic synthesis.'
       },
       {
-        id: 'ar',
-        code: 'LOG',
-        name: 'Logical Structuring',
-        worksample: 'Systems Ordering',
-        cluster: 'Reasoning',
-        durationLabel: '~2.5 min',
-        lowPole: 'Intuitive / Fluid',
-        highPole: 'Systematic Organizer',
-        shortDesc: 'Organize jumbled concepts and deduce exact logical hierarchies.',
-        whatItMeasures: 'Analytical reasoning — the facility for arranging ideas, systems, and constraints into a clean, logical sequence. Essential in software architecture, law, research design, editing, and complex planning.'
-      },
-      {
         id: 'id',
         code: 'FLW',
         name: 'Idea Fluency',
@@ -289,6 +277,18 @@
         highPole: 'High Idea Flow',
         shortDesc: 'Generate a continuous stream of ideas on an open prompt.',
         whatItMeasures: 'Measures divergent thinking fluency — raw rate of idea flow rather than self-censorship. High Idea Fluency thrives in creative direction, entrepreneurship, writing, and teaching; lower Idea Fluency (Convergent Focus) is an asset in precision engineering, auditing, aviation, and surgery where tangential ideas can distract.'
+      },
+      {
+        id: 'ar',
+        code: 'LOG',
+        name: 'Logical Structuring',
+        worksample: 'Systems Ordering',
+        cluster: 'Reasoning',
+        durationLabel: '~2.5 min',
+        lowPole: 'Intuitive / Fluid',
+        highPole: 'Systematic Organizer',
+        shortDesc: 'Organize jumbled concepts and deduce exact logical hierarchies.',
+        whatItMeasures: 'Analytical reasoning — the facility for arranging ideas, systems, and constraints into a clean, logical sequence. Essential in software architecture, law, research design, editing, and complex planning.'
       },
       {
         id: 'gr',
@@ -7551,20 +7551,17 @@ if (typeof module !== 'undefined') module.exports = QR;
 
   function syncPaywallVisibility() {
     document.querySelectorAll('[data-wl-hide-if-paid]').forEach(el => {
-      el.style.display = passState.active ? 'none' : '';
+      const want = passState.active ? 'none' : '';
+      if (el.style.display !== want) el.style.display = want;
     });
     document.querySelectorAll('[data-wl-show-if-paid]').forEach(el => {
-      el.style.display = passState.active ? '' : 'none';
+      const want = passState.active ? '' : 'none';
+      if (el.style.display !== want) el.style.display = want;
     });
     document.querySelectorAll('[data-wl-pass-label]').forEach(el => {
       if (passState.active) {
         const lbl = passState.tier === 'vip' ? 'VIP Unlimited' : `${(passState.tier || 'Lifetime').toUpperCase()} Pass Active`;
-        el.textContent = lbl;
-      }
-    });
-    document.querySelectorAll('[data-wl-buy-direct]').forEach(btn => {
-      if (apiInfo.mode === 'worker' && !apiInfo.stripeEnabled && !btn.dataset.wlOrigText) {
-        btn.dataset.wlOrigText = btn.textContent;
+        if (el.textContent !== lbl) el.textContent = lbl;
       }
     });
   }
@@ -8217,13 +8214,18 @@ if (typeof module !== 'undefined') module.exports = QR;
   }, true);
 
   // Observe DOM updates from the core SPA to hydrate header cloud controls, sync upsell banners, decorate locked buttons & push anonymized norms
-  const obs = new MutationObserver(() => {
-    renderCloudBar();
-    decorateLockedButtons();
-    syncPaywallVisibility();
-    submitNewNormsAnonymously();
-  });
   const appEl = document.getElementById('app');
+  const obs = new MutationObserver(() => {
+    obs.disconnect();
+    try {
+      renderCloudBar();
+      decorateLockedButtons();
+      syncPaywallVisibility();
+      submitNewNormsAnonymously();
+    } finally {
+      if (appEl) obs.observe(appEl, { childList: true, subtree: true });
+    }
+  });
   if (appEl) obs.observe(appEl, { childList: true, subtree: true });
 
   // Bootstrap cloud capabilities + URL deep-links (?session_id=, ?checkout=cancelled, ?buy=, ?family=, ?module=)

@@ -6,8 +6,10 @@
   "description": "Zero-dependency Cloudflare Workers + KV + Stripe + Gemini backend for Worksample Lab",
   "scripts": {
     "build": "node ../build.mjs",
+    "test": "node ../qa-smoke.mjs",
+    "qa:e2e": "python3 ../qa-e2e.py",
     "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "node ../qa-smoke.mjs && wrangler deploy",
     "tail": "wrangler tail"
   },
   "devDependencies": {
