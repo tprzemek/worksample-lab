@@ -82,10 +82,57 @@
     } catch (_) {}
   }
 
+  function getEntrySlug() {
+    try {
+      const existing = sessionStorage.getItem('smm_entry_slug');
+      if (existing) return existing;
+      const p = new URLSearchParams(window.location.search);
+      const fromParam = (p.get('from') || '').trim();
+      const modParam = (p.get('module') || '').trim();
+      let slug = '';
+      if (fromParam) {
+        slug = fromParam;
+      } else if (modParam) {
+        slug = `module-${modParam}`;
+      } else if (document.referrer) {
+        try {
+          const ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin && ref.pathname && ref.pathname !== '/') {
+            slug = ref.pathname.replace(/^\/+|\/+$/g, '');
+          }
+        } catch (_) {}
+      }
+      if (!slug) slug = 'home';
+      sessionStorage.setItem('smm_entry_slug', slug);
+      return slug;
+    } catch (_) {
+      return 'home';
+    }
+  }
+
+  function sendFunnelOnce(event) {
+    if (apiInfo.mode !== 'worker' || !apiInfo.kvEnabled) return;
+    try {
+      const key = `smm_ev_${event}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      const payload = JSON.stringify({ slug: getEntrySlug(), event });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/funnel/event', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/funnel/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   async function submitNewNormsAnonymously() {
     if (apiInfo.mode !== 'worker' || !apiInfo.kvEnabled) return;
     const prof = getActiveProfile();
     if (!prof || !prof.scores) return;
+    const freeIds = apiInfo.freeModules || ['sv', 'id'];
+    const doneFree = freeIds.filter(id => prof.scores[id] && typeof prof.scores[id].score === 'number').length;
+    if (doneFree >= 1) sendFunnelOnce('puzzle1_done');
+    if (doneFree >= 2) sendFunnelOnce('puzzle2_done');
     let sent = {};
     try { sent = JSON.parse(localStorage.getItem(SUBMITTED_NORMS_KEY) || '{}'); } catch (_) {}
     let changed = false;
@@ -229,7 +276,7 @@
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tier: tier || 'family' })
+        body: JSON.stringify({ tier: tier || 'family', entrySlug: getEntrySlug() })
       });
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.url) {
@@ -838,6 +885,7 @@
       const res = await fetch('/api/info');
       if (res.ok) {
         apiInfo = await res.json();
+        sendFunnelOnce('landing');
       }
     } catch (_) {
       return; // Pure static offline mode — zero overhead!

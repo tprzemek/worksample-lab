@@ -60,10 +60,15 @@ run_worker_first = [
   "/free-idea-fluency-test",
   "/free-idea-fluency-test/",
   "/free-number-series-test",
-  "/free-number-series-test/"
+  "/free-number-series-test/",
+  "/career-aptitude-test-for-homeschoolers",
+  "/career-aptitude-test-for-homeschoolers/",
+  "/career-aptitude-test-for-adhd",
+  "/career-aptitude-test-for-adhd/",
+  "/smm9f4c8e2a7b1d603f8c2e5a9b4d710.txt"
 ]
 
-# Single KV namespace for Lifetime Passes, QR Family Sync Rooms, Email Captures, Contact Inbox & Norm Histograms
+# Single KV namespace for Lifetime Passes, QR Family Sync Rooms, Email Captures, Contact Inbox, Funnel Analytics & Norm Histograms
 [[kv_namespaces]]
 binding = "STORE"
 id = "bc3f307c5890405890b372f5a41ff7ca"
@@ -72,3 +77,4 @@ id = "bc3f307c5890405890b372f5a41ff7ca"
 PUBLIC_URL = "https://specmymind.com"
 PAYWALL_ENABLED = "true"
 GEMINI_MODEL = "gemini-2.5-flash"
+INDEXNOW_KEY = "smm9f4c8e2a7b1d603f8c2e5a9b4d710"

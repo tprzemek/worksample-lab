@@ -80,8 +80,43 @@ const SEO_SLUGS = [
   'family-aptitude-test',
   'free-paper-folding-test',
   'free-idea-fluency-test',
-  'free-number-series-test'
+  'free-number-series-test',
+  'career-aptitude-test-for-homeschoolers',
+  'career-aptitude-test-for-adhd'
 ];
+
+// Honest per-page lastmod dates so Google/Bing see gradual organic site growth
+const SEO_LASTMOD = {
+  '/': '2026-12-31',
+  guides: '2026-12-31',
+  'career-aptitude-test-for-homeschoolers': '2026-12-31',
+  'career-aptitude-test-for-adhd': '2026-12-31'
+};
+
+const FUNNEL_EVENTS = new Set(['landing', 'puzzle1_done', 'puzzle2_done', 'checkout_click', 'paid']);
+
+function sanitizeSlug(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/^\/+/, '').replace(/\/+$/, '').replace(/[^a-z0-9_-]/g, '-').slice(0, 80);
+  return s || 'direct';
+}
+
+async function recordFunnelEvent(env, rawSlug, event, revenueCents = 0) {
+  if (!env.STORE || !FUNNEL_EVENTS.has(event)) return;
+  try {
+    const slug = sanitizeSlug(rawSlug);
+    const raw = await env.STORE.get('funnel:stats');
+    const stats = raw ? JSON.parse(raw) : {};
+    if (!stats[slug]) {
+      stats[slug] = { landing: 0, puzzle1_done: 0, puzzle2_done: 0, checkout_click: 0, paid: 0, revenueCents: 0 };
+    }
+    stats[slug][event] = (stats[slug][event] || 0) + 1;
+    if (event === 'paid' && Number(revenueCents) > 0) {
+      stats[slug].revenueCents = (stats[slug].revenueCents || 0) + Number(revenueCents);
+    }
+    stats[slug].updatedAt = Date.now();
+    await env.STORE.put('funnel:stats', JSON.stringify(stats));
+  } catch (_) {}
+}
 
 function publicTiers(env = {}) {
   const withAI = !!env.GEMINI_API_KEY;
@@ -205,8 +240,10 @@ async function mintPaidPassForSession(env, session) {
     }
     const idxRaw = await env.STORE.get('passes:index');
     const list = idxRaw ? JSON.parse(idxRaw) : [];
-    list.unshift({ code, tier: tierKey, email, amountTotal: record.amountTotal, sessionId: session.id, createdAt: record.createdAt });
+    const entrySlug = sanitizeSlug(session.metadata?.entry_slug || 'direct');
+    list.unshift({ code, tier: tierKey, email, amountTotal: record.amountTotal, entrySlug, sessionId: session.id, createdAt: record.createdAt });
     await env.STORE.put('passes:index', JSON.stringify(list.slice(0, 500)));
+    await recordFunnelEvent(env, entrySlug, 'paid', record.amountTotal || tier.amountCents);
   } catch (_) {}
 
   return record;
@@ -283,6 +320,8 @@ async function handleApi(request, env, url) {
     const tierKey = PASS_TIERS[body.tier] ? body.tier : 'family';
     const tier = PASS_TIERS[tierKey];
     const base = resolveCheckoutOrigin(request, env, url);
+    const entrySlug = sanitizeSlug(body.entrySlug || 'direct');
+    await recordFunnelEvent(env, entrySlug, 'checkout_click');
 
     const params = new URLSearchParams({
       mode: 'payment',
@@ -295,7 +334,8 @@ async function handleApi(request, env, url) {
       'invoice_creation[enabled]': 'true',
       billing_address_collection: 'auto',
       'metadata[tier]': tierKey,
-      'metadata[product]': 'worksample_lab',
+      'metadata[product]': 'specmymind',
+      'metadata[entry_slug]': entrySlug,
       'metadata[origin]': base,
       allow_promotion_codes: 'true',
       submit_type: 'pay',
@@ -581,6 +621,65 @@ async function handleApi(request, env, url) {
     return json({ ok: true, messages: raw ? JSON.parse(raw) : [] });
   }
 
+  // 12. First-Party Zero-Cookie SEO-to-Stripe Funnel Attribution
+  if (pathname === '/api/funnel/event' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const ev = String(body.event || '').trim();
+    if (!['landing', 'puzzle1_done', 'puzzle2_done', 'checkout_click'].includes(ev)) {
+      return json({ error: 'Invalid event' }, 400);
+    }
+    await recordFunnelEvent(env, body.slug || 'direct', ev);
+    return json({ ok: true });
+  }
+
+  if (pathname === '/api/analytics/funnel' && request.method === 'GET') {
+    const vip = url.searchParams.get('vip') || '';
+    if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+    const raw = env.STORE ? await env.STORE.get('funnel:stats') : null;
+    const stats = raw ? JSON.parse(raw) : {};
+    const rows = Object.entries(stats).map(([slug, s]) => {
+      const landings = s.landing || 0;
+      const paid = s.paid || 0;
+      return {
+        slug,
+        landings,
+        puzzle1: s.puzzle1_done || 0,
+        puzzle2: s.puzzle2_done || 0,
+        checkoutClicks: s.checkout_click || 0,
+        paid,
+        revenueUsd: Number(((s.revenueCents || 0) / 100).toFixed(2)),
+        visitToPaidPct: landings > 0 ? Number(((paid / landings) * 100).toFixed(2)) : 0
+      };
+    }).sort((a, b) => (b.revenueUsd - a.revenueUsd) || (b.landings - a.landings));
+    return json({ ok: true, pages: rows });
+  }
+
+  // 13. IndexNow Instant Indexing Ping (Bing / ChatGPT Search / Yandex)
+  if (pathname === '/api/seo/ping-indexnow' && request.method === 'POST') {
+    const vip = url.searchParams.get('vip') || '';
+    if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
+      return json({ error: 'Unauthorized' }, 401);
+    }
+    const key = String(env.INDEXNOW_KEY || '').trim();
+    if (!key) return json({ error: 'INDEXNOW_KEY not configured' }, 503);
+    const baseUrl = String(env.PUBLIC_URL || url.origin).replace(/\/+$/, '');
+    const host = new URL(baseUrl).hostname;
+    const body = await request.json().catch(() => ({}));
+    const reqPaths = Array.isArray(body.paths) && body.paths.length
+      ? body.paths.map(p => String(p).startsWith('/') ? String(p) : `/${p}`)
+      : ['/', ...SEO_SLUGS.map(s => `/${s}`)];
+    const urlList = [...new Set(reqPaths)].slice(0, 100).map(p => `${baseUrl}${p === '/' ? '/' : p.replace(/\/+$/, '')}`);
+    const payload = { host, key, keyLocation: `${baseUrl}/${key}.txt`, urlList };
+    const idxRes = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return json({ ok: idxRes.ok || idxRes.status === 202, indexNowStatus: idxRes.status, submitted: urlList.length, urlList });
+  }
+
   return json({ error: 'Not found' }, 404);
 }
 
@@ -598,12 +697,20 @@ export default {
       return handleApi(request, env, url);
     }
 
-    // SEO & AI-Search Discovery (/robots.txt, /sitemap.xml, /llms.txt + SEO pages)
+    // SEO & AI-Search Discovery (/robots.txt, /sitemap.xml, /llms.txt, IndexNow key + SEO pages)
     if (request.method === 'GET' || request.method === 'HEAD') {
       const baseUrl = String(env.PUBLIC_URL || url.origin).replace(/\/+$/, '');
       const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
       const contentSignal = 'search=yes, ai-input=yes, ai-train=yes';
       const linkHeader = '</sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="describedby"; type="text/markdown"';
+
+      // IndexNow ownership verification file (e.g., /<INDEXNOW_KEY>.txt)
+      const indexNowKey = String(env.INDEXNOW_KEY || '').trim();
+      if (indexNowKey && cleanPath === `/${indexNowKey}.txt`) {
+        return new Response(indexNowKey, {
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }
+        });
+      }
 
       if (cleanPath === '/robots.txt') {
         const robots = [
@@ -620,13 +727,13 @@ export default {
       }
 
       if (cleanPath === '/sitemap.xml') {
-        const today = new Date().toISOString().slice(0, 10);
+        const defaultMod = '2026-12-30';
         const urls = [
-          { loc: `${baseUrl}/`, prio: '1.0' },
-          ...SEO_SLUGS.map(s => ({ loc: `${baseUrl}/${s}`, prio: '0.85' }))
+          { loc: `${baseUrl}/`, prio: '1.0', lastmod: SEO_LASTMOD['/'] || defaultMod },
+          ...SEO_SLUGS.map(s => ({ loc: `${baseUrl}/${s}`, prio: '0.85', lastmod: SEO_LASTMOD[s] || defaultMod }))
         ];
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-          .map(u => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${u.prio}</priority></url>`)
+          .map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>weekly</changefreq><priority>${u.prio}</priority></url>`)
           .join('\n')}\n</urlset>`;
         return new Response(xml, {
           headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }

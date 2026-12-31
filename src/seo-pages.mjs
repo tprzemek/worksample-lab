@@ -786,6 +786,104 @@ export const SEO_PAGES = [
       ['Are all tech and office careers doomed because of AI?', 'No. Routine, junior execution tasks are shrinking, while roles requiring cross-system architecture, client accountability, physical-digital integration, and ambiguous problem framing remain in strong demand.'],
       ['How do I find AI-resistant jobs that do not require another 4-year degree?', 'In your SpecMyMind report, filter the 68-role explorer by Entry Path (Hands-On / Trade or Skill / Portfolio) alongside Trades, Craft & Live Ops or Health & Science.']
     ]
+  },
+
+  // =========================================================================
+  // 18. WAVE 1 — HOMESCHOOL HIGH SCHOOLERS (~620 words — 3 min, Parent Guide)
+  // =========================================================================
+  {
+    slug: 'career-aptitude-test-for-homeschoolers',
+    datePublished: '2026-12-31',
+    dateModified: '2026-12-31',
+    category: 'Homeschool & Families',
+    byline: 'For homeschool parents planning grades 9–12 transcripts, dual enrollment, trades, or college',
+    shortLabel: 'Homeschool High School',
+    title: 'Career Aptitude Test for Homeschool High Schoolers (Timed Puzzles, Not Quizzes) | SpecMyMind',
+    description: 'Homeschooling a teen and trying to pick electives, dual-enrollment classes, trade apprenticeships, or a college major? See how 15-minute timed cognitive puzzles beat school interest surveys — and cover up to 6 family members for one $49 pass.',
+    h1: 'Career Aptitude Test for Homeschool High Schoolers: Real Cognitive Data Before Electives, College, or Trades',
+    subtitle: 'Public high schools hand out 10-minute interest surveys or school-licensed batteries. Homeschool families rarely get access to objective timed aptitude testing without spending $500–$950 per student.',
+    ctaHref: '/?from=homeschool-guide',
+    ctaLabel: 'Try 2 Free Starter Puzzles With Your Teen →',
+    relatedSlugs: ['family-aptitude-test', 'high-school-career-aptitude-test', 'youscience-alternative'],
+    comparisonRows: [
+      ['Access for Homeschoolers', 'School-district licenses or $49/student upfront', 'Self-serve in any browser — try 2 puzzles free first'],
+      ['Whole-Family Cost (3–5 people)', '$150–$250+ across separate accounts', '$49 one-time Family Pack covers up to 6 people'],
+      ['Time Required', '90 minutes in one desktop sitting', '~15 min total (pause between short 90s–2m puzzles)'],
+      ['Post-High-School Paths', 'Often skewed toward 4-year college tracks', '68 careers filterable by Degree, Portfolio, or Hands-On Trade']
+    ],
+    tableHeaders: ['What Matters to Homeschool Parents', 'School / District Platforms', 'SpecMyMind'],
+    bodyHtml: `
+      <p>One of the quiet advantages of homeschooling high school is that you actually know how your teenager learns — whether they build intricate projects in the garage, devour history books, or bounce off the walls during repetitive worksheets. The hard part shows up around 10th or 11th grade when it's time to turn those observations into real decisions: <strong>dual-enrollment college credits, trade apprenticeships, portfolio electives, or a 4-year degree</strong>.</p>
+      <p>Most free career quizzes online don't help much at 16. They ask whether a teen "enjoys working in an office" or "likes managing budgets" — questions a high schooler has zero lived experience to answer accurately.</p>
+
+      <h2 id="why-worksamples-fit-homeschool">Why Timed Cognitive Puzzles Work Better Than Interest Quizzes</h2>
+      <p>Instead of asking a teenager what jobs sound cool, timed cognitive worksamples measure how their brain handles real underlying tasks under a gentle clock: mentally unfolding 3D shapes, synthesizing clues into a diagnosis, spotting numerical sequences, generating rapid ideas in 90 seconds, and checking visual details accurately.</p>
+      <p>Because core cognitive aptitudes stabilize around ages 14–16, a 15-minute run gives homeschool parents a clean outside reference point — especially when a student is equally capable across subjects and can't tell which direction will actually energize them long-term.</p>
+
+      <h2 id="sibling-comparison">Comparing Siblings (and Parents) on One Chart</h2>
+      <p>If you homeschool more than one teen, you already know two kids using the exact same curriculum can be wired like night and day. With one <strong>\$49 Family Pack</strong> (covering up to 6 profiles, no subscription), parents and teens can each take the puzzles on their own phone or laptop, scan one QR Sync code, and overlay everyone's cognitive radar side by side.</p>
+      <p>Often the biggest relief for parents is seeing why a high-spatial, convergent teen struggles with open-ended essay prompts (they're built for engineering, avionics, architecture, or master trades), while an abstract, high-fluency sibling who dreads mechanical labs thrives in law, writing, strategy, or counseling.</p>
+
+      <h2 id="practical-homeschool-uses">3 Practical Ways to Use the Results This Semester</h2>
+      <ul>
+        <li><strong>Electives &amp; Dual Enrollment:</strong> Pick community-college or co-op courses that test-drive their top 2 cognitive lanes before committing \$60K+ to a university major.</li>
+        <li><strong>Trade &amp; Portfolio Lanes Included:</strong> Filter our 68-role Career &amp; Salary Explorer by <em>Hands-On / Trade</em> or <em>Skill / Portfolio</em> alongside traditional licensed degrees so every path gets fair, realistic pay data.</li>
+        <li><strong>Clean Printable Portfolio Record:</strong> Export a printable PDF summary to keep in your homeschool high-school planning binder or bring to an advisor meeting.</li>
+      </ul>
+    `,
+    faqs: [
+      ['What is the right age for a homeschooled student to take SpecMyMind?', 'Ages 14+ (typically 9th through 12th grade). Core cognitive aptitudes largely stabilize by mid-high school, making 10th or 11th grade an ideal time to test before finalizing dual enrollment or college applications.'],
+      ['Does one Family Pack cover all of my kids and both parents?', 'Yes. One $49 Family Pack covers up to 6 profiles forever with zero recurring fees, and works across phones, tablets, and laptops.'],
+      ['Can we try it first before buying?', 'Yes — start the 2 free starter puzzles (3D Paper Folding and Idea Fluency Sprint) with zero signup or credit card to see your live 2×2 Cognitive Archetype first.']
+    ]
+  },
+
+  // =========================================================================
+  // 19. WAVE 1 — ADHD & NEURODIVERGENT CAREER FIT (~580 words — 3 min)
+  // =========================================================================
+  {
+    slug: 'career-aptitude-test-for-adhd',
+    datePublished: '2026-12-31',
+    dateModified: '2026-12-31',
+    category: 'Neurodivergent & ADHD',
+    byline: 'Why 100-question Likert personality quizzes trigger paralysis — and what gives cleaner signal',
+    shortLabel: 'ADHD Career Aptitude',
+    title: 'Career Aptitude Test for ADHD Brains: Why 2-Minute Timed Puzzles Beat Quizzes | SpecMyMind',
+    description: 'Hate 90-minute career questionnaires where every answer feels like "it depends"? See why short, interactive timed cognitive puzzles give ADHD and neurodivergent adults far sharper career clarity.',
+    h1: 'Why Standard Career Quizzes Fail ADHD Brains (and Why Short Timed Puzzles Work Better)',
+    subtitle: 'Hand an ADHD adult a 120-question "Strongly Agree to Strongly Disagree" survey and watch the browser tab die on question 19. Objective 2-minute cognitive puzzles skip the self-report trap completely.',
+    ctaHref: '/?from=adhd-guide',
+    ctaLabel: 'Try 2 Short Puzzles Free (3.5 Min Total) →',
+    relatedSlugs: ['aptitude-test-vs-personality-test', 'no-idea-what-career-to-choose', 'career-change-at-30-40-without-degree'],
+    comparisonRows: null,
+    bodyHtml: `
+      <p>If you have ADHD (or suspect your brain runs on interest-based momentum rather than neat checklists), you probably already know how painful standard career tests feel. Question 14 asks: <em>"Do you prefer structured routines or spontaneous variety?"</em> Your honest answer is: <em>"Depends whether I'm hyperfocused, caffeinated, or bored out of my mind."</em></p>
+      <p>So you guess. Fifty questions later you skim-click just to finish, and the quiz spits out a vague label that either tells you to become a "Creative Entrepreneur" or contradicts the test you took six months ago.</p>
+
+      <h2 id="three-reasons-puzzles-click">3 Reasons Timed Cognitive Puzzles Fit ADHD Minds Better</h2>
+      <ul>
+        <li><strong>Short 90-second to 2-minute bursts:</strong> Every puzzle is a quick, self-contained visual or pattern sprint — no 90-minute uninterrupted marathon required, and your progress saves automatically in your browser between puzzles.</li>
+        <li><strong>No "it depends" self-judging:</strong> You aren't grading your own personality or executive function on a bad week. You simply fold a 3D shape, spot a hidden rule, or brainstorm rapid ideas while the timer runs.</li>
+        <li><strong>Zero pathologizing of low scores:</strong> SpecMyMind treats <em>every</em> pole as an asset in the right environment — which matters enormously when school taught you to treat non-linear thinking as a flaw.</li>
+      </ul>
+
+      <h2 id="hidden-adhd-career-signals">The Cognitive Signals That Often Explain Career Burnout</h2>
+      <p>When ADHD adults run through a real aptitude profile, three combinations show up constantly as instant "aha" moments:</p>
+      <ul>
+        <li><strong>Short Tactical Horizon (Not a weakness!):</strong> You struggle with vague 18-month corporate roadmaps, yet turn weirdly calm and razor-sharp when the stakes are immediate — emergency medicine, live production, field engineering, firefighting, culinary, trading, or rapid incident response.</li>
+        <li><strong>High Idea Flow + Lower Clerical Speed:</strong> Your brain generates brilliant product, design, or sales angles nonstop, yet spending 3 hours reconciling spreadsheets drains your battery to zero. Seeing both numbers side by side gives you permission to pick roles where ideas are the product and administrative detail is automated or shared.</li>
+        <li><strong>High 3D Spatial + Hands-On Energy:</strong> Sitting still in back-to-back Zoom meetings feels like torture, while physical or spatial problem-solving — industrial controls, architecture, surgical/dental craft, audio/video production, hardware prototyping, or UX systems — puts you straight into effortless flow.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Note on scope:</strong> SpecMyMind is strictly a personal career discovery tool — not a clinical ADHD diagnostic or medical assessment. It measures how your brain handles spatial, creative, diagnostic, and numerical tasks so you can filter 68 real careers (including <em>Skill / Portfolio</em> and <em>Hands-On / Trade</em> paths) toward work with lower daily friction.
+      </div>
+    `,
+    faqs: [
+      ['Can I pause between puzzles instead of doing all 11 at once?', 'Yes. Each puzzle takes only 90 seconds to 2.5 minutes, and your scores save automatically in your browser so you can take breaks anytime and pick up right where you left off.'],
+      ['Does SpecMyMind diagnose ADHD?', 'No. SpecMyMind is strictly a career aptitude and cognitive strengths exploration tool — never a clinical or medical test.'],
+      ['Can I test whether the puzzle format clicks for me before paying?', 'Yes. Try the 2 free starter puzzles (3D Paper Folding & 90-Second Idea Fluency Sprint) right now with zero account or credit card required.']
+    ]
   }
 ];
 
@@ -812,6 +910,7 @@ const BRAND_SVG = `<svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0">
 </svg>`;
 
 // Syncs light/dark mode seamlessly with the main SpecMyMind app (localStorage key: worksample_lab_theme)
+// + records zero-cookie first-touch entry slug in sessionStorage for per-page SEO funnel attribution
 const THEME_HEAD_SCRIPTS = `
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -820,6 +919,15 @@ const THEME_HEAD_SCRIPTS = `
   <script>
     (function(){
       if (localStorage.getItem("worksample_lab_theme") === "dark") document.documentElement.classList.add("dark");
+      try {
+        var slug = (location.pathname || "/").replace(/^\\/+|\\/+$/g, "") || "home";
+        if (!sessionStorage.getItem("smm_entry_slug")) sessionStorage.setItem("smm_entry_slug", slug);
+        if (!sessionStorage.getItem("smm_ev_landing")) {
+          sessionStorage.setItem("smm_ev_landing", "1");
+          var body = JSON.stringify({ slug: sessionStorage.getItem("smm_entry_slug") || slug, event: "landing" });
+          if (navigator.sendBeacon) navigator.sendBeacon("/api/funnel/event", new Blob([body], { type: "application/json" }));
+        }
+      } catch (_) {}
     })();
   </script>
 `;
@@ -913,9 +1021,10 @@ function renderFooterLinks() {
         <div class="space-y-2">
           <div class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8]">Research &amp; Comparisons</div>
           <div class="flex flex-col gap-1.5">
-            <a href="/guides" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">All 17 Guides Hub</a>
+            <a href="/guides" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] hover:underline">All 19 Guides Hub</a>
             <a href="/best-career-aptitude-tests" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Best Aptitude Tests (2026)</a>
-            <a href="/career-aptitude-test-for-adults" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Escaping the Competence Trap</a>
+            <a href="/career-aptitude-test-for-homeschoolers" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Homeschool High Schoolers</a>
+            <a href="/career-aptitude-test-for-adhd" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">ADHD &amp; Neurodivergent Fit</a>
             <a href="/aptitude-test-vs-personality-test" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">Aptitude vs. Personality</a>
             <a href="/johnson-oconnor-alternative" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">In-Person Testing Alternative</a>
             <a href="/youscience-alternative" class="hover:text-[#1E1B18] dark:hover:text-white hover:underline">YouScience Alternative</a>
@@ -948,8 +1057,8 @@ export function renderSeoPageHtml(page, baseUrl) {
       '@type': 'Article',
       headline: page.h1,
       description: page.description,
-      datePublished: '2026-06-01',
-      dateModified: LAST_MODIFIED,
+      datePublished: page.datePublished || '2026-12-30',
+      dateModified: page.dateModified || page.datePublished || LAST_MODIFIED,
       wordCount: words,
       author: { '@type': 'Organization', name: 'SpecMyMind Editorial' },
       publisher: { '@type': 'Organization', name: 'SpecMyMind', url: `${baseUrl}/` },
@@ -1858,10 +1967,12 @@ export function renderPricingPageHtml(baseUrl) {
           btn.disabled = true;
           btn.textContent = "Opening Stripe Checkout...";
           try {
+            var entrySlug = "pricing";
+            try { entrySlug = sessionStorage.getItem("smm_entry_slug") || "pricing"; } catch (_) {}
             var res = await fetch("/api/checkout", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ tier: tier })
+              body: JSON.stringify({ tier: tier, entrySlug: entrySlug })
             });
             var data = await res.json().catch(function(){ return {}; });
             if (res.ok && data.url) {

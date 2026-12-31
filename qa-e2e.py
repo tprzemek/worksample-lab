@@ -340,13 +340,23 @@ def main():
                 "/ai-proof-careers-aptitude-guide",
                 "/what-career-fits-my-brain",
                 "/free-paper-folding-test",
+                "/career-aptitude-test-for-homeschoolers",
+                "/career-aptitude-test-for-adhd",
             ]
             for route in seo_routes:
                 resp = page.goto(f"{BASE}{route}", wait_until="load")
                 assert resp and resp.status == 200, f"Route {route} returned {resp.status if resp else None}"
                 assert not page.evaluate("document.documentElement.classList.contains('dark')"), f"{route} failed Light theme default"
                 assert_all_images_loaded(page, route)
-            print(f"   ✓ Flow 11: /contact live submit + {len(seo_routes)} static editorial/hub/trust pages OK")
+            # Verify first-touch zero-cookie attribution set on fresh context visiting Wave 1 page
+            attr_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            attr_page = attr_ctx.new_page()
+            attr_page.on("pageerror", on_page_error)
+            attr_page.on("console", on_console)
+            attr_page.goto(f"{BASE}/career-aptitude-test-for-homeschoolers", wait_until="load")
+            assert attr_page.evaluate("sessionStorage.getItem('smm_entry_slug')") == "career-aptitude-test-for-homeschoolers", "First-touch entry slug was not captured!"
+            attr_ctx.close()
+            print(f"   ✓ Flow 11: /contact live submit + {len(seo_routes)} static editorial/hub/trust pages + attribution OK")
 
             # ------------------------------------------------------------------
             # FLOW 12: Fresh UNPAID User Click-Through from /guides Free Puzzles

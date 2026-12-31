@@ -89,7 +89,7 @@ const testQr = qrMod.toSVG('https://specmymind.com/?family=WJHVMZ', { size: 184,
 assert.ok(testQr.includes('width="184"') && testQr.includes('height="184"') && testQr.includes('<path d="M4,4'), 'QR.toSVG must include explicit width/height and vector modules');
 console.log('   ✓ QR SVG generator verified (explicit width/height + ISO quiet zone)');
 
-// Verify all 21 static SEO/GEO, pricing & trust pages exist and contain zero O*NET/USDOL/Reddit/old-brand strings
+// Verify all 23 static SEO/GEO, pricing & trust pages exist and contain zero O*NET/USDOL/Reddit/old-brand strings
 const seoFiles = [
   'pricing.html',
   'about.html',
@@ -111,7 +111,9 @@ const seoFiles = [
   'family-aptitude-test.html',
   'free-paper-folding-test.html',
   'free-idea-fluency-test.html',
-  'free-number-series-test.html'
+  'free-number-series-test.html',
+  'career-aptitude-test-for-homeschoolers.html',
+  'career-aptitude-test-for-adhd.html'
 ];
 const cloudSrc = fs.readFileSync(path.join(__dirname, 'src', 'cloud-runtime.js'), 'utf8');
 const freeModsMatch = cloudSrc.match(/freeModules:\s*\[([^\]]+)\]/);
@@ -187,6 +189,7 @@ const env = {
   VIP_HOST_CODE: 'FamilyTest2026!',
   STRIPE_SECRET_KEY: 'sk_test_mock_key_123',
   STRIPE_WEBHOOK_SECRET: 'whsec_test_secret_12345',
+  INDEXNOW_KEY: 'smm9f4c8e2a7b1d603f8c2e5a9b4d710',
   STORE: {
     async get(k) { return kvMap.has(k) ? kvMap.get(k) : null; },
     async put(k, v) { kvMap.set(k, v); }
@@ -221,7 +224,18 @@ assert.deepEqual(info.freeModules, freeModules, 'Worker /api/info freeModules mu
 assert.ok(!info.tiers[0].perks.some(p => /AI Aptitude Counselor/i.test(p)), 'Tier perks must not promise AI Counselor when GEMINI_API_KEY is unset');
 console.log('   ✓ GET /api/info OK (3 lifetime tiers, Stripe enabled, truthful perks, freeModules synced)');
 
-// /api/checkout (verify Stripe Checkout payload & same-origin custom-domain return URLs)
+// /api/funnel/event (first-touch SEO page funnel tracking)
+const badFunnel = await req('/api/funnel/event', { method: 'POST', body: JSON.stringify({ slug: 'career-aptitude-test-for-homeschoolers', event: 'paid' }) });
+assert.equal(badFunnel.status, 400, 'Client must not be able to forge paid events via /api/funnel/event');
+for (const ev of ['landing', 'puzzle1_done', 'puzzle2_done']) {
+  const fRes = await req('/api/funnel/event', {
+    method: 'POST',
+    body: JSON.stringify({ slug: 'career-aptitude-test-for-homeschoolers', event: ev })
+  });
+  assert.equal(fRes.status, 200);
+}
+
+// /api/checkout (verify Stripe Checkout payload, entry_slug metadata & same-origin custom-domain return URLs)
 const origFetch = globalThis.fetch;
 let capturedStripeBody = '';
 globalThis.fetch = async (target, init) => {
@@ -235,7 +249,10 @@ globalThis.fetch = async (target, init) => {
   return origFetch(target, init);
 };
 try {
-  const coRes = await req('/api/checkout', { method: 'POST', body: JSON.stringify({ tier: 'family' }) }, 'https://mycustomdomain.com');
+  const coRes = await req('/api/checkout', {
+    method: 'POST',
+    body: JSON.stringify({ tier: 'family', entrySlug: 'career-aptitude-test-for-homeschoolers' })
+  }, 'https://mycustomdomain.com');
   assert.equal(coRes.status, 200);
   const coJson = await coRes.json();
   assert.equal(coJson.ok, true);
@@ -246,10 +263,11 @@ try {
   assert.equal(coParams.get('invoice_creation[enabled]'), 'true');
   assert.equal(coParams.get('allow_promotion_codes'), 'true');
   assert.equal(coParams.get('customer_creation'), 'always');
+  assert.equal(coParams.get('metadata[entry_slug]'), 'career-aptitude-test-for-homeschoolers');
   assert.equal(coParams.get('payment_method_types[0]'), null, 'Must omit payment_method_types so Apple Pay/Google Pay/Link auto-enable');
   assert.equal(coParams.get('success_url'), 'https://mycustomdomain.com/?session_id={CHECKOUT_SESSION_ID}');
   assert.equal(coParams.get('cancel_url'), 'https://mycustomdomain.com/?checkout=cancelled');
-  console.log('   ✓ POST /api/checkout OK (Apple Pay/Google Pay/Invoices/Same-Origin Custom Domain)');
+  console.log('   ✓ POST /api/checkout OK (Apple Pay/Google Pay/Invoices/entry_slug/Same-Origin Custom Domain)');
 } finally {
   globalThis.fetch = origFetch;
 }
@@ -268,7 +286,15 @@ console.log('   ✓ POST /api/vip-login & GET /api/pass/status OK');
 // /api/stripe-webhook HMAC verification, /api/pass/claim & /api/passes/export
 const payload = JSON.stringify({
   type: 'checkout.session.completed',
-  data: { object: { id: 'cs_test_999', payment_status: 'paid', amount_total: 4900, metadata: { tier: 'family' }, customer_details: { email: 'dad@example.com' } } }
+  data: {
+    object: {
+      id: 'cs_test_999',
+      payment_status: 'paid',
+      amount_total: 4900,
+      metadata: { tier: 'family', entry_slug: 'career-aptitude-test-for-homeschoolers' },
+      customer_details: { email: 'dad@example.com' }
+    }
+  }
 });
 const ts = String(Math.floor(Date.now() / 1000));
 const enc = new TextEncoder();
@@ -293,6 +319,57 @@ const exportedPasses = await (await req('/api/passes/export?vip=FamilyTest2026!'
 assert.equal(exportedPasses.passes.length, 1);
 assert.equal(exportedPasses.passes[0].code, claim.pass.code);
 console.log(`   ✓ Stripe HMAC webhook + instant /api/pass/claim + /api/passes/export OK (minted ${claim.pass.code})`);
+
+// Verify end-to-end SEO-to-Stripe funnel attribution report (/api/analytics/funnel)
+const unauthFunnel = await req('/api/analytics/funnel?vip=wrong');
+assert.equal(unauthFunnel.status, 401);
+const funnelReport = await (await req('/api/analytics/funnel?vip=FamilyTest2026!')).json();
+assert.equal(funnelReport.ok, true);
+const hsRow = funnelReport.pages.find(r => r.slug === 'career-aptitude-test-for-homeschoolers');
+assert.ok(hsRow, 'Funnel analytics missing homeschoolers row');
+assert.equal(hsRow.landings, 1);
+assert.equal(hsRow.puzzle1, 1);
+assert.equal(hsRow.puzzle2, 1);
+assert.equal(hsRow.checkoutClicks, 1);
+assert.equal(hsRow.paid, 1);
+assert.equal(hsRow.revenueUsd, 49);
+assert.equal(hsRow.visitToPaidPct, 100);
+console.log('   ✓ Per-page SEO-to-Stripe funnel attribution (/api/funnel/event + /api/analytics/funnel) OK');
+
+// Verify IndexNow ownership key file & VIP ping endpoint
+const idxKeyRes = await req(`/${env.INDEXNOW_KEY}.txt`);
+assert.equal(idxKeyRes.status, 200);
+assert.equal((await idxKeyRes.text()).trim(), env.INDEXNOW_KEY);
+const unauthIdx = await req('/api/seo/ping-indexnow?vip=wrong', { method: 'POST', body: '{}' });
+assert.equal(unauthIdx.status, 401);
+let capturedIdxBody = null;
+globalThis.fetch = async (target, init) => {
+  if (String(target) === 'https://api.indexnow.org/indexnow') {
+    capturedIdxBody = JSON.parse(String(init.body || '{}'));
+    return new Response('', { status: 202 });
+  }
+  return origFetch(target, init);
+};
+try {
+  const pingRes = await req('/api/seo/ping-indexnow?vip=FamilyTest2026!', {
+    method: 'POST',
+    body: JSON.stringify({ paths: ['/career-aptitude-test-for-homeschoolers', '/career-aptitude-test-for-adhd'] })
+  });
+  assert.equal(pingRes.status, 200);
+  const pingJson = await pingRes.json();
+  assert.equal(pingJson.ok, true);
+  assert.equal(pingJson.submitted, 2);
+  assert.equal(capturedIdxBody.host, 'specmymind.com');
+  assert.equal(capturedIdxBody.key, env.INDEXNOW_KEY);
+  assert.equal(capturedIdxBody.keyLocation, `https://specmymind.com/${env.INDEXNOW_KEY}.txt`);
+  assert.deepEqual(capturedIdxBody.urlList, [
+    'https://specmymind.com/career-aptitude-test-for-homeschoolers',
+    'https://specmymind.com/career-aptitude-test-for-adhd'
+  ]);
+  console.log('   ✓ IndexNow verification file & VIP /api/seo/ping-indexnow endpoint OK');
+} finally {
+  globalThis.fetch = origFetch;
+}
 
 // QR Family Sync Room
 const room = await (await req('/api/family/create', { method: 'POST', body: JSON.stringify({ label: 'Smith Family' }) })).json();
@@ -329,13 +406,25 @@ const robots = await (await req('/robots.txt')).text();
 assert.ok(robots.includes('Content-signal: search=yes') && robots.includes('https://specmymind.com/sitemap.xml'));
 const sitemap = await (await req('/sitemap.xml')).text();
 assert.ok(sitemap.includes('https://specmymind.com/pricing') && sitemap.includes('https://specmymind.com/johnson-oconnor-alternative'));
+assert.ok(
+  sitemap.includes('<loc>https://specmymind.com/career-aptitude-test-for-homeschoolers</loc><lastmod>2026-12-31</lastmod>') &&
+  sitemap.includes('<loc>https://specmymind.com/career-aptitude-test-for-adhd</loc><lastmod>2026-12-31</lastmod>') &&
+  sitemap.includes('<loc>https://specmymind.com/pricing</loc><lastmod>2026-12-30</lastmod>'),
+  '/sitemap.xml must include Wave 1 URLs with staggered lastmod dates'
+);
 const llms = await (await req('/llms.txt')).text();
-assert.ok(llms.includes('# SpecMyMind') && llms.includes('hello@specmymind.com') && llms.includes('/pricing'));
+assert.ok(llms.includes('# SpecMyMind') && llms.includes('hello@specmymind.com') && llms.includes('/pricing') && llms.includes('/career-aptitude-test-for-homeschoolers'));
 const seoPage = await req('/johnson-oconnor-alternative');
 assert.equal(seoPage.status, 200);
 const seoHtml = await seoPage.text();
 assert.ok(seoHtml.includes('Online Alternative'));
 assert.ok(seoHtml.includes("darkMode: 'class'") && seoHtml.includes('worksample_lab_theme'));
+for (const wave1Slug of ['/career-aptitude-test-for-homeschoolers', '/career-aptitude-test-for-adhd']) {
+  const wRes = await req(wave1Slug);
+  assert.equal(wRes.status, 200, `${wave1Slug} failed`);
+  const wHtml = await wRes.text();
+  assert.ok(wHtml.includes('"datePublished":"2026-12-31"') && wHtml.includes('smm_entry_slug'), `${wave1Slug} missing Wave 1 datePublished or attribution beacon`);
+}
 const guidesPage = await req('/guides');
 assert.equal(guidesPage.status, 200);
 const pricingPage = await req('/pricing');
@@ -370,6 +459,10 @@ assert.equal(exportedContacts.messages.length, 1);
 assert.equal(exportedContacts.messages[0].email, 'alex@example.com');
 console.log('   ✓ Contact form API (/api/contact + VIP export) & /pricing, /about, /contact pages OK');
 
-console.log('   ✓ SEO & GEO endpoints (www 301, /robots.txt, /sitemap.xml, /llms.txt, /guides, /pricing, static pages + theme sync) OK');
+// DataForSEO research script dry-run syntax & budget-cap sanity check
+execSync('node scripts/seo-research.mjs --dry-run', { cwd: __dirname, stdio: 'pipe' });
+console.log('   ✓ scripts/seo-research.mjs --dry-run OK');
+
+console.log('   ✓ SEO & GEO endpoints (www 301, /robots.txt, staggered /sitemap.xml, /llms.txt, Wave 1 pages + theme sync) OK');
 
 console.log('\nALL QA SMOKE TESTS PASSED!');
