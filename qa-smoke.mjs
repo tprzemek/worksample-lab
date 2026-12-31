@@ -225,6 +225,8 @@ const info = await infoRes.json();
 assert.equal(info.mode, 'worker');
 assert.equal(info.stripeEnabled, true);
 assert.equal(info.stripeMode, 'test');
+const rkInfo = await (await worker.fetch(new Request('https://specmymind.com/api/info'), { ...env, STRIPE_SECRET_KEY: 'rk_live_mock_key_123' })).json();
+assert.equal(rkInfo.stripeMode, 'live', 'Restricted live key (rk_live_) must report stripeMode: live');
 assert.equal(info.tiers.length, 3);
 assert.equal(info.tiers[1].price, '$49');
 assert.deepEqual(info.freeModules, freeModules, 'Worker /api/info freeModules must match cloud-runtime.js freeModules');
