@@ -127,6 +127,8 @@ for (const f of seoFiles) {
   const content = fs.readFileSync(fp, 'utf8');
   assert.ok(content.includes('SpecMyMind'), `${f} missing SpecMyMind brand`);
   assert.ok(content.includes('https://specmymind.com'), `${f} missing canonical https://specmymind.com`);
+  assert.ok(content.includes('/favicon.svg') && content.includes('/apple-touch-icon.png') && content.includes('/img/og-card.png'), `${f} missing favicon or og-card.png meta`);
+  assert.ok(!content.includes('article:published_time" content="2026-06-01"'), `${f} still has stale 2026-06-01 article:published_time`);
   assert.ok(!/Worksample Lab|tprapps\.workers\.dev/i.test(content), `${f} must not contain old Worksample Lab / tprapps.workers.dev references`);
   assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
   assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
@@ -162,11 +164,16 @@ for (const [label, html] of [['index.html', indexHtml], ['guides.html', guidesHt
 }
 
 assert.ok(indexHtml.includes('id="pricing"') && indexHtml.includes('data-wl-buy-direct="family"') && indexHtml.includes('WLCloud.canStartModule'), 'index.html missing Homepage pricing / WLCloud paywall guard');
+assert.ok(indexHtml.includes('rel="canonical" href="https://specmymind.com/"') && indexHtml.includes('/favicon.svg') && indexHtml.includes('/img/og-card.png'), 'index.html missing canonical, favicon, or og-card.png');
 assert.ok(!/Private local storage|Methodology, beta norms &amp; independence notice|all sales final|\b(?:3 free|three free|3 starter)\b/i.test(indexHtml), 'index.html must not contain cluttered footer notices, repeated all-sales-final copy, or stale 3-free copy');
 console.log(`   ✓ All ${seoFiles.length} static SEO/GEO, pricing & trust pages generated, clean & aligned with ${freeModules.length} FREE_MODULES (${freeModules.join(', ')})`);
 
-// Verify all 8 Archetype illustrations exist (4 inclusive characters + 4 symbolic still-life)
+// Verify favicons, social card, 404.html, and all 8 Archetype illustrations exist
+for (const iconFile of ['favicon.svg', 'favicon.ico', 'favicon-32x32.png', 'favicon-192x192.png', 'apple-touch-icon.png', '404.html']) {
+  assert.ok(fs.existsSync(path.join(pubDir, iconFile)), `Missing bundled root asset ${iconFile}`);
+}
 const imgFiles = [
+  'og-card.png',
   'spatial-inventor.jpg',
   'precision-builder.jpg',
   'idea-strategist.jpg',
@@ -177,9 +184,9 @@ const imgFiles = [
   'symbol-abstract-specialist.jpg'
 ];
 for (const img of imgFiles) {
-  assert.ok(fs.existsSync(path.join(pubDir, 'img', img)), `Missing archetype illustration img/${img}`);
+  assert.ok(fs.existsSync(path.join(pubDir, 'img', img)), `Missing bundled image img/${img}`);
 }
-console.log(`   ✓ All ${imgFiles.length} Archetype illustrations (4 character + 4 symbolic) bundled`);
+console.log(`   ✓ Favicons (SVG/ICO/PNG/Apple), 404.html, og-card.png & all 8 Archetype illustrations bundled`);
 
 // 2. Test Worker API endpoints with an in-memory KV + ASSETS mock
 console.log('2. Testing Cloudflare Worker API routes...');
@@ -423,8 +430,17 @@ for (const wave1Slug of ['/career-aptitude-test-for-homeschoolers', '/career-apt
   const wRes = await req(wave1Slug);
   assert.equal(wRes.status, 200, `${wave1Slug} failed`);
   const wHtml = await wRes.text();
-  assert.ok(wHtml.includes('"datePublished":"2026-12-31"') && wHtml.includes('smm_entry_slug'), `${wave1Slug} missing Wave 1 datePublished or attribution beacon`);
+  assert.ok(
+    wHtml.includes('"datePublished":"2026-12-31"') &&
+    wHtml.includes('article:published_time" content="2026-12-31"') &&
+    wHtml.includes('smm_entry_slug'),
+    `${wave1Slug} missing Wave 1 datePublished, article:published_time, or attribution beacon`
+  );
 }
+const missingPage = await req('/this-page-does-not-exist-404');
+assert.equal(missingPage.status, 404, 'Unknown non-API path must return HTTP 404');
+const missingHtml = await missingPage.text();
+assert.ok(missingHtml.includes('SpecMyMind') && missingHtml.includes('404') && missingHtml.includes('href="/guides"'), 'Branded 404 page missing expected markup');
 const guidesPage = await req('/guides');
 assert.equal(guidesPage.status, 200);
 const pricingPage = await req('/pricing');

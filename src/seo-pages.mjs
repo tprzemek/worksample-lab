@@ -911,6 +911,24 @@ const BRAND_SVG = `<svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0">
   <rect x="16" y="21.5" width="9" height="4" rx="2" fill="#FAF6EF" fill-opacity="0.85"/>
 </svg>`;
 
+export function renderBrandMetaTags(baseUrl, title, description) {
+  const ogImg = `${baseUrl}/img/og-card.png`;
+  return `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#FAF6EF" />
+  <meta property="og:site_name" content="SpecMyMind" />
+  <meta property="og:image" content="${ogImg}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SpecMyMind — Career Aptitude Test by Timed Cognitive Puzzles" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${description}" />
+  <meta name="twitter:image" content="${ogImg}" />`;
+}
+
 // Syncs light/dark mode seamlessly with the main SpecMyMind app (localStorage key: worksample_lab_theme)
 // + records zero-cookie first-touch entry slug in sessionStorage for per-page SEO funnel attribution
 const THEME_HEAD_SCRIPTS = `
@@ -1168,16 +1186,13 @@ export function renderSeoPageHtml(page, baseUrl) {
   <title>${page.title}</title>
   <meta name="description" content="${page.description}" />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:site_name" content="SpecMyMind" />
   <meta property="og:title" content="${page.title}" />
   <meta property="og:description" content="${page.description}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:type" content="article" />
-  <meta property="article:published_time" content="2026-06-01" />
-  <meta property="article:modified_time" content="${LAST_MODIFIED}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${page.title}" />
-  <meta name="twitter:description" content="${page.description}" />
+  <meta property="article:published_time" content="${page.datePublished || '2026-12-30'}" />
+  <meta property="article:modified_time" content="${page.dateModified || page.datePublished || LAST_MODIFIED}" />
+${renderBrandMetaTags(baseUrl, page.title, page.description)}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1319,6 +1334,8 @@ export function renderGuidesHubHtml(pages, baseUrl) {
   <meta property="og:title" content="Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | SpecMyMind" />
   <meta property="og:description" content="Pick your stage — High School, College, After College, Young Pro, or Career Switcher — and find work that fits how your brain actually works." />
   <meta property="og:url" content="${canonical}" />
+  <meta property="og:type" content="website" />
+${renderBrandMetaTags(baseUrl, 'Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | SpecMyMind', 'Pick your stage — High School, College, After College, Young Pro, or Career Switcher — and find work that fits how your brain actually works.')}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1427,6 +1444,8 @@ export function renderAboutPageHtml(baseUrl) {
   <meta property="og:title" content="About SpecMyMind — Independent Cognitive Aptitude Platform" />
   <meta property="og:description" content="Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and purchase policy." />
   <meta property="og:url" content="${canonical}" />
+  <meta property="og:type" content="website" />
+${renderBrandMetaTags(baseUrl, 'About SpecMyMind — Independent Cognitive Aptitude Platform', 'Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and purchase policy.')}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1548,6 +1567,8 @@ export function renderContactPageHtml(baseUrl) {
   <meta property="og:title" content="Contact &amp; Support | SpecMyMind" />
   <meta property="og:description" content="Direct support for testers, families, and career coaches. Typical reply within 1–2 business days." />
   <meta property="og:url" content="${canonical}" />
+  <meta property="og:type" content="website" />
+${renderBrandMetaTags(baseUrl, 'Contact &amp; Support | SpecMyMind', 'Direct support for testers, families, and career coaches. Typical reply within 1–2 business days.')}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1754,6 +1775,8 @@ export function renderPricingPageHtml(baseUrl) {
   <meta property="og:title" content="SpecMyMind Pricing — One-Time Lifetime Passes (No Subscriptions)" />
   <meta property="og:description" content="Play 2 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family." />
   <meta property="og:url" content="${canonical}" />
+  <meta property="og:type" content="website" />
+${renderBrandMetaTags(baseUrl, 'SpecMyMind Pricing — One-Time Lifetime Passes (No Subscriptions)', 'Play 2 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family.')}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1999,4 +2022,50 @@ export function renderPricingPageHtml(baseUrl) {
 </body>
 </html>`;
 }
+
+export function renderNotFoundPageHtml(baseUrl) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) | SpecMyMind</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="This page could not be found on SpecMyMind. Jump back to our free timed cognitive puzzles or career guides." />
+${renderBrandMetaTags(baseUrl, 'Page Not Found | SpecMyMind', 'Jump back to SpecMyMind free cognitive puzzles or career guides.')}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script>if (localStorage.getItem("worksample_lab_theme") === "dark") document.documentElement.classList.add("dark");</script>
+  <style>${SHARED_PROSE_CSS}</style>
+</head>
+<body class="bg-[#FAF6EF] text-[#1E1B18] dark:bg-[#141210] dark:text-[#F6F1E8] antialiased min-h-screen flex flex-col">
+  <div class="max-w-3xl mx-auto px-5 py-10 flex-1 flex flex-col justify-between gap-10 w-full">
+    <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
+      <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
+        ${BRAND_SVG}
+        <span>SpecMyMind</span>
+      </a>
+      <a href="/guides" class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">All Guides</a>
+    </header>
+
+    <main class="my-auto py-8 space-y-5">
+      <div class="inline-block px-3 py-1 rounded-full font-mono text-xs font-semibold uppercase tracking-widest bg-[#FBECE6] dark:bg-[#D4623B]/20 text-[#C95832] dark:text-[#E6825F]">404 &middot; Page Not Found</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">That page isn’t on our blueprint.</h1>
+      <p class="text-base text-[#625A52] dark:text-[#ACA397] max-w-xl leading-relaxed">The link may have moved or been mistyped. You can jump straight into our 2 free starter cognitive puzzles or browse our career direction guides below.</p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/" class="px-5 py-3 rounded-full bg-[#D4623B] text-white text-sm font-semibold hover:opacity-90 shadow-sm">Start Free Puzzles &rarr;</a>
+        <a href="/guides" class="px-5 py-3 rounded-full bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] text-sm font-semibold hover:border-[#D4623B]">Browse All Guides</a>
+        <a href="/pricing" class="px-4 py-3 rounded-full text-sm font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
+      </div>
+    </main>
+
+    ${renderFooterLinks()}
+  </div>
+</body>
+</html>`;
+}
+
 

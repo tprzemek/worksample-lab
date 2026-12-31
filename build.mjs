@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CAREERS_CATALOG } from './src/careers-catalog.js';
-import { SEO_PAGES, renderSeoPageHtml, renderGuidesHubHtml, renderAboutPageHtml, renderContactPageHtml, renderPricingPageHtml } from './src/seo-pages.mjs';
+import { SEO_PAGES, renderBrandMetaTags, renderSeoPageHtml, renderGuidesHubHtml, renderAboutPageHtml, renderContactPageHtml, renderPricingPageHtml, renderNotFoundPageHtml } from './src/seo-pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 function readWranglerPublicUrl() {
@@ -33,7 +33,16 @@ html =
   `const CAREERS = ${JSON.stringify(CAREERS_CATALOG, null, 2)};\n\n    ` +
   html.slice(careersEnd);
 
-// 2. Inject JSON-LD WebApplication + Offer structured data into <head>
+// 2. Inject canonical, favicons, OG/Twitter preview image, and JSON-LD WebApplication into <head>
+const homeMeta = [
+  `  <link rel="canonical" href="${BASE_URL}/" />`,
+  `  <meta property="og:url" content="${BASE_URL}/" />`,
+  renderBrandMetaTags(
+    BASE_URL,
+    'SpecMyMind — Read Your Mind’s Career Spec Sheet',
+    'Timed cognitive puzzles (not personality quizzes) to uncover natural aptitudes, 68 career &amp; salary matches, and family cognitive complementarity.'
+  )
+].join('\n');
 const ldJson = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -51,7 +60,7 @@ const ldJson = JSON.stringify({
     { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD' }
   ]
 });
-html = html.replace('</head>', `  <script type="application/ld+json">${ldJson}</script>\n</head>`);
+html = html.replace('</head>', `${homeMeta}\n  <script type="application/ld+json">${ldJson}</script>\n</head>`);
 
 // 3. Inject zero-dep QR SVG generator + Cloud Runtime Plugin before </body>
 html = html.replace(
@@ -63,8 +72,18 @@ html = html.replace(
 fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'index.html'), html, 'utf8');
 
-// Copy bespoke archetype illustrations to worker/public/img/ and root img/
-const srcImgDir = path.join(__dirname, 'src', 'assets', 'img');
+// Copy root brand icons (favicon.svg, favicon.ico, PNG icons, apple-touch-icon.png)
+const srcAssetsDir = path.join(__dirname, 'src', 'assets');
+for (const iconFile of ['favicon.svg', 'favicon.ico', 'favicon-32x32.png', 'favicon-192x192.png', 'apple-touch-icon.png']) {
+  const srcFp = path.join(srcAssetsDir, iconFile);
+  if (fs.existsSync(srcFp)) {
+    fs.copyFileSync(srcFp, path.join(outDir, iconFile));
+    fs.copyFileSync(srcFp, path.join(__dirname, iconFile));
+  }
+}
+
+// Copy bespoke archetype illustrations & og-card.png to worker/public/img/ and root img/
+const srcImgDir = path.join(srcAssetsDir, 'img');
 if (fs.existsSync(srcImgDir)) {
   const pubImgDir = path.join(outDir, 'img');
   const rootImgDir = path.join(__dirname, 'img');
@@ -76,7 +95,7 @@ if (fs.existsSync(srcImgDir)) {
   }
 }
 
-// 4. Generate all static SEO/GEO editorial guides, free micro-tool pages, /guides, /pricing, /about, /contact
+// 4. Generate all static SEO/GEO editorial guides, free micro-tool pages, /guides, /pricing, /about, /contact & /404
 for (const page of SEO_PAGES) {
   const pageHtml = renderSeoPageHtml(page, BASE_URL);
   fs.writeFileSync(path.join(outDir, `${page.slug}.html`), pageHtml, 'utf8');
@@ -85,5 +104,6 @@ fs.writeFileSync(path.join(outDir, 'guides.html'), renderGuidesHubHtml(SEO_PAGES
 fs.writeFileSync(path.join(outDir, 'pricing.html'), renderPricingPageHtml(BASE_URL), 'utf8');
 fs.writeFileSync(path.join(outDir, 'about.html'), renderAboutPageHtml(BASE_URL), 'utf8');
 fs.writeFileSync(path.join(outDir, 'contact.html'), renderContactPageHtml(BASE_URL), 'utf8');
+fs.writeFileSync(path.join(outDir, '404.html'), renderNotFoundPageHtml(BASE_URL), 'utf8');
 
-console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length + 4} static editorial & info pages (base: ${BASE_URL}).`);
+console.log(`Built worker/public/index.html (${Math.round(html.length / 1024)} KB, ${CAREERS_CATALOG.length} careers) + ${SEO_PAGES.length + 4} static editorial & info pages + favicons/OG/404 (base: ${BASE_URL}).`);

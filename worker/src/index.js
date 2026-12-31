@@ -781,6 +781,15 @@ export default {
           headers.set('Link', linkHeader);
           return new Response(res.body, { status: res.status, headers });
         }
+        if (res.status === 404) {
+          const notFoundRes = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin)));
+          if (notFoundRes.ok) {
+            return new Response(notFoundRes.body, {
+              status: 404,
+              headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
+            });
+          }
+        }
         return res;
       }
     }
