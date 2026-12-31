@@ -143,31 +143,48 @@ function httpsJsonRequest(urlStr, method, headers, bodyStr, timeoutMs = 120000) 
   });
 }
 
+const RETRYABLE_TASK_CODES = new Set([40101, 40103, 50000, 50301, 50401]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 let spentUsd = 0;
 
-async function callDfs(endpoint, method = 'POST', body = null) {
+async function callDfs(endpoint, method = 'POST', body = null, maxRetries = 2) {
   if (spentUsd >= MAX_BUDGET_USD) {
     throw new Error(`Hard budget cap ($${MAX_BUDGET_USD.toFixed(2)}) reached ($${spentUsd.toFixed(4)} spent). Stopping safely.`);
   }
-  const { status, data } = await httpsJsonRequest(
-    `${API_BASE}/${endpoint}`,
-    method,
-    {
-      Authorization: authHeader(),
-      'Content-Type': 'application/json'
-    },
-    body ? JSON.stringify(body) : null
-  );
-  if (status < 200 || status >= 300 || data.status_code !== 20000) {
-    throw new Error(`DataForSEO error on ${endpoint}: HTTP ${status}, status=${data.status_code} (${data.status_message})`);
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const { status, data } = await httpsJsonRequest(
+      `${API_BASE}/${endpoint}`,
+      method,
+      {
+        Authorization: authHeader(),
+        'Content-Type': 'application/json'
+      },
+      body ? JSON.stringify(body) : null
+    );
+    const task = data.tasks?.[0];
+    const callCost = Number(data.cost || 0);
+    if (callCost > 0) spentUsd += callCost;
+
+    const isHttpOk = status >= 200 && status < 300;
+    const isTopOk = data.status_code === 20000;
+    const isTaskOk = !task || task.status_code === 20000;
+
+    if (isHttpOk && isTopOk && isTaskOk) {
+      return { result: task?.result || [], cost: callCost };
+    }
+
+    const taskDetail = task ? ` | task=${task.status_code} (${task.status_message})` : '';
+    const errMsg = `DataForSEO error on ${endpoint}: HTTP ${status}, status=${data.status_code} (${data.status_message})${taskDetail}`;
+    const retryable = status >= 500 || (task && RETRYABLE_TASK_CODES.has(task.status_code));
+    if (retryable && attempt < maxRetries) {
+      const waitMs = (attempt + 1) * 2000;
+      console.log(`   Transient error (${errMsg}) — retrying in ${waitMs / 1000}s...`);
+      await sleep(waitMs);
+      continue;
+    }
+    throw new Error(errMsg);
   }
-  const callCost = Number(data.cost || 0);
-  spentUsd += callCost;
-  const task = data.tasks?.[0];
-  if (task && task.status_code !== 20000) {
-    throw new Error(`DataForSEO task error on ${endpoint}: ${task.status_code} (${task.status_message})`);
-  }
-  return { result: task?.result || [], cost: callCost };
 }
 
 function fmtRow(cols) {
@@ -177,65 +194,79 @@ function fmtRow(cols) {
 async function main() {
   console.log(`SpecMyMind DataForSEO Research (${DRY_RUN ? 'DRY RUN — $0' : `LIVE — Hard Cap $${MAX_BUDGET_USD.toFixed(2)}`})`);
   console.log(`- Call 1: keyword_overview/live (${CANDIDATE_KEYWORDS.length} US keywords, est. ~$0.02)`);
-  console.log(`- Calls 2–4: ranked_keywords/live for ${COMPETITOR_DOMAINS.join(', ')} (35 rows each, est. ~$0.06–$0.09)`);
+  console.log(`- Calls 2–4: ranked_keywords/live for ${COMPETITOR_DOMAINS.join(', ')} (40 rows each, est. ~$0.06–$0.09)`);
 
   if (DRY_RUN) {
     console.log('\nDry run complete. Estimated total cost: ~$0.08–$0.14 (well inside your $1.00 credit).');
-    console.log('To run live:\n  DATAFORSEO_LOGIN="hello@specmymind.com" DATAFORSEO_PASSWORD="YOUR_API_PASSWORD" node scripts/seo-research.mjs');
+    console.log('To run live:\n  DATAFORSEO_LOGIN="YOUR_API_LOGIN" DATAFORSEO_PASSWORD="YOUR_API_PASSWORD" node scripts/seo-research.mjs');
     return;
   }
 
   // Check starting balance (free endpoint)
-  const userInfo = await callDfs('appendix/user_data', 'GET');
+  const userInfo = await callDfs('appendix/user_data', 'GET', null, 1);
   const startBal = userInfo.result?.[0]?.money?.balance;
   if (startBal != null) console.log(`Starting DataForSEO balance: $${Number(startBal).toFixed(4)}`);
 
+  const notes = [];
+  let kwItems = [];
+
   // 1. Batch keyword overview for all 55 candidates (single API call!)
   console.log('\n1/4 Fetching US search volume, KD & CPC for 55 candidate keywords...');
-  const kwResp = await callDfs('dataforseo_labs/google/keyword_overview/live', 'POST', [
-    {
-      keywords: CANDIDATE_KEYWORDS,
-      location_code: 2840,
-      language_code: 'en'
-    }
-  ]);
-  const kwItems = (kwResp.result?.[0]?.items || []).map(it => ({
-    keyword: it.keyword,
-    volume: it.keyword_info?.search_volume ?? 0,
-    kd: it.keyword_properties?.keyword_difficulty ?? null,
-    cpc: it.keyword_info?.cpc ?? 0,
-    intent: it.search_intent_info?.main_intent || '—'
-  }));
-  kwItems.sort((a, b) => (b.volume || 0) - (a.volume || 0));
-  console.log(`   Done (${kwItems.length} keywords returned, cost $${kwResp.cost.toFixed(4)})`);
+  try {
+    const kwResp = await callDfs('dataforseo_labs/google/keyword_overview/live', 'POST', [
+      {
+        keywords: CANDIDATE_KEYWORDS,
+        location_code: 2840,
+        language_code: 'en'
+      }
+    ]);
+    kwItems = (kwResp.result?.[0]?.items || []).map(it => ({
+      keyword: it.keyword,
+      volume: it.keyword_info?.search_volume ?? 0,
+      kd: it.keyword_properties?.keyword_difficulty ?? null,
+      cpc: it.keyword_info?.cpc ?? 0,
+      intent: it.search_intent_info?.main_intent || '—'
+    }));
+    kwItems.sort((a, b) => (b.volume || 0) - (a.volume || 0));
+    console.log(`   Done (${kwItems.length} keywords returned, cost $${kwResp.cost.toFixed(4)})`);
+  } catch (err) {
+    console.error(`   Step 1 skipped after retries: ${err.message}`);
+    notes.push(`Step 1 (keyword_overview/live) failed: ${err.message}`);
+  }
 
   // 2–4. Competitor easy-win ranked keywords (KD <= 35)
   const compTables = {};
   for (let i = 0; i < COMPETITOR_DOMAINS.length; i++) {
     const domain = COMPETITOR_DOMAINS[i];
     console.log(`${i + 2}/4 Pulling top low-KD keywords for ${domain}...`);
-    const r = await callDfs('dataforseo_labs/google/ranked_keywords/live', 'POST', [
-      {
-        target: domain,
-        location_code: 2840,
-        language_code: 'en',
-        limit: 40,
-        filters: [
-          ['keyword_data.keyword_properties.keyword_difficulty', '<=', 35],
-          'and',
-          ['keyword_data.keyword_info.search_volume', '>=', 50]
-        ],
-        order_by: ['ranked_serp_element.serp_item.etv,desc']
-      }
-    ]);
-    compTables[domain] = (r.result?.[0]?.items || []).map(it => ({
-      keyword: it.keyword_data?.keyword || '',
-      volume: it.keyword_data?.keyword_info?.search_volume ?? 0,
-      kd: it.keyword_data?.keyword_properties?.keyword_difficulty ?? null,
-      pos: it.ranked_serp_element?.serp_item?.rank_group ?? '—',
-      cpc: it.keyword_data?.keyword_info?.cpc ?? 0
-    }));
-    console.log(`   Done (${compTables[domain].length} low-KD gems, cost $${r.cost.toFixed(4)})`);
+    try {
+      const r = await callDfs('dataforseo_labs/google/ranked_keywords/live', 'POST', [
+        {
+          target: domain,
+          location_code: 2840,
+          language_code: 'en',
+          limit: 40,
+          filters: [
+            ['keyword_data.keyword_properties.keyword_difficulty', '<=', 35],
+            'and',
+            ['keyword_data.keyword_info.search_volume', '>=', 50]
+          ],
+          order_by: ['ranked_serp_element.serp_item.etv,desc']
+        }
+      ]);
+      compTables[domain] = (r.result?.[0]?.items || []).map(it => ({
+        keyword: it.keyword_data?.keyword || '',
+        volume: it.keyword_data?.keyword_info?.search_volume ?? 0,
+        kd: it.keyword_data?.keyword_properties?.keyword_difficulty ?? null,
+        pos: it.ranked_serp_element?.serp_item?.rank_group ?? '—',
+        cpc: it.keyword_data?.keyword_info?.cpc ?? 0
+      }));
+      console.log(`   Done (${compTables[domain].length} low-KD gems, cost $${r.cost.toFixed(4)})`);
+    } catch (err) {
+      console.error(`   Step ${i + 2} (${domain}) skipped: ${err.message}`);
+      notes.push(`Step ${i + 2} (${domain}) failed: ${err.message}`);
+      compTables[domain] = [];
+    }
   }
 
   // Build crisp Markdown report
@@ -243,6 +274,7 @@ async function main() {
     `# SpecMyMind — DataForSEO Keyword Research (${new Date().toISOString().slice(0, 10)})`,
     '',
     `- **Total API Spend:** $${spentUsd.toFixed(4)} (Cap: $${MAX_BUDGET_USD.toFixed(2)})`,
+    ...(notes.length ? ['- **Notes:** ' + notes.join(' ; ')] : []),
     '',
     '## 1. Quick-Win Candidates (US Volume >= 50, KD <= 35)',
     fmtRow(['Keyword', 'US Vol/mo', 'KD', 'CPC', 'Intent']),
@@ -251,7 +283,7 @@ async function main() {
       .filter(k => (k.volume || 0) >= 50 && (k.kd === null || k.kd <= 35))
       .map(k => fmtRow([k.keyword, String(k.volume), k.kd ?? 'n/a', `$${Number(k.cpc || 0).toFixed(2)}`, k.intent])),
     '',
-    '## 2. All 55 Candidate Keywords (Sorted by US Volume)',
+    '## 2. All Candidate Keywords Returned (Sorted by US Volume)',
     fmtRow(['Keyword', 'US Vol/mo', 'KD', 'CPC', 'Intent']),
     fmtRow(['---', '---:', '---:', '---:', '---']),
     ...kwItems.map(k => fmtRow([k.keyword, String(k.volume), k.kd ?? 'n/a', `$${Number(k.cpc || 0).toFixed(2)}`, k.intent])),
@@ -270,7 +302,7 @@ async function main() {
 
   const outPath = path.join(__dirname, '..', 'seo-research-report.md');
   fs.writeFileSync(outPath, md.join('\n'), 'utf8');
-  console.log(`\nSaved full report to ${outPath}`);
+  console.log(`\nSaved report to ${outPath}`);
   console.log(`Total spend: $${spentUsd.toFixed(4)} — paste seo-research-report.md back into chat to lock in Waves 2–6!`);
 }
 
