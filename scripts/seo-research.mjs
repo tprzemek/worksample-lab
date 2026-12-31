@@ -11,6 +11,7 @@
  */
 
 import fs from 'node:fs';
+import https from 'node:https';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -101,23 +102,64 @@ function authHeader() {
   return 'Basic ' + Buffer.from(`${login}:${pass}`).toString('base64');
 }
 
+function httpsJsonRequest(urlStr, method, headers, bodyStr, timeoutMs = 120000) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlStr);
+    const reqHeaders = {
+      ...headers,
+      Connection: 'close',
+      'Accept-Encoding': 'identity'
+    };
+    if (bodyStr) {
+      reqHeaders['Content-Length'] = Buffer.byteLength(bodyStr);
+    }
+    const req = https.request(
+      {
+        hostname: u.hostname,
+        port: u.port || 443,
+        path: `${u.pathname}${u.search}`,
+        method,
+        agent: false,
+        headers: reqHeaders,
+        timeout: timeoutMs
+      },
+      res => {
+        const chunks = [];
+        res.on('data', c => chunks.push(c));
+        res.on('end', () => {
+          const text = Buffer.concat(chunks).toString('utf8');
+          try {
+            resolve({ status: res.statusCode || 0, data: JSON.parse(text) });
+          } catch (e) {
+            reject(new Error(`Invalid JSON (HTTP ${res.statusCode}): ${text.slice(0, 300)}`));
+          }
+        });
+      }
+    );
+    req.on('timeout', () => req.destroy(new Error(`Request timed out after ${timeoutMs / 1000}s`)));
+    req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
+    req.end();
+  });
+}
+
 let spentUsd = 0;
 
 async function callDfs(endpoint, method = 'POST', body = null) {
   if (spentUsd >= MAX_BUDGET_USD) {
     throw new Error(`Hard budget cap ($${MAX_BUDGET_USD.toFixed(2)}) reached ($${spentUsd.toFixed(4)} spent). Stopping safely.`);
   }
-  const res = await fetch(`${API_BASE}/${endpoint}`, {
+  const { status, data } = await httpsJsonRequest(
+    `${API_BASE}/${endpoint}`,
     method,
-    headers: {
+    {
       Authorization: authHeader(),
       'Content-Type': 'application/json'
     },
-    body: body ? JSON.stringify(body) : undefined
-  });
-  const data = await res.json();
-  if (!res.ok || data.status_code !== 20000) {
-    throw new Error(`DataForSEO error on ${endpoint}: HTTP ${res.status}, status=${data.status_code} (${data.status_message})`);
+    body ? JSON.stringify(body) : null
+  );
+  if (status < 200 || status >= 300 || data.status_code !== 20000) {
+    throw new Error(`DataForSEO error on ${endpoint}: HTTP ${status}, status=${data.status_code} (${data.status_message})`);
   }
   const callCost = Number(data.cost || 0);
   spentUsd += callCost;
@@ -234,5 +276,6 @@ async function main() {
 
 main().catch(err => {
   console.error('\nError:', err.message);
+  if (err.cause) console.error('Cause:', err.cause);
   process.exit(1);
 });
