@@ -832,9 +832,10 @@ export const SEO_PAGES = [
       </ul>
     `,
     faqs: [
+      ['What is the best career assessment test for homeschoolers?', 'Performance-based aptitude tests beat self-report interest surveys for homeschoolers because teens do not need prior workplace experience to score accurately. SpecMyMind uses 11 short timed puzzles (covering 3D spatial, diagnostic, logical, quantitative, and creative strengths) and maps results across Degree, Portfolio, and Skilled Trade careers.'],
+      ['Is there a free career aptitude test for homeschool teenagers?', 'Yes. Any student ages 14+ can take SpecMyMind’s 2 free starter puzzles (3D Paper Folding and the 90-Second Idea Fluency Sprint) with zero signup or credit card and immediately see their live 2×2 Cognitive Archetype and #1 career match.'],
       ['What is the right age for a homeschooled student to take SpecMyMind?', 'Ages 14+ (typically 9th through 12th grade). Core cognitive aptitudes largely stabilize by mid-high school, making 10th or 11th grade an ideal time to test before finalizing dual enrollment or college applications.'],
-      ['Does one Family Pack cover all of my kids and both parents?', 'Yes. One $49 Family Pack covers up to 6 profiles forever with zero recurring fees, and works across phones, tablets, and laptops.'],
-      ['Can we try it first before buying?', 'Yes — start the 2 free starter puzzles (3D Paper Folding and Idea Fluency Sprint) with zero signup or credit card to see your live 2×2 Cognitive Archetype first.']
+      ['Does one Family Pack cover all of my kids and both parents?', 'Yes. One $49 Family Pack covers up to 6 profiles forever with zero recurring fees, and works across phones, tablets, and laptops.']
     ]
   },
 
@@ -848,7 +849,7 @@ export const SEO_PAGES = [
     category: 'Neurodivergent & ADHD',
     byline: 'Why 100-question Likert personality quizzes trigger paralysis — and what gives cleaner signal',
     shortLabel: 'ADHD Career Aptitude',
-    title: 'Career Aptitude Test for ADHD Brains: Why 2-Minute Timed Puzzles Beat Quizzes | SpecMyMind',
+    title: 'Career Aptitude Test for ADHD Adults: Why 2-Minute Timed Puzzles Beat Quizzes | SpecMyMind',
     description: 'Hate 90-minute career questionnaires where every answer feels like "it depends"? See why short, interactive timed cognitive puzzles give ADHD and neurodivergent adults far sharper career clarity.',
     h1: 'Why Standard Career Quizzes Fail ADHD Brains (and Why Short Timed Puzzles Work Better)',
     subtitle: 'Hand an ADHD adult a 120-question "Strongly Agree to Strongly Disagree" survey and watch the browser tab die on question 19. Objective 2-minute cognitive puzzles skip the self-report trap completely.',
@@ -880,6 +881,7 @@ export const SEO_PAGES = [
       </div>
     `,
     faqs: [
+      ['What is the best career for a person with ADHD?', 'There is no single "ADHD career" because two adults with ADHD can have completely opposite cognitive wiring. Measuring your specific combination of 3D spatial reasoning, idea fluency, clerical speed, and tactical planning horizon narrows down whether you thrive in fast-feedback tactical roles, hands-on craft, creative strategy, or deep technical troubleshooting.'],
       ['Can I pause between puzzles instead of doing all 11 at once?', 'Yes. Each puzzle takes only 90 seconds to 2.5 minutes, and your scores save automatically in your browser so you can take breaks anytime and pick up right where you left off.'],
       ['Does SpecMyMind diagnose ADHD?', 'No. SpecMyMind is strictly a career aptitude and cognitive strengths exploration tool — never a clinical or medical test.'],
       ['Can I test whether the puzzle format clicks for me before paying?', 'Yes. Try the 2 free starter puzzles (3D Paper Folding & 90-Second Idea Fluency Sprint) right now with zero account or credit card required.']
