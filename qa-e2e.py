@@ -248,7 +248,7 @@ def main():
             page.click("#complete")
             page.wait_for_selector("#wl-active-pass-code")
             minted_code = page.locator("#wl-active-pass-code").inner_text().strip()
-            assert minted_code.startswith("WL-"), f"Unexpected minted code: {minted_code}"
+            assert minted_code.startswith("SMM-"), f"Unexpected minted code: {minted_code}"
             assert page.locator("#wl-copy-pass").is_visible()
             assert page.locator("#wl-download-pass").is_visible()
             page.click("#wl-close-modal")

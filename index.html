@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Worksample Lab — Performance-Based Cognitive Aptitude Battery</title>
-  <meta name="description" content="Discover your natural strengths through 10 timed performance worksamples measuring 3D spatial reasoning, diagnostic synthesis, logical structuring, idea fluency, perceptual speed, and more. Includes multi-profile family comparison." />
-  <meta property="og:title" content="Worksample Lab — Performance-Based Cognitive Aptitude Battery" />
-  <meta property="og:description" content="Timed cognitive worksamples (not personality quizzes) to uncover natural aptitudes, career patterns, and family cognitive complementarity." />
+  <title>SpecMyMind — Career Aptitude Test by Timed Cognitive Puzzles</title>
+  <meta name="description" content="Read your mind’s career spec sheet: 11 timed cognitive puzzles measuring 3D spatial reasoning, idea fluency, logic, memory, and quantitative patterns. 2 free starter puzzles, 68 careers &amp; family comparison." />
+  <meta property="og:title" content="SpecMyMind — Read Your Mind’s Career Spec Sheet" />
+  <meta property="og:description" content="Timed cognitive puzzles (not personality quizzes) to uncover natural aptitudes, career &amp; salary matches, and family cognitive complementarity." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -229,7 +229,7 @@
       #app { max-width: 100% !important; padding: 0 !important; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Worksample Lab","url":"https://worksample-lab.tprapps.workers.dev/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"description":"Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.","offers":[{"@type":"Offer","name":"Free Starter (2 Worksamples + 2x2 Archetype)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Solo Lifetime Pass","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Family Lifetime Pack (Up to 6)","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Coach / Counselor Pack (15 Seats)","price":"149","priceCurrency":"USD"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SpecMyMind","alternateName":"Spec My Mind","url":"https://specmymind.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"description":"Read your mind’s career spec sheet: 11 timed cognitive worksample puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.","offers":[{"@type":"Offer","name":"Free Starter (2 Timed Puzzles + 2x2 Archetype)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Solo Lifetime Pass","price":"29","priceCurrency":"USD"},{"@type":"Offer","name":"Family Lifetime Pack (Up to 6)","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Coach / Counselor Pack (15 Seats)","price":"149","priceCurrency":"USD"}]}</script>
 </head>
 <body class="antialiased min-h-screen">
   <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6"></div>
@@ -2280,7 +2280,7 @@
         <header class="space-y-3 pb-3.5 border-b border-[var(--border)]">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <button data-nav="home" class="w-8 h-8 rounded-lg flex items-center justify-center hover:opacity-90 shrink-0" aria-label="Worksample Lab Home">
+              <button data-nav="home" class="w-8 h-8 rounded-lg flex items-center justify-center hover:opacity-90 shrink-0" aria-label="SpecMyMind Home">
                 <svg viewBox="0 0 32 32" class="w-8 h-8">
                   <rect x="2" y="2" width="13" height="13" rx="3.5" fill="#D4623B"/>
                   <circle cx="23.5" cy="8.5" r="6.5" fill="#D99B26"/>
@@ -2289,7 +2289,7 @@
                   <rect x="16" y="21.5" width="9" height="4" rx="2" fill="#FAF6EF" fill-opacity="0.85"/>
                 </svg>
               </button>
-              <button data-nav="home" class="text-lg font-display font-semibold tracking-tight text-[var(--foreground)] hover:opacity-80 text-left leading-none">Worksample Lab</button>
+              <button data-nav="home" class="text-lg font-display font-semibold tracking-tight text-[var(--foreground)] hover:opacity-80 text-left leading-none">SpecMyMind</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -2356,7 +2356,7 @@
             </div>
           </div>
           <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
-            <span>&copy; 2026 <strong class="text-[var(--foreground)]">Worksample Lab</strong> &middot; Personal &amp; family career discovery</span>
+            <span>&copy; 2026 <strong class="text-[var(--foreground)]">SpecMyMind</strong> &middot; Personal &amp; family career discovery</span>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
               <a href="/pricing" class="font-semibold text-[var(--foreground)] hover:underline">Pricing</a>
               <a href="/about" class="font-semibold text-[var(--foreground)] hover:underline">About Us</a>
@@ -5564,7 +5564,7 @@
 
     function buildMarkdownExport(scores, rankedCareers, insights, examineeName = 'Examinee') {
       const lines = [
-        `# Worksample Lab Aptitude Profile — ${examineeName}`,
+        `# SpecMyMind Aptitude Profile — ${examineeName}`,
         `Completed Core Modules: ${completedCoreCount(scores)}/${CORE_IDS.length}`,
         '',
         '## Measured Aptitude Indices (0-99 Beta Relative Scale)'
@@ -5587,7 +5587,7 @@
       rankedCareers.slice(0, 6).forEach((c, idx) => {
         lines.push(`${idx + 1}. **${c.title}** (${c.matchPct}% match) — ${c.summary}`);
       });
-      lines.push('', '_Generated by Worksample Lab (Beta Relative Index, for personal career discovery only)._');
+      lines.push('', '_Generated by SpecMyMind (Beta Relative Index, for personal career discovery only)._');
       return lines.join('\n');
     }
 
@@ -6516,7 +6516,7 @@
           const payload = {
             type: 'worksample_lab_single_profile',
             generatedAt: new Date().toISOString(),
-            methodology: 'Worksample Lab Performance-Based Cognitive Aptitude Battery (Beta Relative Index)',
+            methodology: 'SpecMyMind Performance-Based Cognitive Aptitude Battery (Beta Relative Index)',
             examinee: { name: prof.name, note: prof.note || '' },
             scores,
             topMatches: rankedCareers.slice(0, 8).map(c => ({ title: c.title, domain: c.domain, matchPct: c.matchPct, hits: c.hits }))
@@ -6526,7 +6526,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `worksample-lab-${slug}.json`;
+          a.download = `specmymind-${slug}.json`;
           a.click();
           URL.revokeObjectURL(url);
         });
@@ -6668,7 +6668,7 @@
 
     function buildFamilyMarkdownExport(members) {
       const lines = [
-        `# Worksample Lab Family Comparison Report`,
+        `# SpecMyMind Family Comparison Report`,
         `Members included: ${members.map(m => m.name).join(', ')}`,
         '',
         `| Aptitude | ${members.map(m => m.name).join(' | ')} |`,
@@ -6690,7 +6690,7 @@
         const top3 = scoreCareers(m.scores).slice(0, 3).map(c => `${c.title} (${c.matchPct}%)`).join(', ');
         lines.push(`- **${m.name}**: ${top3}`);
       });
-      lines.push('', '_Generated by Worksample Lab (Beta Relative Index, for personal/family discovery only)._');
+      lines.push('', '_Generated by SpecMyMind (Beta Relative Index, for personal/family discovery only)._');
       return lines.join('\n');
     }
 
@@ -6996,7 +6996,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `worksample-lab-family-${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `specmymind-family-${new Date().toISOString().slice(0, 10)}.json`;
           a.click();
           URL.revokeObjectURL(url);
         });
@@ -7024,7 +7024,7 @@
             } catch (_) {
               if (msgEl) {
                 msgEl.classList.remove('hidden');
-                msgEl.textContent = 'Could not read that file — please pick a saved Worksample Lab backup.';
+                msgEl.textContent = 'Could not read that file — please pick a saved SpecMyMind backup.';
               }
             }
           };
@@ -7456,7 +7456,7 @@ if (typeof module !== 'undefined') module.exports = QR;
 
   </script>
   <script>
-// Worksample Lab — Cloud Runtime Plugin (Passes, Stripe Checkout, QR Family Sync, AI Counselor & Anonymized Norms)
+// SpecMyMind — Cloud Runtime Plugin (Passes, Stripe Checkout, QR Family Sync, AI Counselor & Anonymized Norms)
 // Zero dependencies. Auto-detects Cloudflare Worker backend (/api/info); degrades gracefully offline.
 
 (() => {
@@ -7782,7 +7782,7 @@ if (typeof module !== 'undefined') module.exports = QR;
             <form id="wl-redeem-form" class="subtle-surface rounded-xl p-3.5 space-y-2">
               <div class="text-xs font-semibold text-[var(--foreground)]">Already have a Pass Code or VIP Code?</div>
               <div class="flex gap-2">
-                <input id="wl-redeem-inp" type="text" required placeholder="WL-XXXX-XXXX or VIP code"
+                <input id="wl-redeem-inp" type="text" required placeholder="SMM-XXXX-XXXX or VIP code"
                   class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono" />
                 <button type="submit" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium">Apply</button>
               </div>
@@ -7939,12 +7939,13 @@ if (typeof module !== 'undefined') module.exports = QR;
     if (dlPassBtn && passState.code) {
       dlPassBtn.addEventListener('click', () => {
         const lines = [
-          'Worksample Lab — Lifetime Pass Receipt',
-          '======================================',
+          'SpecMyMind — Lifetime Pass Receipt',
+          '==================================',
           `Pass Code: ${passState.code}`,
           `Plan Tier: ${(passState.tier || 'lifetime').toUpperCase()}`,
           `Included Profiles: ${passState.maxProfiles || 2}`,
           `Website: ${window.location.origin}/`,
+          'Support: hello@specmymind.com',
           `Saved On: ${new Date().toISOString().slice(0, 10)}`,
           '',
           'To unlock on any other device:',
@@ -7955,7 +7956,7 @@ if (typeof module !== 'undefined') module.exports = QR;
         const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `worksample-lab-pass-${passState.code}.txt`;
+        a.download = `specmymind-pass-${passState.code}.txt`;
         document.body.appendChild(a);
         a.click();
         a.remove();

@@ -11,7 +11,7 @@ function readWranglerPublicUrl() {
     const m = toml.match(/^\s*PUBLIC_URL\s*=\s*"([^"]+)"/m);
     if (m && m[1]) return m[1];
   } catch (_) {}
-  return 'https://worksample-lab.tprapps.workers.dev';
+  return 'https://specmymind.com';
 }
 const BASE_URL = (process.env.PUBLIC_URL || readWranglerPublicUrl()).replace(/\/+$/, '');
 
@@ -37,14 +37,15 @@ html =
 const ldJson = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'Worksample Lab',
+  name: 'SpecMyMind',
+  alternateName: 'Spec My Mind',
   url: `${BASE_URL}/`,
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any (Web Browser)',
   isAccessibleForFree: true,
-  description: 'Performance-based cognitive aptitude battery with 11 timed puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
+  description: 'Read your mind’s career spec sheet: 11 timed cognitive worksample puzzles, 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
   offers: [
-    { '@type': 'Offer', name: 'Free Starter (2 Worksamples + 2x2 Archetype)', price: '0', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Free Starter (2 Timed Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Family Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD' }

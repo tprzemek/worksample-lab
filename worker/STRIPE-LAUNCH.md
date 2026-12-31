@@ -1,30 +1,20 @@
-# Stripe + Custom Domain Go-Live Checklist (5 Minutes)
+# SpecMyMind — Stripe + `specmymind.com` Go-Live Checklist (5 Minutes)
 
-Everything in the Worksample Lab backend, frontend paywall, `/pricing` page, pass minting, and receipt export is already built and tested. Once you buy your domain in Cloudflare and create your Stripe account, follow these 4 quick steps from your Mac inside `worksample-lab/worker`:
+Everything in the SpecMyMind backend, frontend paywall, `/pricing` page, `specmymind.com` custom domain routing, `www` 301 redirect, pass minting, and receipt export is already built and tested. Follow these 3 quick steps from your Mac inside `worksample-lab/worker`:
 
 ---
 
-## Step 1: Connect Your Custom Domain in Cloudflare
+## Step 1: Deploy `specmymind.com` to Cloudflare Workers
 
-1. Open `worker/wrangler.toml` and:
-   - Uncomment the `routes` block at the top and put your new domain:
-     ```toml
-     routes = [
-       { pattern = "yourdomain.com", custom_domain = true },
-       { pattern = "www.yourdomain.com", custom_domain = true }
-     ]
-     ```
-   - Update `PUBLIC_URL` at the bottom of `worker/wrangler.toml`:
-     ```toml
-     PUBLIC_URL = "https://yourdomain.com"
-     ```
-2. Deploy once:
-   ```bash
-   git pull && npm run deploy
-   ```
-   - Cloudflare automatically provisions DNS + SSL for your custom domain.
-   - `build.mjs` automatically reads `PUBLIC_URL` from `wrangler.toml` so every canonical URL, OpenGraph tag, `sitemap.xml`, `llms.txt`, and JSON-LD schema updates automatically.
-   - Stripe Checkout `success_url` and `cancel_url` automatically use whichever HTTPS domain the customer bought from, so `localStorage` profiles always stay intact.
+`worker/wrangler.toml` is already configured with `specmymind.com`, `www.specmymind.com`, and `PUBLIC_URL = "https://specmymind.com"`:
+
+```bash
+cd worksample-lab/worker
+git pull && npm run deploy
+```
+
+- Cloudflare automatically provisions DNS + SSL for `specmymind.com` and `www.specmymind.com` (and `www` auto-redirects `301` → `https://specmymind.com`).
+- `build.mjs` reads `PUBLIC_URL` from `wrangler.toml` so every canonical URL, OpenGraph tag, `sitemap.xml`, `llms.txt`, and JSON-LD schema points to `https://specmymind.com`.
 
 ---
 
@@ -53,11 +43,11 @@ In your **Stripe Dashboard**:
 
 1. **Payment Methods** → **Settings → Payment methods**:
    - Enable **Cards**, **Apple Pay**, **Google Pay**, and **Link**.
-   - *(Worksample Lab intentionally omits hardcoded `payment_method_types` so Stripe automatically surfaces every wallet you enable.)*
+   - *(SpecMyMind intentionally omits hardcoded `payment_method_types` so Stripe automatically surfaces every wallet you enable.)*
 2. **Automatic Customer Receipts** → **Settings → Emails**:
-   - Turn ON **"Successful payments"** email receipts. *(Checkout also passes `invoice_creation[enabled]=true` so buyers receive clean invoices automatically.)*
+   - Set support email to **`hello@specmymind.com`** and turn ON **"Successful payments"** email receipts. *(Checkout also passes `invoice_creation[enabled]=true` so buyers receive clean invoices automatically.)*
 3. **Webhook** → **Developers → Webhooks → Add destination**:
-   - **Endpoint URL:** `https://yourdomain.com/api/stripe-webhook`
+   - **Endpoint URL:** `https://specmymind.com/api/stripe-webhook`
    - **Events to listen to:**
      - `checkout.session.completed`
      - `checkout.session.async_payment_succeeded`
@@ -69,14 +59,14 @@ In your **Stripe Dashboard**:
 
 ## Step 4: Verify Live Purchase & Owner Exports
 
-1. Visit `https://yourdomain.com/pricing` and click **Unlock Solo — $29** (test with a Stripe Test Mode card `4242 4242 4242 4242` first, or a live promo code).
-2. Confirm Stripe returns you to `https://yourdomain.com/?session_id=cs_...` and immediately displays your permanent **`WL-XXXX-XXXX`** pass code with **Copy Code** and **Save Receipt (.txt)** buttons.
+1. Visit `https://specmymind.com/pricing` and click **Unlock Solo — $29** (test with a Stripe Test Mode card `4242 4242 4242 4242` first, or a live promo code).
+2. Confirm Stripe returns you to `https://specmymind.com/?session_id=cs_...` and immediately displays your permanent **`SMM-XXXX-XXXX`** pass code with **Copy Code** and **Save Receipt (.txt)** buttons.
 3. Keep your own VIP access handy: click **Unlock** → enter your `VIP_HOST_CODE` → permanent unlimited access for you & your family on any device.
 
 ### Owner Admin Export URLs (Protected by `VIP_HOST_CODE`)
 - **All Sold Passes & Customer Emails:**
-  `https://yourdomain.com/api/passes/export?vip=YOUR_VIP_CODE`
+  `https://specmymind.com/api/passes/export?vip=YOUR_VIP_CODE`
 - **Contact Form / Pass Recovery Messages:**
-  `https://yourdomain.com/api/contact/export?vip=YOUR_VIP_CODE`
+  `https://specmymind.com/api/contact/export?vip=YOUR_VIP_CODE`
 - **Email Reminder Signups:**
-  `https://yourdomain.com/api/waitlist/export?vip=YOUR_VIP_CODE`
+  `https://specmymind.com/api/waitlist/export?vip=YOUR_VIP_CODE`

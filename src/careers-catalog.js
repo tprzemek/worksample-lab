@@ -1,4 +1,4 @@
-// Worksample Lab — Original Whole-Spectrum Multi-Aptitude Career & Salary Catalog (68 roles)
+// SpecMyMind — Original Whole-Spectrum Multi-Aptitude Career & Salary Catalog (68 roles)
 // Approximate U.S. salary ranges based on public-domain U.S. Bureau of Labor Statistics (BLS) data.
 // Entry paths: 'degree' (Degree / Licensed), 'portfolio' (Skill / Portfolio), 'hands-on' (Hands-On / Trade)
 

@@ -1,9 +1,9 @@
-// Worksample Lab Production Backend — Cloudflare Workers + Static Assets + KV + Stripe + Gemini
+// SpecMyMind Production Backend — Cloudflare Workers + Static Assets + KV + Stripe + Gemini
 // Zero external npm runtime dependencies (100% Web Standards APIs).
 
 const PASS_TIERS = {
   solo: {
-    name: 'Worksample Lab — Solo Lifetime Pass',
+    name: 'SpecMyMind — Solo Lifetime Pass',
     description: 'Lifetime unlock of all 11 cognitive puzzles, full 68-role whole-spectrum career & U.S. salary explorer, and printable PDF report.',
     amountCents: 2900,
     aiCredits: 20,
@@ -21,8 +21,8 @@ const PASS_TIERS = {
     featured: false
   },
   family: {
-    name: 'Worksample Lab — Family Lifetime Pack (Up to 6)',
-    description: 'Lifetime unlock for up to 6 family members or partners: all 11 worksamples, QR Family Sync Room, and overlaid Radar & 2x2 Matrix.',
+    name: 'SpecMyMind — Family Lifetime Pack (Up to 6)',
+    description: 'Lifetime unlock for up to 6 family members or partners: all 11 timed puzzles, QR Family Sync Room, and overlaid Radar & 2x2 Matrix.',
     amountCents: 4900,
     aiCredits: 60,
     maxProfiles: 6,
@@ -39,7 +39,7 @@ const PASS_TIERS = {
     featured: true
   },
   coach: {
-    name: 'Worksample Lab — Coach & Counselor Pack (15 Seats)',
+    name: 'SpecMyMind — Coach & Counselor Pack (15 Seats)',
     description: 'Lifetime access for up to 15 client profiles, QR sync sessions, and printable client debrief reports with zero annual fees.',
     amountCents: 14900,
     aiCredits: 200,
@@ -149,7 +149,7 @@ function randomCode(len = 6) {
 }
 
 function makePassCode() {
-  return `WL-${randomCode(4)}-${randomCode(4)}`;
+  return `SMM-${randomCode(4)}-${randomCode(4)}`;
 }
 
 async function verifyStripeSignature(rawBody, sigHeader, secret) {
@@ -396,7 +396,7 @@ async function handleApi(request, env, url) {
     if (!question) return json({ error: 'Missing question' }, 400);
 
     const systemPrompt = [
-      'You are an expert, empathetic career & aptitude counselor interpreting results from Worksample Lab (a performance-based cognitive worksample battery).',
+      'You are an expert, empathetic career & aptitude counselor interpreting results from SpecMyMind (a performance-based cognitive aptitude battery).',
       'Core principles:',
       '1. There are no "good" or "bad" scores. Low 3D Spatial Reasoning = Abstract/Non-Spatial strength (law, business, writing, strategy, human domains). Low Idea Fluency = Convergent Focus strength (engineering, auditing, surgery, precision operations).',
       '2. Always interpret APTITUDE COMBINATIONS and watch-outs (e.g., High Idea Fluency + Low Perceptual Speed = delegate/automate clerical tasks; unused high aptitudes cause career restlessness).',
@@ -553,7 +553,7 @@ async function handleApi(request, env, url) {
     const body = await request.json().catch(() => ({}));
     // Silent honeypot for automated bots
     if (String(body.website || '').trim()) {
-      return json({ ok: true, ref: 'WL-OK' });
+      return json({ ok: true, ref: 'SMM-OK' });
     }
     const name = String(body.name || '').trim().slice(0, 80);
     const email = String(body.email || '').trim().toLowerCase().slice(0, 120);
@@ -562,7 +562,7 @@ async function handleApi(request, env, url) {
     if (!name) return json({ error: 'Please enter your name.' }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
     if (message.length < 10) return json({ error: 'Please enter a message (at least 10 characters).' }, 400);
-    const ref = `WL-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const ref = `SMM-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     if (env.STORE) {
       const raw = await env.STORE.get('contact:messages');
       const list = raw ? JSON.parse(raw) : [];
@@ -588,6 +588,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    // Canonical 301 redirect: www.specmymind.com -> https://specmymind.com (keeps SEO authority unified)
+    if (url.hostname === 'www.specmymind.com') {
+      return Response.redirect(`https://specmymind.com${pathname}${url.search}`, 301);
+    }
 
     if (pathname.startsWith('/api/')) {
       return handleApi(request, env, url);
@@ -630,15 +635,17 @@ export default {
 
       if (cleanPath === '/llms.txt') {
         const llms = [
-          '# Worksample Lab',
+          '# SpecMyMind',
           '',
-          '> Performance-based cognitive aptitude battery (11 timed puzzles, not self-report personality quizzes) with 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
+          '> Read your mind’s career spec sheet: a performance-based cognitive aptitude battery (11 timed puzzles, not self-report personality quizzes) with 68-role whole-spectrum career & salary matching, multi-profile family comparison, and zero-account local privacy.',
           '',
           '## Key Facts',
+          '- Website: https://specmymind.com',
+          '- Contact: hello@specmymind.com',
           '- Method: Timed cognitive worksamples across 3D Spatial Reasoning, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Word Memory, Visual Recall & Inspection, Planning Horizon, Work Style & Vocabulary, and optional Auditory Precision.',
-          '- Pricing: 2 worksamples + 2x2 Archetype free ($0, zero signup). Solo Lifetime Pass $29 one-time. Family Lifetime Pack (up to 6 people + QR Family Sync) $49 one-time. Coach Pack (15 seats) $149 one-time. No subscriptions.',
+          '- Pricing: 2 timed puzzles + 2x2 Archetype & #1 career match free ($0, zero signup). Solo Lifetime Pass $29 one-time. Family Lifetime Pack (up to 6 people + QR Family Sync) $49 one-time. Coach Pack (15 seats) $149 one-time. No subscriptions.',
           '- Privacy: Local-first browser storage, zero mandatory login, recommended ages 14+.',
-          '- Independence: Independent, original digital worksample battery; not affiliated with any third-party foundation or testing organization.',
+          '- Independence: Independent, original digital cognitive aptitude battery; not affiliated with any third-party foundation or testing organization.',
           '',
           '## Guides & Free Micro-Tools',
           ...SEO_SLUGS.map(s => `- ${baseUrl}/${s}`)

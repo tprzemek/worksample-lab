@@ -12,7 +12,7 @@ export const SEO_PAGES = [
     category: 'Finding Direction',
     byline: 'For anyone in their 20s, 30s, or 40s who feels stuck, has "no passion," or regrets their major',
     shortLabel: 'No Idea What Career to Choose?',
-    title: 'No Idea What Career to Choose? A Real Guide for When You Have "No Passion" & Feel Stuck | Worksample Lab',
+    title: 'No Idea What Career to Choose? A Real Guide for When You Have "No Passion" & Feel Stuck | SpecMyMind',
     description: 'Feel like everyone else has a dream career while you have zero passion, regret your degree, or feel paralyzed into doing nothing? A grounded, step-by-step guide to finding work that actually fits how your brain works.',
     h1: 'No Idea What Career to Choose? What Actually Works When You Have "No Passion" and Feel Stuck',
     subtitle: 'Most career advice assumes you already have a burning dream hiding inside you. Here is what to do when you are a capable, hardworking person who honestly has no clue where to point next.',
@@ -75,7 +75,7 @@ export const SEO_PAGES = [
       </ul>
 
       <h3>Step 3: Measure Your Real Cognitive Wiring (~15 Minutes)</h3>
-      <p>Skip opinion-based personality quizzes that echo your current burnout back at you. Run through timed cognitive worksamples on <a href="/?from=no-idea-step3">Worksample Lab</a> (your first 2 puzzles are free, no signup). Pay close attention to your top 2–3 peaks, your <strong>opposite-pole advantages</strong> (low Idea Flow = Convergent Precision; short Planning Horizon = Tactical In-the-Moment Clarity; low 3D Spatial = Abstract Thinking), and whether you recharge as a Team Generalist or Independent Specialist.</p>
+      <p>Skip opinion-based personality quizzes that echo your current burnout back at you. Run through timed cognitive worksamples on <a href="/?from=no-idea-step3">SpecMyMind</a> (your first 2 puzzles are free, no signup). Pay close attention to your top 2–3 peaks, your <strong>opposite-pole advantages</strong> (low Idea Flow = Convergent Precision; short Planning Horizon = Tactical In-the-Moment Clarity; low 3D Spatial = Abstract Thinking), and whether you recharge as a Team Generalist or Independent Specialist.</p>
 
       <h3>Step 4: Build a Realistic 3-Role Bridge Shortlist</h3>
       <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the bottom of your report and filter for real life. Don't want another 4-year degree? Filter by <strong>Entry Path → Skill / Portfolio</strong> or <strong>Hands-On / Trade</strong>. Sick of desks? Click <strong>Trades, Craft &amp; Live Ops</strong> or <strong>Health &amp; Science</strong>. Need a specific income floor? Set <strong>Min Pay</strong> and sort by <strong>Best Fit × Pay Sweet Spot</strong>. Pick just three roles that clear your "Never Again" list.</p>
@@ -104,15 +104,15 @@ export const SEO_PAGES = [
     category: 'Buyer’s Guide',
     byline: 'Comparing 7 major career tests honestly',
     shortLabel: 'Best Aptitude Tests (2026)',
-    title: 'Best Career Aptitude Tests in 2026: Honest Comparison (Worksamples vs. Quizzes) | Worksample Lab',
-    description: 'An honest 2026 comparison of the best career aptitude tests: Worksample Lab, Johnson O’Connor, Highlands Ability Battery, YouScience, CliftonStrengths, CareerExplorer, and MBTI.',
+    title: 'Best Career Aptitude Tests in 2026: Honest Comparison (Worksamples vs. Quizzes) | SpecMyMind',
+    description: 'An honest 2026 comparison of the best career aptitude tests: SpecMyMind, Johnson O’Connor, Highlands Ability Battery, YouScience, CliftonStrengths, CareerExplorer, and MBTI.',
     h1: 'Best Career Aptitude Tests in 2026: What Actually Works vs. What Feels Like a Horoscope',
     subtitle: 'Most "best career test" roundups lump 5-minute personality quizzes right next to $950 cognitive labs. Here is how the seven real options actually differ.',
     ctaHref: '/?from=best-tests',
     ctaLabel: 'Try 2 Timed Puzzles Free →',
     relatedSlugs: ['no-idea-what-career-to-choose', 'aptitude-test-vs-personality-test', 'johnson-oconnor-alternative'],
     comparisonRows: [
-      ['Worksample Lab', '11 timed cognitive puzzles', '2 free · $29 Solo · $49 Family (6)', '~15 min (any device)', 'Adults (20s–40s), families & teens wanting fast objective data'],
+      ['SpecMyMind', '11 timed cognitive puzzles', '2 free · $29 Solo · $49 Family (6)', '~15 min (any device)', 'Adults (20s–40s), families & teens wanting fast objective data'],
       ['Johnson O’Connor (JOCRF)', 'In-person physical & cognitive tasks', '~$950 + travel', '6–8 hrs (2 days)', 'Physical dexterity testing + live in-person debrief'],
       ['Highlands Ability Battery', 'Online timed worksamples + coach', '$450–$600+ via consultant', '~3 hrs + call', 'Professionals who specifically want 1-on-1 paid coaching'],
       ['YouScience', 'Online timed games + interest survey', '$49 per person upfront', '~90 min (desktop)', 'High schools & students using school-provided accounts'],
@@ -126,12 +126,12 @@ export const SEO_PAGES = [
 
       <h2 id="two-buckets">Self-Report Quizzes vs. Timed Worksamples</h2>
       <p><strong>Self-report quizzes</strong> (MBTI, Enneagram, CliftonStrengths, Holland/RIASEC, CareerExplorer) ask you to describe yourself on a 1–5 scale. Take one during an exhausting quarter and you test like a quiet hermit. Retake it after a good vacation and you test like an extroverted visionary. Worse, they can only reflect careers you already know exist.</p>
-      <p><strong>Timed worksamples</strong> (Johnson O'Connor, Highlands Ability Battery, YouScience, and Worksample Lab) never ask whether you think you're analytical or creative. They put a short clock on screen and have you <em>perform</em> mini cognitive tasks: unfolding 3D geometry in your head, finding the hidden rule linking six clues, spotting numerical progressions, or generating rapid ideas.</p>
+      <p><strong>Timed worksamples</strong> (Johnson O'Connor, Highlands Ability Battery, YouScience, and SpecMyMind) never ask whether you think you're analytical or creative. They put a short clock on screen and have you <em>perform</em> mini cognitive tasks: unfolding 3D geometry in your head, finding the hidden rule linking six clues, spotting numerical progressions, or generating rapid ideas.</p>
 
       <h2 id="detailed-breakdown">Honest Notes on All 7 Options</h2>
 
-      <h3>1. Worksample Lab</h3>
-      <p>We built Worksample Lab after hitting the same wall every individual buyer runs into: serious worksample tests either cost \$500–\$950 or lock you behind a 90-minute upfront paywall. You can try <strong>3 real timed puzzles free with zero account</strong> (3D Paper Folding, Idea Fluency Sprint, Diagnostic Synthesis) to see if the method clicks. Unlocking all 11 puzzles is a one-time <strong>\$29 Solo</strong> or <strong>\$49 Family Pack (up to 6 people)</strong>, with a 68-role filterable Career &amp; Salary Explorer spanning corporate, creative, health, and hands-on trade paths.</p>
+      <h3>1. SpecMyMind</h3>
+      <p>We built SpecMyMind after hitting the same wall every individual buyer runs into: serious worksample tests either cost \$500–\$950 or lock you behind a 90-minute upfront paywall. You can try <strong>2 real timed puzzles free with zero account</strong> (3D Paper Folding and Idea Fluency Sprint) to see your live 2×2 Archetype and #1 career match. Unlocking all 11 puzzles is a one-time <strong>\$29 Solo</strong> or <strong>\$49 Family Pack (up to 6 people)</strong>, with a 68-role filterable Career &amp; Salary Explorer spanning corporate, creative, health, and hands-on trade paths.</p>
       <p><em>Where it falls short:</em> Because it runs in a browser, it can't time physical brass-pin finger dexterity like an in-person lab, and its 0–99 scores use beta task benchmarks rather than a 100-year clinical norm book.</p>
 
       <h3>2. Johnson O'Connor Research Foundation (JOCRF)</h3>
@@ -160,8 +160,8 @@ export const SEO_PAGES = [
       </ul>
     `,
     faqs: [
-      ['What is the most accurate career aptitude test online?', 'Performance-based tests using timed cognitive worksamples (Worksample Lab, Highlands Ability Battery, YouScience) beat self-report quizzes because they measure actual speed and accuracy rather than opinion.'],
-      ['Why does Worksample Lab call low scores strengths too?', 'Both ends of a cognitive scale win in different jobs. Low 3D Spatial signals Abstract Thinking (law, finance, strategy, writing); low Idea Fluency signals Convergent Focus (surgery, engineering, aviation, auditing); short Planning Horizon signals Tactical In-the-Moment Clarity (ER care, live ops, culinary, trading).'],
+      ['What is the most accurate career aptitude test online?', 'Performance-based tests using timed cognitive worksamples (SpecMyMind, Highlands Ability Battery, YouScience) beat self-report quizzes because they measure actual speed and accuracy rather than opinion.'],
+      ['Why does SpecMyMind call low scores strengths too?', 'Both ends of a cognitive scale win in different jobs. Low 3D Spatial signals Abstract Thinking (law, finance, strategy, writing); low Idea Fluency signals Convergent Focus (surgery, engineering, aviation, auditing); short Planning Horizon signals Tactical In-the-Moment Clarity (ER care, live ops, culinary, trading).'],
       ['At what age do cognitive aptitudes stabilize?', 'Research in differential psychology shows core cognitive aptitudes largely stabilize around ages 14–16 and stay remarkably steady across adulthood, while interests and job skills keep evolving.'],
       ['Can I filter out careers that require going back to school?', 'Yes. Our 68-role explorer lets you filter by Entry Path: Skill / Portfolio, Hands-On / Trade, or Degree / Licensed.']
     ]
@@ -175,7 +175,7 @@ export const SEO_PAGES = [
     category: 'Career Strategy',
     byline: 'A personal essay on escaping the Competence Trap in your 20s–40s',
     shortLabel: 'Adults (20s–40s) Guide',
-    title: 'What Am I Actually Good At? Escaping the Competence Trap (20s–40s) | Worksample Lab',
+    title: 'What Am I Actually Good At? Escaping the Competence Trap (20s–40s) | SpecMyMind',
     description: 'At 31, I had the promotion, the solid reviews, and quiet Sunday-night dread. Here is how separating learned skill from innate cognitive wiring helped me rethink my career without burning everything down.',
     h1: 'How I Stopped Mistaking "Being Good at My Job" for Career Fit',
     subtitle: 'Why capable adults in their 20s, 30s, and 40s end up quietly drained by careers they look great at on paper.',
@@ -201,7 +201,7 @@ export const SEO_PAGES = [
       <p>You don't need to blow up your paycheck to use aptitude data. Take the 15-minute core puzzle suite when you're rested, look at both your highest peaks <em>and</em> your lowest opposite-pole scores, and open the <strong>68-role Career &amp; Salary Explorer</strong>. Sort by <em>Best Fit × Pay Sweet Spot</em> and filter by Entry Path so you only look at pivots that make sense for your real budget and timeline.</p>
       <p>Pick two surprising matches. Have two 15-minute coffee chats with people doing that work. Try one tiny weekend sample task. That single reality check beats six months of doom-scrolling job boards.</p>
 
-      <p>One last thing that surprised me: unlike innate spatial or perceptual wiring, <strong>English vocabulary</strong> keeps growing at 30, 40, or 55, and correlates with career advancement across every single cognitive pattern. That's why Worksample Lab tracks it separately as a force multiplier you can actually build.</p>
+      <p>One last thing that surprised me: unlike innate spatial or perceptual wiring, <strong>English vocabulary</strong> keeps growing at 30, 40, or 55, and correlates with career advancement across every single cognitive pattern. That's why SpecMyMind tracks it separately as a force multiplier you can actually build.</p>
     `,
     faqs: [
       ['Is 35 or 40 too late to pivot careers?', 'Not even close. At 38 you still have 25+ working years ahead, and adults in their 30s and 40s usually get the sharpest insights from aptitude testing because they finally know which daily tasks drain them.'],
@@ -217,7 +217,7 @@ export const SEO_PAGES = [
     category: 'Research & Method',
     byline: 'Why I got three different personality types in five years',
     shortLabel: 'Aptitude vs. Personality',
-    title: 'Aptitude Test vs. Personality Test: Why Self-Report Quizzes Mislead Career Choices | Worksample Lab',
+    title: 'Aptitude Test vs. Personality Test: Why Self-Report Quizzes Mislead Career Choices | SpecMyMind',
     description: 'I took Myers-Briggs three times across five years and got three different letters depending on job burnout. Here is why timed cognitive worksamples tell a steadier, far more useful career story.',
     h1: 'Why My Personality Results Kept Changing (and My Aptitudes Didn’t)',
     subtitle: 'What you think you like and what your brain actually handles with low friction often point in opposite directions.',
@@ -247,7 +247,7 @@ export const SEO_PAGES = [
     `,
     faqs: [
       ['Is a low score on an aptitude test bad?', 'No. Low scores mark opposite-pole strengths: Abstract Thinking (law, finance, writing, strategy), Convergent Focus (surgery, engineering, aviation, auditing), or Tactical In-the-Moment Clarity (ER care, live ops, culinary).'],
-      ['Should I study or practice before taking Worksample Lab?', 'Definitely not. Artificially inflating a score would only steer you toward careers that feel exhausting every day. Just take the puzzles rested and distraction-free.']
+      ['Should I study or practice before taking SpecMyMind?', 'Definitely not. Artificially inflating a score would only steer you toward careers that feel exhausting every day. Just take the puzzles rested and distraction-free.']
     ]
   },
 
@@ -259,7 +259,7 @@ export const SEO_PAGES = [
     category: 'Cognitive Science',
     byline: 'A visual field guide to the 4 problem-solving engines',
     shortLabel: '4 Cognitive Archetypes',
-    title: 'What Career Fits Your Brain? The 4 Cognitive Archetypes Explained | Worksample Lab',
+    title: 'What Career Fits Your Brain? The 4 Cognitive Archetypes Explained | SpecMyMind',
     description: 'How 3D Spatial Reasoning × Idea Fluency creates 4 distinct cognitive archetypes — The Spatial Inventor, Precision Builder, Idea Strategist, and Abstract Specialist — and why both ends of every scale are assets.',
     h1: 'What Career Fits Your Brain? The 4 Cognitive Archetypes From the Inside Out',
     subtitle: 'One aptitude score rarely tells you what to do on Monday morning. Crossing 3D Spatial Reasoning with Idea Fluency splits into four unmistakable ways of thinking.',
@@ -334,7 +334,7 @@ export const SEO_PAGES = [
     category: 'Comparison',
     byline: 'Loving the worksample method — without the $3,000+ family travel bill',
     shortLabel: 'In-Person Alternative',
-    title: "Online Alternative to Johnson O'Connor Aptitude Testing ($29 vs $950) | Worksample Lab",
+    title: "Online Alternative to Johnson O'Connor Aptitude Testing ($29 vs $950) | SpecMyMind",
     description: "I nearly booked a $950 in-person Johnson O'Connor appointment until my spouse and teen wanted to go too. An honest breakdown of when an in-person lab is worth it vs. an online battery.",
     h1: 'Why I Looked for an Online Alternative to $950 In-Person Aptitude Testing',
     subtitle: 'Timed worksamples are the sharpest idea in career testing. Here is when paying $950 in person still makes sense, and when a 15-minute browser battery is the smarter move.',
@@ -347,23 +347,23 @@ export const SEO_PAGES = [
       ['Physical Dexterity', 'Live pegboard & tweezer tests', 'Cognitive & auditory channels only'],
       ['Family Compare', 'Separate $950 bookings', 'Overlaid Family Radar, 2×2 Matrix & QR Sync']
     ],
-    tableHeaders: ['Dimension', 'In-Person Lab (e.g., JOCRF)', 'Worksample Lab'],
+    tableHeaders: ['Dimension', 'In-Person Lab (e.g., JOCRF)', 'SpecMyMind'],
     bodyHtml: `
       <p>I had my credit card out ready to book an in-person worksample session at the Johnson O'Connor Research Foundation. Then my spouse said, "Wait, I want to take it too — and our teenager should do it before college apps." Overnight, a \$950 appointment turned into \$3,000+, flights, and four days off work and school.</p>
       <p>Their underlying philosophy is genuinely brilliant: stop asking people how they <em>feel</em> about careers on opinion quizzes, and instead time them on short, objective cognitive tasks. What felt outdated was needing a plane ticket and a grand per person just to experience it.</p>
 
       <h2 id="how-worksample-lab-works">What You Get Online in 15 Minutes</h2>
-      <p>Worksample Lab was built from scratch as an original digital battery covering 10 core cognitive channels (3D Paper Folding, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Memory, Visual Design Recall &amp; Observation, Planning Horizon, and Work Style + Vocabulary) plus an optional Web Audio pitch &amp; tonal puzzle.</p>
+      <p>SpecMyMind was built from scratch as an original digital battery covering 10 core cognitive channels (3D Paper Folding, Diagnostic Synthesis, Logical Structuring, Idea Fluency, Perceptual Speed, Quantitative Patterns, Associative Memory, Visual Design Recall &amp; Observation, Planning Horizon, and Work Style + Vocabulary) plus an optional Web Audio pitch &amp; tonal puzzle.</p>
       <p>You can test-drive <strong>2 puzzles free with zero signup</strong>, finish the full suite in ~15 minutes on your phone or laptop, and filter <strong>68 whole-spectrum careers</strong> by U.S. pay, growth, work style, and Entry Path. And for \$49 total, up to 6 family members can sync results live onto one shared Radar Chart.</p>
 
       <div class="callout">
-        <strong>When paying \$950 in person IS still worth it:</strong> If you are weighing careers where fine physical hand-eye dexterity is make-or-break (micro-surgery, dentistry, watchmaking, fine lab benchwork) — or you specifically want a century-old clinical norm book and a live 2-hour counselor session — an in-person center is still extraordinary. If you want fast, affordable cognitive clarity for yourself or your family today, Worksample Lab gets you the core breakthrough at 1/30th the cost.
+        <strong>When paying \$950 in person IS still worth it:</strong> If you are weighing careers where fine physical hand-eye dexterity is make-or-break (micro-surgery, dentistry, watchmaking, fine lab benchwork) — or you specifically want a century-old clinical norm book and a live 2-hour counselor session — an in-person center is still extraordinary. If you want fast, affordable cognitive clarity for yourself or your family today, SpecMyMind gets you the core breakthrough at 1/30th the cost.
       </div>
 
-      <p><em>Independence Notice: Worksample Lab is an independent, original assessment inspired by published psychometric worksample research. It is not affiliated with, endorsed by, or derived from proprietary test materials, trademarks, or scoring norms of the Johnson O'Connor Research Foundation.</em></p>
+      <p><em>Independence Notice: SpecMyMind is an independent, original assessment inspired by published psychometric worksample research. It is not affiliated with, endorsed by, or derived from proprietary test materials, trademarks, or scoring norms of the Johnson O'Connor Research Foundation.</em></p>
     `,
     faqs: [
-      ['Is Worksample Lab affiliated with the Johnson O’Connor Research Foundation?', 'No. Worksample Lab is completely independent with 100% original puzzles, scoring models, and career profiles.'],
+      ['Is SpecMyMind affiliated with the Johnson O’Connor Research Foundation?', 'No. SpecMyMind is completely independent with 100% original puzzles, scoring models, and career profiles.'],
       ['Can I try it before paying anything?', 'Yes. Your first 2 timed puzzles (3D Paper Folding & Idea Sprint) plus your 2×2 Archetype are completely free with no account or credit card required.'],
       ['Is there any monthly subscription?', 'Never. Every paid pass ($29 Solo, $49 Family up to 6) is a one-time lifetime unlock.']
     ]
@@ -377,7 +377,7 @@ export const SEO_PAGES = [
     category: 'Family & Teens',
     byline: 'A Saturday afternoon at the kitchen table with four phones',
     shortLabel: 'Family Guide',
-    title: 'Family Aptitude Test — What Happened When My Whole Family Took It Together | Worksample Lab',
+    title: 'Family Aptitude Test — What Happened When My Whole Family Took It Together | SpecMyMind',
     description: 'We sat around the kitchen table, scanned one QR code on our phones, and spent 15 minutes on timed cognitive puzzles together. How comparing parents and teens turned college-major stress into laughter and clarity.',
     h1: 'What Happened When My Whole Family Took a Cognitive Aptitude Test Together',
     subtitle: 'Why two siblings raised in the exact same house think in completely opposite ways — and how one shared Radar Chart takes the pressure off choosing a path.',
@@ -412,8 +412,8 @@ export const SEO_PAGES = [
     category: 'Comparison',
     byline: 'A quick adult & parent take',
     shortLabel: 'YouScience Alternative',
-    title: 'YouScience Alternative — Try Free Before Paying + Family Mode | Worksample Lab',
-    description: 'Compare Worksample Lab vs. YouScience: try 2 timed puzzles free before paying, finish in 15 minutes on phone or laptop, and compare up to 6 family members for one $49 price.',
+    title: 'YouScience Alternative — Try Free Before Paying + Family Mode | SpecMyMind',
+    description: 'Compare SpecMyMind vs. YouScience: try 2 timed puzzles free before paying, finish in 15 minutes on phone or laptop, and compare up to 6 family members for one $49 price.',
     h1: 'A Faster, Try-Before-You-Pay Alternative to YouScience',
     subtitle: 'If your teen’s high school gives them YouScience for free, take it. If you’re an adult or parent paying out of pocket, here is what felt clunky — and what we built instead.',
     ctaHref: '/?from=youscience-alt',
@@ -425,16 +425,16 @@ export const SEO_PAGES = [
       ['Family Compare', 'Disconnected accounts ($49 each)', 'Up to 6 overlaid on one Radar ($49 total)'],
       ['Career Explorer', 'School-focused career cards', '68 roles filterable by Pay, Growth & Entry Path']
     ],
-    tableHeaders: ['Feature', 'YouScience', 'Worksample Lab'],
+    tableHeaders: ['Feature', 'YouScience', 'SpecMyMind'],
     bodyHtml: `
       <p>YouScience did something genuinely great by putting timed brain games inside thousands of American high schools. Where it felt frustrating to me as an adult buying personally was hitting three walls right away: paying \$49 per person before trying even one puzzle, blocking out 90 uninterrupted minutes on a desktop computer, and realizing three of us in the house would pay \$147 for three disconnected accounts that couldn't compare charts.</p>
 
-      <h2 id="what-makes-worksample-lab-different">What Feels Different Here</h2>
-      <p>On Worksample Lab, you can inspect a live Sample Report on the homepage and jump straight into <strong>3 real timed puzzles free</strong> with no email wall. Each puzzle takes 90 seconds to 2 minutes on your phone or laptop, saving automatically so you can pause anytime.</p>
+      <h2 id="what-makes-specmymind-different">What Feels Different Here</h2>
+      <p>On SpecMyMind, you can inspect a live Sample Report on the homepage and jump straight into <strong>2 real timed puzzles free</strong> with no email wall. Each puzzle takes 90 seconds to 2 minutes on your phone or laptop, saving automatically so you can pause anytime.</p>
       <p>If you unlock the full 11-puzzle suite, Solo is <strong>\$29 lifetime</strong> and the <strong>\$49 Family Pack covers up to 6 people</strong> with live QR phone sync and overlaid family radar charts. And for working adults in their 20s–40s, our 68-role explorer lets you sort by <em>Best Fit × Pay Sweet Spot</em> and filter by Degree, Portfolio, or Hands-On Trade paths — plus export a printable PDF or copyable summary anytime.</p>
     `,
     faqs: [
-      ['Do I need an account to try Worksample Lab?', 'No. Click Start Puzzle 1 and play right in your browser.'],
+      ['Do I need an account to try SpecMyMind?', 'No. Click Start Puzzle 1 and play right in your browser.'],
       ['What ages is it built for?', 'Ages 14+ — high schoolers, college students, and adults navigating career moves.']
     ]
   },
@@ -447,7 +447,7 @@ export const SEO_PAGES = [
     category: 'Comparison',
     byline: 'Skipping the $500 consultant quote',
     shortLabel: 'Highlands Alternative',
-    title: 'Highlands Ability Battery Alternative ($29 vs $500) | Worksample Lab',
+    title: 'Highlands Ability Battery Alternative ($29 vs $500) | SpecMyMind',
     description: 'Got quoted $550 through a certified consultant just to take the Highlands Ability Battery online? Here is how self-serve worksamples compare for solo buyers and independent coaches.',
     h1: 'Online Aptitude Worksamples Without the $500 Consultant Gate',
     subtitle: 'The Highlands Ability Battery is a solid 3-hour worksample test — if you want a $500+ coaching bundle. Most people just want their cognitive data tonight.',
@@ -458,13 +458,13 @@ export const SEO_PAGES = [
     bodyHtml: `
       <p>The first time I looked up the Highlands Ability Battery (HAB), I thought, <em>"Awesome, an online worksample battery I can take tonight."</em> Twenty minutes later I was filling out an intake form for a certified consultant who quoted \$550 and had an opening three weeks out.</p>
       <p>There's nothing wrong with HAB's worksamples. If you're an executive who genuinely wants a human career psychologist walking you through a 30-page binder over live sessions, paying \$500+ for that relationship can be well worth it.</p>
-      <p>If you're a 28-year-old weighing two job offers, a 37-year-old rethinking your career, or a parent helping a teen, you shouldn't need a gatekeeper just to see how your brain works. Worksample Lab is <strong>100% self-serve</strong>: play 2 timed puzzles free right now, finish all 10 core puzzles in 15 minutes instead of 3 hours, and unlock the complete 68-role explorer and interactive AI Career Counselor for <strong>\$29 Solo</strong> or <strong>\$49 Family (up to 6)</strong>.</p>
+      <p>If you're a 28-year-old weighing two job offers, a 37-year-old rethinking your career, or a parent helping a teen, you shouldn't need a gatekeeper just to see how your brain works. SpecMyMind is <strong>100% self-serve</strong>: play 2 timed puzzles free right now, finish all 10 core puzzles in 15 minutes instead of 3 hours, and unlock the complete 68-role explorer and printable PDF dossier for <strong>\$29 Solo</strong> or <strong>\$49 Family (up to 6)</strong>.</p>
 
       <h2 id="for-coaches">Note for Independent Career Coaches</h2>
       <p>If you coach clients and want real performance-based aptitude data without spending thousands on annual certification renewals, our one-time <strong>\$149 Coach Pack</strong> gives you 15 lifetime client seats, QR sync sessions, and clean printable PDF reports — zero subscriptions.</p>
     `,
     faqs: [
-      ['Can I buy Worksample Lab without hiring a consultant?', 'Yes. It is completely self-serve — start 2 puzzles free immediately, then unlock anytime for $29 Solo or $49 Family.'],
+      ['Can I buy SpecMyMind without hiring a consultant?', 'Yes. It is completely self-serve — start 2 puzzles free immediately, then unlock anytime for $29 Solo or $49 Family.'],
       ['Can independent career coaches use it with paying clients?', 'Yes. The one-time $149 Coach Pack includes 15 client seats and printable PDF summaries with zero annual certification fees.']
     ]
   },
@@ -476,7 +476,7 @@ export const SEO_PAGES = [
     slug: 'free-paper-folding-test',
     category: 'Free 2-Min Puzzle',
     shortLabel: 'Paper Folding (2m)',
-    title: 'Free 3D Paper Folding Spatial Reasoning Test Online (2 Min) | Worksample Lab',
+    title: 'Free 3D Paper Folding Spatial Reasoning Test Online (2 Min) | SpecMyMind',
     description: 'Take a free timed 3D paper-folding spatial visualization puzzle right in your browser. Zero signup. Instant score + Spatial vs. Abstract career interpretation.',
     h1: 'Free 3D Paper Folding Test (2 Minutes)',
     subtitle: '8 folded-sheet hole-punch puzzles. Zero signup. Find out whether your mind defaults to 3D Spatial Visualization or Abstract Thinking.',
@@ -503,7 +503,7 @@ export const SEO_PAGES = [
     slug: 'free-idea-fluency-test',
     category: 'Free 90s Puzzle',
     shortLabel: 'Idea Sprint (90s)',
-    title: 'Free Divergent Idea Fluency Test Online (90-Second Sprint) | Worksample Lab',
+    title: 'Free Divergent Idea Fluency Test Online (90-Second Sprint) | SpecMyMind',
     description: 'Measure your natural rate of divergent idea generation in a 90-second timed sprint. High Idea Flow vs. Convergent Precision Focus — free, instant, zero signup.',
     h1: 'Free 90-Second Idea Fluency Sprint',
     subtitle: 'Does your brain spray fresh angles nonstop, or lock cleanly onto one precise target? Find out in 90 seconds.',
@@ -529,8 +529,8 @@ export const SEO_PAGES = [
     slug: 'free-number-series-test',
     category: 'Worksample Guide',
     shortLabel: 'Number Series Guide',
-    title: 'Quantitative Number Series Aptitude Test: What It Measures | Worksample Lab',
-    description: 'How progressive integer sequences measure quantitative pattern intuition rather than memorized school formulas — included in the full 11-puzzle Worksample Lab battery.',
+    title: 'Quantitative Number Series Aptitude Test: What It Measures | SpecMyMind',
+    description: 'How progressive integer sequences measure quantitative pattern intuition rather than memorized school formulas — included in the full 11-puzzle SpecMyMind battery.',
     h1: 'Quantitative Number Series: Pattern Intuition vs. School Math',
     subtitle: '10 progressive integer sequences inside the full 11-puzzle battery — measuring quantitative pattern intuition, not high school math drills.',
     ctaHref: '/?from=ns-guide',
@@ -540,7 +540,7 @@ export const SEO_PAGES = [
     bodyHtml: `
       <p>Lots of smart adults got a rough grade in high school calculus and spent ten years calling themselves "bad at math" — then score an 84 on Number Series. School math grades heavily on memorized notation and long arithmetic. Progressive number sequences strip all of that out to test pure <strong>quantitative pattern spotting</strong>.</p>
       <p>High scorers tend to enjoy roles where numbers model real-world systems: data science, actuarial risk, quant finance, trading, economics, supply chain, and engineering. Lower scorers get an equally freeing takeaway: stop forcing yourself into spreadsheet-heavy careers just because they sound lucrative, and lean into qualitative diagnosis, narrative, design, leadership, or physical craft instead.</p>
-      <p>Number Series is one of the 11 timed puzzles in the full Worksample Lab battery. Skip the calculator when you play it so the reading stays clean — every sequence uses simple whole numbers. Start with our 2 free starter puzzles (<a href="/free-paper-folding-test">3D Paper Folding</a> and <a href="/free-idea-fluency-test">Idea Fluency</a>) to see your live 2×2 Archetype first.</p>
+      <p>Number Series is one of the 11 timed puzzles in the full SpecMyMind battery. Skip the calculator when you play it so the reading stays clean — every sequence uses simple whole numbers. Start with our 2 free starter puzzles (<a href="/free-paper-folding-test">3D Paper Folding</a> and <a href="/free-idea-fluency-test">Idea Fluency</a>) to see your live 2×2 Archetype first.</p>
     `,
     faqs: [
       ['Can I use a calculator?', 'Best to skip it — every sequence uses clean integers designed for spotting patterns mentally, not tedious arithmetic.'],
@@ -556,7 +556,7 @@ export const SEO_PAGES = [
     category: 'High School (Ages 16–18)',
     byline: 'For high school juniors, seniors, and parents weighing college, trades, or gap years',
     shortLabel: 'High School (16–18)',
-    title: 'Career Aptitude Test for High School Students: College, Trade School, or Portfolio? | Worksample Lab',
+    title: 'Career Aptitude Test for High School Students: College, Trade School, or Portfolio? | SpecMyMind',
     description: 'Junior or senior in high school and terrified of picking the wrong $80K path? Why grades hide natural talent, and how 15-minute timed worksamples clarify college vs. trade school vs. skill paths.',
     h1: 'High School Juniors & Seniors: Stop Picking Your Future Based on School Grades',
     subtitle: 'Grades mostly reward sitting still, memorizing notes, and turning in homework on time. They say almost nothing about how your brain solves real problems after graduation.',
@@ -586,8 +586,8 @@ export const SEO_PAGES = [
       </div>
     `,
     faqs: [
-      ['Is 16 or 17 too young for a real career aptitude test?', 'No — core cognitive aptitudes largely stabilize around ages 14–16. Worksample Lab is built for ages 14+, making junior and senior year of high school the ideal window before committing to college tuition or trade training.'],
-      ['How is this different from the career quiz my high school gave me?', 'Most school quizzes ask whether you "like helping people" or "like working outdoors." Worksample Lab uses short timed cognitive puzzles that measure how your brain actually performs on spatial, diagnostic, numerical, and creative tasks.'],
+      ['Is 16 or 17 too young for a real career aptitude test?', 'No — core cognitive aptitudes largely stabilize around ages 14–16. SpecMyMind is built for ages 14+, making junior and senior year of high school the ideal window before committing to college tuition or trade training.'],
+      ['How is this different from the career quiz my high school gave me?', 'Most school quizzes ask whether you "like helping people" or "like working outdoors." SpecMyMind uses short timed cognitive puzzles that measure how your brain actually performs on spatial, diagnostic, numerical, and creative tasks.'],
       ['Can my teen try it before we pay anything?', 'Yes. The first 2 timed puzzles (3D Paper Folding & Idea Sprint) and your live 2×2 Cognitive Archetype are completely free with no account required.']
     ]
   },
@@ -600,7 +600,7 @@ export const SEO_PAGES = [
     category: 'In College (Ages 18–22)',
     byline: 'For undecided freshmen, nervous sophomores, and anyone regretting their current major',
     shortLabel: 'Choosing a Major',
-    title: 'What Major Should I Choose? (Or What If I Already Picked the Wrong One?) | Worksample Lab',
+    title: 'What Major Should I Choose? (Or What If I Already Picked the Wrong One?) | SpecMyMind',
     description: 'Staring at a 70-major course catalog or realizing sophomore year that you hate your major? Stop picking majors by class topic and match them to your daily cognitive wiring.',
     h1: 'What Major Should I Choose? Stop Picking by Class Topic',
     subtitle: 'Loving a psychology lecture or hating one weed-out calculus class tells you way less about your future career than you think.',
@@ -638,7 +638,7 @@ export const SEO_PAGES = [
     category: 'After College (Ages 22–25)',
     byline: 'For recent grads staring at job boards with a diploma and zero direction',
     shortLabel: 'After College (22–25)',
-    title: 'Graduated College and Don’t Know What to Do? A Realistic First-Move Playbook | Worksample Lab',
+    title: 'Graduated College and Don’t Know What to Do? A Realistic First-Move Playbook | SpecMyMind',
     description: 'Holding a college diploma, sending 150 applications into the void, and still have no idea what career you actually want? A grounded post-grad plan for landing a real first direction.',
     h1: 'Graduated College and Don’t Know What to Do? Stop Spraying 200 Resumes at Random Jobs',
     subtitle: 'For sixteen years, somebody handed you a syllabus every September. Suddenly the syllabus vanishes — and the entry-level job market feels like a brick wall.',
@@ -667,7 +667,7 @@ export const SEO_PAGES = [
       <h2 id="three-step-first-direction">A 90-Day Post-Grad Reset That Actually Works</h2>
 
       <h3>1. Get Objective Data on Your Brain First (15 Minutes)</h3>
-      <p>You probably don't have enough work experience yet to know what drains you at work. Timed cognitive worksamples shortcut that guesswork. Play through the core puzzles on <a href="/?from=after-college-step1">Worksample Lab</a> (the first 2 are free, no signup) and look at your top two peaks plus your Work Style (Team Generalist vs. Independent Specialist) and Planning Horizon (Tactical vs. Long-Range).</p>
+      <p>You probably don't have enough work experience yet to know what drains you at work. Timed cognitive worksamples shortcut that guesswork. Play through the core puzzles on <a href="/?from=after-college-step1">SpecMyMind</a> (the first 2 are free, no signup) and look at your top two peaks plus your Work Style (Team Generalist vs. Independent Specialist) and Planning Horizon (Tactical vs. Long-Range).</p>
 
       <h3>2. Filter for Realistic Entry Doors</h3>
       <p>Open the <strong>68-role Career &amp; Salary Explorer</strong> at the end of your report. Filter by <strong>Entry Path → Skill / Portfolio</strong> (for roles you can break into with a small project portfolio) or <strong>Hands-On / Trade</strong> (if you realized senior year you never want to sit in a cubicle). Shortlist just <strong>two realistic roles</strong> — not ten.</p>
@@ -693,7 +693,7 @@ export const SEO_PAGES = [
     category: 'Career Switchers (Ages 30–45)',
     byline: 'A grounded playbook for pivoting mid-career without starting over at entry-level pay',
     shortLabel: 'Career Change (30–45)',
-    title: 'Career Change at 30, 35, or 40 Without Going Back for Another Degree | Worksample Lab',
+    title: 'Career Change at 30, 35, or 40 Without Going Back for Another Degree | SpecMyMind',
     description: 'Ready for a career change at 30, 35, or 40 — with real bills, zero interest in another $60K degree, and no clue what to pivot into? How to bridge your cognitive strengths into higher-fit work.',
     h1: 'How to Make a Career Change at 30, 35, or 40 Without Going Back for Another Degree',
     subtitle: 'When you have a mortgage, rent, or kids, "just follow your bliss and start over at $40K" is terrible advice. Here is how experienced adults actually pivot cleanly.',
@@ -720,7 +720,7 @@ export const SEO_PAGES = [
 
       <h2 id="audit-your-wiring">Step 1: Separate Your Learned Resume From Your Natural Wiring</h2>
       <p>By age 35, your resume reflects whatever job happened to pay you for the last decade — not necessarily what your brain enjoys. A former software engineer might discover high <em>Tactical Horizon + Spatial Reasoning</em> and realize they're happier as a field robotics or biomedical systems engineer than staring at sprint tickets. A former nurse or teacher with high <em>Diagnostic Synthesis + Abstract Organization</em> might thrive in healthcare operations, compliance, or instructional design.</p>
-      <p>Start with a 15-minute timed aptitude baseline on <a href="/?from=career-change-step1">Worksample Lab</a> (2 puzzles free, zero signup). Unlike personality quizzes that mirror your burnout, timed worksamples reveal raw spatial, diagnostic, numerical, visual, and fluency peaks — including your <strong>opposite-pole strengths</strong> (Convergent Focus, Abstract Thinking, Tactical Clarity).</p>
+      <p>Start with a 15-minute timed aptitude baseline on <a href="/?from=career-change-step1">SpecMyMind</a> (2 puzzles free, zero signup). Unlike personality quizzes that mirror your burnout, timed worksamples reveal raw spatial, diagnostic, numerical, visual, and fluency peaks — including your <strong>opposite-pole strengths</strong> (Convergent Focus, Abstract Thinking, Tactical Clarity).</p>
 
       <h2 id="filter-for-real-life">Step 2: Filter for Pay Floor &amp; Non-Degree Bridges</h2>
       <p>Inside your report's <strong>68-role Career &amp; Salary Explorer</strong>, set two hard guardrails before you fall in love with any idea:</p>
@@ -755,7 +755,7 @@ export const SEO_PAGES = [
     category: '2026 Job Market',
     byline: 'A calm, aptitude-first look at work automation actually struggles to replace',
     shortLabel: 'AI-Proof Careers (2026)',
-    title: 'AI-Proof Careers in 2026: Match Automation-Resistant Work to Your Actual Brain | Worksample Lab',
+    title: 'AI-Proof Careers in 2026: Match Automation-Resistant Work to Your Actual Brain | SpecMyMind',
     description: 'Worried AI is eating entry-level desk jobs? Do not randomly force yourself into nursing or plumbing — match AI-resistant physical, clinical, strategic, and judgment-heavy roles to your cognitive wiring.',
     h1: 'AI-Proof Careers in 2026: Don’t Just Pick Any Safe Job — Pick One Your Brain Won’t Hate',
     subtitle: 'Yes, routine screen-only repetition is getting squeezed fast. No, the answer is not blindly forcing every anxious office worker into plumbing or nursing.',
@@ -784,7 +784,7 @@ export const SEO_PAGES = [
     `,
     faqs: [
       ['Are all tech and office careers doomed because of AI?', 'No. Routine, junior execution tasks are shrinking, while roles requiring cross-system architecture, client accountability, physical-digital integration, and ambiguous problem framing remain in strong demand.'],
-      ['How do I find AI-resistant jobs that do not require another 4-year degree?', 'In your Worksample Lab report, filter the 68-role explorer by Entry Path (Hands-On / Trade or Skill / Portfolio) alongside Trades, Craft & Live Ops or Health & Science.']
+      ['How do I find AI-resistant jobs that do not require another 4-year degree?', 'In your SpecMyMind report, filter the 68-role explorer by Entry Path (Hands-On / Trade or Skill / Portfolio) alongside Trades, Craft & Live Ops or Health & Science.']
     ]
   }
 ];
@@ -811,7 +811,7 @@ const BRAND_SVG = `<svg viewBox="0 0 32 32" class="w-8 h-8 shrink-0">
   <rect x="16" y="21.5" width="9" height="4" rx="2" fill="#FAF6EF" fill-opacity="0.85"/>
 </svg>`;
 
-// Syncs light/dark mode seamlessly with the main Worksample Lab app (localStorage key: worksample_lab_theme)
+// Syncs light/dark mode seamlessly with the main SpecMyMind app (localStorage key: worksample_lab_theme)
 const THEME_HEAD_SCRIPTS = `
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -931,7 +931,7 @@ function renderFooterLinks() {
           <a href="/about#methodology" class="hover:underline">Methodology</a>
           <a href="/about#privacy" class="hover:underline">Privacy &amp; Terms</a>
         </div>
-        <span>&copy; 2026 Worksample Lab &middot; Personal &amp; family career discovery</span>
+        <span>&copy; 2026 SpecMyMind &middot; Personal &amp; family career discovery</span>
       </div>
     </footer>
   `;
@@ -941,7 +941,7 @@ export function renderSeoPageHtml(page, baseUrl) {
   const canonical = `${baseUrl}/${page.slug}`;
   const { words, mins } = estimateReadMinutes(page);
   const toc = extractToc(page.bodyHtml);
-  const headers = page.tableHeaders || ['Dimension', 'Traditional Option', 'Worksample Lab'];
+  const headers = page.tableHeaders || ['Dimension', 'Traditional Option', 'SpecMyMind'];
 
   const graph = [
     {
@@ -951,14 +951,14 @@ export function renderSeoPageHtml(page, baseUrl) {
       datePublished: '2026-06-01',
       dateModified: LAST_MODIFIED,
       wordCount: words,
-      author: { '@type': 'Organization', name: 'Worksample Lab Editorial' },
-      publisher: { '@type': 'Organization', name: 'Worksample Lab', url: `${baseUrl}/` },
+      author: { '@type': 'Organization', name: 'SpecMyMind Editorial' },
+      publisher: { '@type': 'Organization', name: 'SpecMyMind', url: `${baseUrl}/` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Worksample Lab', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 1, name: 'SpecMyMind', item: `${baseUrl}/` },
         { '@type': 'ListItem', position: 2, name: 'Guides', item: `${baseUrl}/guides` },
         { '@type': 'ListItem', position: 3, name: page.shortLabel || page.h1, item: canonical }
       ]
@@ -1057,7 +1057,7 @@ export function renderSeoPageHtml(page, baseUrl) {
   <title>${page.title}</title>
   <meta name="description" content="${page.description}" />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:site_name" content="Worksample Lab" />
+  <meta property="og:site_name" content="SpecMyMind" />
   <meta property="og:title" content="${page.title}" />
   <meta property="og:description" content="${page.description}" />
   <meta property="og:url" content="${canonical}" />
@@ -1079,7 +1079,7 @@ export function renderSeoPageHtml(page, baseUrl) {
     <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
       <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
         ${BRAND_SVG}
-        <span>Worksample Lab</span>
+        <span>SpecMyMind</span>
       </a>
       <div class="flex items-center gap-2">
         <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
@@ -1168,7 +1168,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
   const hubSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Career Direction Guides by Life Stage, Comparisons & Free Puzzles | Worksample Lab',
+    name: 'Career Direction Guides by Life Stage, Comparisons & Free Puzzles | SpecMyMind',
     url: canonical,
     description: 'Honest career direction guides for high school juniors & seniors, college students, new grads, young professionals, and career switchers (30–45), plus 2 free cognitive starter puzzles.',
     hasPart: pages.map(p => ({
@@ -1202,10 +1202,10 @@ export function renderGuidesHubHtml(pages, baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Direction Guides by Life Stage &amp; Free Puzzles | Worksample Lab</title>
+  <title>Career Direction Guides by Life Stage &amp; Free Puzzles | SpecMyMind</title>
   <meta name="description" content="Practical career direction guides for high schoolers, college students, new grads, young pros, and career switchers (30–45) — plus 2 free cognitive starter puzzles and honest test comparisons." />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | Worksample Lab" />
+  <meta property="og:title" content="Career Direction Guides by Life Stage &amp; Free Cognitive Puzzles | SpecMyMind" />
   <meta property="og:description" content="Pick your stage — High School, College, After College, Young Pro, or Career Switcher — and find work that fits how your brain actually works." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1220,7 +1220,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
     <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
       <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
         ${BRAND_SVG}
-        <span>Worksample Lab</span>
+        <span>SpecMyMind</span>
       </a>
       <div class="flex items-center gap-2">
         <a href="/pricing" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Pricing</a>
@@ -1231,7 +1231,7 @@ export function renderGuidesHubHtml(pages, baseUrl) {
 
     <main class="space-y-12">
       <div class="space-y-3 max-w-2xl">
-        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Worksample Lab Editorial</div>
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">SpecMyMind Editorial</div>
         <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Pick Your Stage. Find Your Direction.</h1>
         <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Straight-talk guides for high schoolers, college students, new grads, young pros, and mid-career switchers — backed by timed cognitive worksamples instead of personality horoscopes.</p>
       </div>
@@ -1292,13 +1292,13 @@ export function renderAboutPageHtml(baseUrl) {
     '@graph': [
       {
         '@type': 'AboutPage',
-        name: 'About Worksample Lab — Independent Cognitive Aptitude Battery',
+        name: 'About SpecMyMind — Independent Cognitive Aptitude Battery',
         url: canonical,
-        description: 'Why we built Worksample Lab: making performance-based cognitive aptitude testing accessible, private, family-friendly, and free from $950 testing centers and fluffy personality quizzes.'
+        description: 'Why we built SpecMyMind: making performance-based cognitive aptitude testing accessible, private, family-friendly, and free from $950 testing centers and fluffy personality quizzes.'
       },
       {
         '@type': 'Organization',
-        name: 'Worksample Lab',
+        name: 'SpecMyMind',
         url: `${baseUrl}/`,
         description: 'Independent digital cognitive worksample platform helping adults (20s–40s), families, and teens discover natural strengths and career fit.'
       }
@@ -1310,10 +1310,10 @@ export function renderAboutPageHtml(baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — Why We Built Worksample Lab | Worksample Lab</title>
-  <meta name="description" content="Learn why we built Worksample Lab: an independent, privacy-first cognitive worksample battery bringing objective aptitude discovery to adults, teens, and families without $950 testing centers or subscriptions." />
+  <title>About Us — Why We Built SpecMyMind | SpecMyMind</title>
+  <meta name="description" content="Learn why we built SpecMyMind: an independent, privacy-first cognitive worksample battery bringing objective aptitude discovery to adults, teens, and families without $950 testing centers or subscriptions." />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="About Worksample Lab — Independent Cognitive Aptitude Platform" />
+  <meta property="og:title" content="About SpecMyMind — Independent Cognitive Aptitude Platform" />
   <meta property="og:description" content="Our story, our 4 design principles, psychometric methodology, local-first privacy architecture, and purchase policy." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1328,7 +1328,7 @@ export function renderAboutPageHtml(baseUrl) {
     <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
       <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
         ${BRAND_SVG}
-        <span>Worksample Lab</span>
+        <span>SpecMyMind</span>
       </a>
       <div class="flex items-center gap-2">
         <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
@@ -1341,7 +1341,7 @@ export function renderAboutPageHtml(baseUrl) {
 
     <main class="space-y-8">
       <div class="space-y-3">
-        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">About Worksample Lab</div>
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">About SpecMyMind</div>
         <h1 class="font-display text-3xl sm:text-[44px] font-semibold tracking-tight leading-[1.08]">Objective aptitude clarity shouldn’t cost $950 or take two days off work.</h1>
         <p class="text-base sm:text-lg text-[#625A52] dark:text-[#ACA397] leading-relaxed">We are an independent software studio building fast, honest, performance-based cognitive tools for adults navigating career decisions and families exploring how each mind works.</p>
       </div>
@@ -1350,7 +1350,7 @@ export function renderAboutPageHtml(baseUrl) {
         <div class="story-box">
           <div class="story-label">Why we built this</div>
           <p class="story-lead">"We wanted our whole family to experience timed cognitive worksamples — the kind that actually measure how your mind handles space, logic, patterns, and ideas — without spending $3,800 at an out-of-state testing office or taking another personality horoscope."</p>
-          <p>After trying personality quizzes that changed whenever work got stressful, and pricing out legacy in-person and consultant-gated batteries, we realized there was a wide-open gap: nobody had built a modern, respectful, try-before-you-pay worksample lab that takes 15 minutes on any device, celebrates both poles of every trait, and lets families compare their cognitive maps side by side.</p>
+          <p>After trying personality quizzes that changed whenever work got stressful, and pricing out legacy in-person and consultant-gated batteries, we realized there was a wide-open gap: nobody had built a modern, respectful, try-before-you-pay cognitive spec sheet that takes 15 minutes on any device, celebrates both poles of every trait, and lets families compare their cognitive maps side by side.</p>
         </div>
 
         <h2 id="principles">4 Principles Behind Every Puzzle We Design</h2>
@@ -1384,9 +1384,9 @@ export function renderAboutPageHtml(baseUrl) {
 
       <article class="prose-wl">
         <h2 id="methodology">Methodology, Beta Norms &amp; Independence</h2>
-        <p>Worksample Lab is built on over a century of open psychometric worksample research spanning mental paper folding, inductive diagnostic synthesis, structural ordering, divergent fluency, perceptual speed, quantitative series, associative memory, visual design recall, and planning horizon.</p>
-        <p><strong>Independent &amp; Original:</strong> Every puzzle item, visual interface, scoring formula, and career profile in Worksample Lab was authored from scratch. We are an independent platform and are not affiliated with, endorsed by, or derived from proprietary materials or scoring norms of any third-party foundation or testing organization.</p>
-        <p><strong>Scope &amp; Beta Norms:</strong> Scores represent a 0–99 <em>Relative Aptitude Index (Beta)</em> calibrated to task performance benchmarks rather than clinically normed population percentiles. Worksample Lab is designed strictly for personal career discovery, coaching conversations, education, and family exploration (ages 14+) — <strong>never</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates intended for career exploration only.</p>
+        <p>SpecMyMind is built on over a century of open psychometric worksample research spanning mental paper folding, inductive diagnostic synthesis, structural ordering, divergent fluency, perceptual speed, quantitative series, associative memory, visual design recall, and planning horizon.</p>
+        <p><strong>Independent &amp; Original:</strong> Every puzzle item, visual interface, scoring formula, and career profile in SpecMyMind was authored from scratch. We are an independent platform and are not affiliated with, endorsed by, or derived from proprietary materials or scoring norms of any third-party foundation or testing organization.</p>
+        <p><strong>Scope &amp; Beta Norms:</strong> Scores represent a 0–99 <em>Relative Aptitude Index (Beta)</em> calibrated to task performance benchmarks rather than clinically normed population percentiles. SpecMyMind is designed strictly for personal career discovery, coaching conversations, education, and family exploration (ages 14+) — <strong>never</strong> for pre-employment hiring, promotion screening, or clinical diagnosis. Typical U.S. pay ranges are approximate public-domain estimates intended for career exploration only.</p>
 
         <h2 id="privacy">Privacy, Data Security &amp; Purchase Terms</h2>
         <ul>
@@ -1421,9 +1421,9 @@ export function renderContactPageHtml(baseUrl) {
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact & Support | Worksample Lab',
+    name: 'Contact & Support | SpecMyMind',
     url: canonical,
-    description: 'Get help with pass recovery, Family Sync Rooms, billing questions, Coach Packs, or share feedback directly with the Worksample Lab team.'
+    description: 'Get help with pass recovery, Family Sync Rooms, billing questions, Coach Packs, or share feedback directly with the SpecMyMind team.'
   });
 
   return `<!DOCTYPE html>
@@ -1431,10 +1431,10 @@ export function renderContactPageHtml(baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact &amp; Support | Worksample Lab</title>
-  <meta name="description" content="Reach the Worksample Lab team for pass recovery, Family Pack help, Coach/Educator inquiries, billing questions, or product feedback." />
+  <title>Contact &amp; Support | SpecMyMind</title>
+  <meta name="description" content="Reach the SpecMyMind team for pass recovery, Family Pack help, Coach/Educator inquiries, billing questions, or product feedback." />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="Contact &amp; Support | Worksample Lab" />
+  <meta property="og:title" content="Contact &amp; Support | SpecMyMind" />
   <meta property="og:description" content="Direct support for testers, families, and career coaches. Typical reply within 1–2 business days." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1449,7 +1449,7 @@ export function renderContactPageHtml(baseUrl) {
     <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
       <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
         ${BRAND_SVG}
-        <span>Worksample Lab</span>
+        <span>SpecMyMind</span>
       </a>
       <div class="flex items-center gap-2">
         <a href="/about" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">About</a>
@@ -1463,8 +1463,8 @@ export function renderContactPageHtml(baseUrl) {
     <main class="space-y-8">
       <div class="space-y-3 max-w-2xl">
         <div class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#D4623B]">Contact &amp; Support</div>
-        <h1 class="font-display text-3xl sm:text-[42px] font-semibold tracking-tight leading-[1.1]">Talk to a real human behind Worksample Lab.</h1>
-        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Need help recovering a pass code, setting up a Family Sync Room, resolving a billing issue, or bringing Worksample Lab to coaching clients? Send us a note below — we typically reply within 1–2 business days.</p>
+        <h1 class="font-display text-3xl sm:text-[42px] font-semibold tracking-tight leading-[1.1]">Talk to a real human behind SpecMyMind.</h1>
+        <p class="text-base text-[#625A52] dark:text-[#ACA397] leading-relaxed">Need help recovering a pass code, setting up a Family Sync Room, resolving a billing issue, or bringing SpecMyMind to coaching clients? Send us a note below — we typically reply within 1–2 business days.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1520,7 +1520,7 @@ export function renderContactPageHtml(baseUrl) {
           <div class="rounded-2xl p-5 bg-[#E5EFEA] dark:bg-[#1B2E27] border border-[#1B4338]/20 dark:border-[#59B394]/25 space-y-1.5">
             <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#1B4338] dark:text-[#59B394]">Fastest Answers</div>
             <h2 class="font-display text-lg font-semibold">Lost a Lifetime Pass Code?</h2>
-            <p class="text-xs text-[#2C2723] dark:text-[#DED5C8] leading-relaxed">Select <strong>Pass Recovery or Billing Help</strong> and include the email you used at Stripe checkout. We can verify and resend your <code>WL-XXXX-XXXX</code> code promptly.</p>
+            <p class="text-xs text-[#2C2723] dark:text-[#DED5C8] leading-relaxed">Select <strong>Pass Recovery or Billing Help</strong> and include the email you used at Stripe checkout. We can verify and resend your <code>SMM-XXXX-XXXX</code> code promptly.</p>
           </div>
 
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
@@ -1534,8 +1534,8 @@ export function renderContactPageHtml(baseUrl) {
           </div>
 
           <div class="rounded-2xl p-5 bg-[#F3ECE0] dark:bg-[#1D1A17] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
-            <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">Response Window</div>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed"><strong>1–2 business days</strong> (Mon–Fri, U.S. Pacific Time). Billing &amp; pass recovery requests are prioritized first.</p>
+            <div class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4623B]">Direct Email &amp; Response Window</div>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Prefer email? Write directly to <a href="mailto:hello@specmymind.com" class="font-semibold text-[#1E1B18] dark:text-[#F6F1E8] underline">hello@specmymind.com</a>. Replies typically arrive within <strong>1–2 business days</strong> (Mon–Fri, U.S. Pacific Time), with billing &amp; pass recovery prioritized first.</p>
           </div>
         </div>
       </div>
@@ -1571,7 +1571,7 @@ export function renderContactPageHtml(baseUrl) {
           var data = await res.json().catch(function(){ return {}; });
           if (!res.ok) throw new Error(data.error || "Could not send message. Please try again.");
           statusEl.className = "rounded-2xl p-4 text-xs sm:text-sm bg-[#E5EFEA] dark:bg-[#1B2E27] text-[#1B4338] dark:text-[#8CD4B9] border border-[#1B4338]/25";
-          statusEl.innerHTML = "<strong>Message received!</strong> Reference <span class='font-mono font-bold'>" + (data.ref || "WL-MSG") + "</span>. We’ll follow up at <strong>" + payload.email.replace(/</g, "&lt;") + "</strong> within 1–2 business days.";
+          statusEl.innerHTML = "<strong>Message received!</strong> Reference <span class='font-mono font-bold'>" + (data.ref || "SMM-MSG") + "</span>. We’ll follow up at <strong>" + payload.email.replace(/</g, "&lt;") + "</strong> within 1–2 business days.";
           form.reset();
         } catch (err) {
           statusEl.className = "rounded-2xl p-4 text-xs sm:text-sm bg-[#FBECE6] dark:bg-[#D4623B]/20 text-[#9B2C2C] dark:text-[#FCA5A5] border border-[#D4623B]/30";
@@ -1594,9 +1594,9 @@ export function renderPricingPageHtml(baseUrl) {
     '@graph': [
       {
         '@type': 'Product',
-        name: 'Worksample Lab Cognitive Aptitude Battery',
+        name: 'SpecMyMind Cognitive Aptitude Battery',
         description: '11 timed cognitive worksample puzzles, 68-role whole-spectrum Career & U.S. Salary Explorer, multi-profile family comparison, and QR Family Sync. One-time payment, no subscriptions.',
-        brand: { '@type': 'Brand', name: 'Worksample Lab' },
+        brand: { '@type': 'Brand', name: 'SpecMyMind' },
         offers: [
           { '@type': 'Offer', name: 'Free Starter (2 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/` },
           { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
@@ -1609,12 +1609,12 @@ export function renderPricingPageHtml(baseUrl) {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Is Worksample Lab a subscription or a one-time payment?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Strictly a one-time payment. Pay once via Stripe (Apple Pay, Google Pay, Link, or Card) and receive a permanent pass code (WL-XXXX-XXXX) with zero recurring charges.' }
+            name: 'Is SpecMyMind a subscription or a one-time payment?',
+            acceptedAnswer: { '@type': 'Answer', text: 'Strictly a one-time payment. Pay once via Stripe (Apple Pay, Google Pay, Link, or Card) and receive a permanent pass code (SMM-XXXX-XXXX) with zero recurring charges.' }
           },
           {
             '@type': 'Question',
-            name: 'Can I try Worksample Lab before paying?',
+            name: 'Can I try SpecMyMind before paying?',
             acceptedAnswer: { '@type': 'Answer', text: 'Yes. Your first 2 timed cognitive puzzles (3D Paper Folding & Idea Fluency Sprint), your live 2x2 Archetype, and full interactive Sample Reports are completely free with no account required.' }
           },
           {
@@ -1637,10 +1637,10 @@ export function renderPricingPageHtml(baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing — One-Time Lifetime Passes ($29 Solo / $49 Family) | Worksample Lab</title>
+  <title>Pricing — One-Time Lifetime Passes ($29 Solo / $49 Family) | SpecMyMind</title>
   <meta name="description" content="Try 2 timed cognitive puzzles free with zero signup. Unlock all 11 worksamples and the 68-role Career & Salary Explorer once: $29 Solo, $49 Family (up to 6), or $149 Coach (15 seats). No subscriptions." />
   <link rel="canonical" href="${canonical}" />
-  <meta property="og:title" content="Worksample Lab Pricing — One-Time Lifetime Passes (No Subscriptions)" />
+  <meta property="og:title" content="SpecMyMind Pricing — One-Time Lifetime Passes (No Subscriptions)" />
   <meta property="og:description" content="Play 2 puzzles free first. Unlock all 11 cognitive puzzles + 68-role Career Explorer forever for $29 Solo or $49 Family." />
   <meta property="og:url" content="${canonical}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1655,7 +1655,7 @@ export function renderPricingPageHtml(baseUrl) {
     <header class="flex items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0] dark:border-[#35302A]">
       <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-lg">
         ${BRAND_SVG}
-        <span>Worksample Lab</span>
+        <span>SpecMyMind</span>
       </a>
       <div class="flex items-center gap-2">
         <a href="/guides" class="px-2.5 py-2 rounded-full text-xs font-semibold text-[#625A52] dark:text-[#ACA397] hover:text-[#1E1B18] dark:hover:text-white">Guides</a>
@@ -1822,11 +1822,11 @@ export function renderPricingPageHtml(baseUrl) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h3 class="text-sm font-semibold">How does unlocking work right after I pay?</h3>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Stripe immediately returns you to Worksample Lab with your permanent <code>WL-XXXX-XXXX</code> pass code unlocked and ready to copy or download. You also receive an automatic Stripe email receipt.</p>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Stripe immediately returns you to SpecMyMind with your permanent <code>SMM-XXXX-XXXX</code> pass code unlocked and ready to copy or download. You also receive an automatic Stripe email receipt.</p>
           </div>
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h3 class="text-sm font-semibold">Can I use my pass on multiple devices?</h3>
-            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Yes. Paste your <code>WL-XXXX-XXXX</code> pass code into any phone, tablet, or laptop in your household to unlock all 11 puzzles instantly.</p>
+            <p class="text-xs text-[#625A52] dark:text-[#ACA397] leading-relaxed">Yes. Paste your <code>SMM-XXXX-XXXX</code> pass code into any phone, tablet, or laptop in your household to unlock all 11 puzzles instantly.</p>
           </div>
           <div class="rounded-2xl p-5 bg-white dark:bg-[#221F1B] border border-[#E5DDD0] dark:border-[#35302A] space-y-1.5">
             <h3 class="text-sm font-semibold">What payment methods are accepted?</h3>

@@ -2,14 +2,11 @@ name = "worksample-lab"
 main = "src/index.js"
 compatibility_date = "2026-01-15"
 
-# Bind your custom domain once purchased in Cloudflare (keep at top level, before [vars]):
-# 1. Uncomment routes below and replace yourdomain.com with your actual domain
-# 2. Update PUBLIC_URL at the bottom of this file to "https://yourdomain.com"
-# 3. Run: npm run deploy
-# routes = [
-#   { pattern = "yourdomain.com", custom_domain = true },
-#   { pattern = "www.yourdomain.com", custom_domain = true }
-# ]
+# Custom domain routes attached directly to this Worker (keeps existing secrets & KV intact)
+routes = [
+  { pattern = "specmymind.com", custom_domain = true },
+  { pattern = "www.specmymind.com", custom_domain = true }
+]
 
 # Static site + SEO pages generated automatically by `node ../build.mjs`
 [assets]
@@ -72,6 +69,6 @@ binding = "STORE"
 id = "bc3f307c5890405890b372f5a41ff7ca"
 
 [vars]
-PUBLIC_URL = "https://worksample-lab.tprapps.workers.dev"
+PUBLIC_URL = "https://specmymind.com"
 PAYWALL_ENABLED = "true"
 GEMINI_MODEL = "gemini-2.5-flash"

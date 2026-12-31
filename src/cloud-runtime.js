@@ -1,4 +1,4 @@
-// Worksample Lab — Cloud Runtime Plugin (Passes, Stripe Checkout, QR Family Sync, AI Counselor & Anonymized Norms)
+// SpecMyMind — Cloud Runtime Plugin (Passes, Stripe Checkout, QR Family Sync, AI Counselor & Anonymized Norms)
 // Zero dependencies. Auto-detects Cloudflare Worker backend (/api/info); degrades gracefully offline.
 
 (() => {
@@ -324,7 +324,7 @@
             <form id="wl-redeem-form" class="subtle-surface rounded-xl p-3.5 space-y-2">
               <div class="text-xs font-semibold text-[var(--foreground)]">Already have a Pass Code or VIP Code?</div>
               <div class="flex gap-2">
-                <input id="wl-redeem-inp" type="text" required placeholder="WL-XXXX-XXXX or VIP code"
+                <input id="wl-redeem-inp" type="text" required placeholder="SMM-XXXX-XXXX or VIP code"
                   class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono" />
                 <button type="submit" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium">Apply</button>
               </div>
@@ -481,12 +481,13 @@
     if (dlPassBtn && passState.code) {
       dlPassBtn.addEventListener('click', () => {
         const lines = [
-          'Worksample Lab — Lifetime Pass Receipt',
-          '======================================',
+          'SpecMyMind — Lifetime Pass Receipt',
+          '==================================',
           `Pass Code: ${passState.code}`,
           `Plan Tier: ${(passState.tier || 'lifetime').toUpperCase()}`,
           `Included Profiles: ${passState.maxProfiles || 2}`,
           `Website: ${window.location.origin}/`,
+          'Support: hello@specmymind.com',
           `Saved On: ${new Date().toISOString().slice(0, 10)}`,
           '',
           'To unlock on any other device:',
@@ -497,7 +498,7 @@
         const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `worksample-lab-pass-${passState.code}.txt`;
+        a.download = `specmymind-pass-${passState.code}.txt`;
         document.body.appendChild(a);
         a.click();
         a.remove();

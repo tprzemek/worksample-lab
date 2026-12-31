@@ -14,7 +14,8 @@ execSync('node build.mjs', { cwd: __dirname, stdio: 'inherit' });
 
 const pubDir = path.join(__dirname, 'worker', 'public');
 const indexHtml = fs.readFileSync(path.join(pubDir, 'index.html'), 'utf8');
-assert.ok(indexHtml.includes('Worksample Lab'), 'index.html missing brand title');
+assert.ok(indexHtml.includes('SpecMyMind'), 'index.html missing brand title SpecMyMind');
+assert.ok(!/Worksample Lab|tprapps\.workers\.dev/i.test(indexHtml), 'index.html must not contain old Worksample Lab / tprapps.workers.dev references');
 assert.ok(indexHtml.includes('Software & Systems Architect'), 'index.html missing expanded career catalog');
 assert.ok(indexHtml.includes('$132K–$195K'), 'index.html missing salary range');
 assert.ok(indexHtml.includes('wl-cloud-slot'), 'index.html missing cloud runtime slot');
@@ -84,11 +85,11 @@ console.log('   ✓ All bundled inline scripts passed JS syntax check');
 
 // Verify QR SVG generator produces explicit width/height and non-empty vector path
 const qrMod = (await import('./src/qr.js')).default;
-const testQr = qrMod.toSVG('https://worksample-lab.tprapps.workers.dev/?family=WJHVMZ', { size: 184, quiet: 4 });
+const testQr = qrMod.toSVG('https://specmymind.com/?family=WJHVMZ', { size: 184, quiet: 4 });
 assert.ok(testQr.includes('width="184"') && testQr.includes('height="184"') && testQr.includes('<path d="M4,4'), 'QR.toSVG must include explicit width/height and vector modules');
 console.log('   ✓ QR SVG generator verified (explicit width/height + ISO quiet zone)');
 
-// Verify all 21 static SEO/GEO, pricing & trust pages exist and contain zero O*NET/USDOL/Reddit strings
+// Verify all 21 static SEO/GEO, pricing & trust pages exist and contain zero O*NET/USDOL/Reddit/old-brand strings
 const seoFiles = [
   'pricing.html',
   'about.html',
@@ -122,6 +123,9 @@ for (const f of seoFiles) {
   const fp = path.join(pubDir, f);
   assert.ok(fs.existsSync(fp), `Missing SEO page ${f}`);
   const content = fs.readFileSync(fp, 'utf8');
+  assert.ok(content.includes('SpecMyMind'), `${f} missing SpecMyMind brand`);
+  assert.ok(content.includes('https://specmymind.com'), `${f} missing canonical https://specmymind.com`);
+  assert.ok(!/Worksample Lab|tprapps\.workers\.dev/i.test(content), `${f} must not contain old Worksample Lab / tprapps.workers.dev references`);
   assert.ok(!/O\*NET|USDOL\/ETA/i.test(content), `${f} must not contain O*NET or USDOL/ETA`);
   assert.ok(!/\breddit\b/i.test(content), `${f} must not reference Reddit`);
   assert.ok(!/30-day|refund guarantee|satisfaction guarantee/i.test(content), `${f} must not promise refunds`);
@@ -179,7 +183,7 @@ console.log(`   ✓ All ${imgFiles.length} Archetype illustrations (4 character 
 console.log('2. Testing Cloudflare Worker API routes...');
 const kvMap = new Map();
 const env = {
-  PUBLIC_URL: 'https://worksamplelab.com',
+  PUBLIC_URL: 'https://specmymind.com',
   VIP_HOST_CODE: 'FamilyTest2026!',
   STRIPE_SECRET_KEY: 'sk_test_mock_key_123',
   STRIPE_WEBHOOK_SECRET: 'whsec_test_secret_12345',
@@ -200,7 +204,7 @@ const env = {
   }
 };
 
-async function req(p, opts = {}, origin = 'https://worksamplelab.com') {
+async function req(p, opts = {}, origin = 'https://specmymind.com') {
   return worker.fetch(new Request(`${origin}${p}`, opts), env);
 }
 
@@ -281,7 +285,7 @@ const claim = await (await req('/api/pass/claim?session_id=cs_test_999')).json()
 assert.equal(claim.ok, true);
 assert.equal(claim.pass.tier, 'family');
 assert.equal(claim.pass.email, 'dad@example.com');
-assert.ok(claim.pass.code.startsWith('WL-'));
+assert.ok(claim.pass.code.startsWith('SMM-'));
 
 const unauthPasses = await req('/api/passes/export?vip=wrong');
 assert.equal(unauthPasses.status, 401);
@@ -315,13 +319,18 @@ const exp = await (await req('/api/waitlist/export?vip=FamilyTest2026!')).json()
 assert.equal(exp.emails.length, 1);
 console.log('   ✓ Waitlist capture & VIP export OK');
 
+// Canonical www -> apex 301 redirect check
+const wwwRes = await req('/pricing?ref=test', {}, 'https://www.specmymind.com');
+assert.equal(wwwRes.status, 301);
+assert.equal(wwwRes.headers.get('location'), 'https://specmymind.com/pricing?ref=test');
+
 // SEO & AI Discovery endpoints
 const robots = await (await req('/robots.txt')).text();
-assert.ok(robots.includes('Content-signal: search=yes'));
+assert.ok(robots.includes('Content-signal: search=yes') && robots.includes('https://specmymind.com/sitemap.xml'));
 const sitemap = await (await req('/sitemap.xml')).text();
-assert.ok(sitemap.includes('/pricing') && sitemap.includes('/johnson-oconnor-alternative'));
+assert.ok(sitemap.includes('https://specmymind.com/pricing') && sitemap.includes('https://specmymind.com/johnson-oconnor-alternative'));
 const llms = await (await req('/llms.txt')).text();
-assert.ok(llms.includes('# Worksample Lab') && llms.includes('/pricing'));
+assert.ok(llms.includes('# SpecMyMind') && llms.includes('hello@specmymind.com') && llms.includes('/pricing'));
 const seoPage = await req('/johnson-oconnor-alternative');
 assert.equal(seoPage.status, 200);
 const seoHtml = await seoPage.text();
@@ -342,7 +351,7 @@ assert.ok(!/30-day|refund guarantee|highlands company|youscience|johnson o/i.tes
 const contactPage = await req('/contact');
 assert.equal(contactPage.status, 200);
 const contactHtml = await contactPage.text();
-assert.ok(contactHtml.includes('/api/contact'));
+assert.ok(contactHtml.includes('/api/contact') && contactHtml.includes('hello@specmymind.com'));
 assert.ok(!/30-day|satisfaction guarantee/i.test(contactHtml), '/contact must not promise 30-day refunds');
 
 // Contact form API + VIP export
@@ -353,7 +362,7 @@ const goodContact = await (await req('/api/contact', {
   body: JSON.stringify({ name: 'Alex', email: 'alex@example.com', topic: 'General Question', message: 'Really enjoyed the 3D spatial puzzle!' })
 })).json();
 assert.equal(goodContact.ok, true);
-assert.ok(goodContact.ref.startsWith('WL-'));
+assert.ok(goodContact.ref.startsWith('SMM-'));
 const unauthContacts = await req('/api/contact/export?vip=wrong');
 assert.equal(unauthContacts.status, 401);
 const exportedContacts = await (await req('/api/contact/export?vip=FamilyTest2026!')).json();
@@ -361,6 +370,6 @@ assert.equal(exportedContacts.messages.length, 1);
 assert.equal(exportedContacts.messages[0].email, 'alex@example.com');
 console.log('   ✓ Contact form API (/api/contact + VIP export) & /pricing, /about, /contact pages OK');
 
-console.log('   ✓ SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt, /guides, /pricing, static pages + theme sync) OK');
+console.log('   ✓ SEO & GEO endpoints (www 301, /robots.txt, /sitemap.xml, /llms.txt, /guides, /pricing, static pages + theme sync) OK');
 
 console.log('\nALL QA SMOKE TESTS PASSED!');
