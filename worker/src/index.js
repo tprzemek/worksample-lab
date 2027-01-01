@@ -1,6 +1,8 @@
 // SpecMyMind Production Backend — Cloudflare Workers + Static Assets + KV + Stripe + Gemini
 // Zero external npm runtime dependencies (100% Web Standards APIs).
 
+import { UNLOCKED_CAREERS, PAID_PUZZLE_BANKS } from './unlocked-bundle.js';
+
 const PASS_TIERS = {
   solo: {
     name: 'SpecMyMind — Solo Lifetime Pass',
@@ -8,6 +10,7 @@ const PASS_TIERS = {
     amountCents: 2900,
     aiCredits: 20,
     maxProfiles: 2,
+    maxDevices: 4,
     badge: 'SOLO LIFETIME',
     title: 'Solo Lifetime Pass',
     sub: 'One-time payment · No subscription',
@@ -26,6 +29,7 @@ const PASS_TIERS = {
     amountCents: 4900,
     aiCredits: 60,
     maxProfiles: 6,
+    maxDevices: 10,
     badge: 'MOST POPULAR · UP TO 6',
     title: 'Family / Partner Pack',
     sub: 'One-time payment · Up to 6 people',
@@ -44,6 +48,7 @@ const PASS_TIERS = {
     amountCents: 14900,
     aiCredits: 200,
     maxProfiles: 15,
+    maxDevices: 25,
     badge: 'COACHES & EDUCATORS',
     title: 'Coach / Counselor Pack',
     sub: 'One-time · 15 client seats · Receipt included',
@@ -59,6 +64,7 @@ const PASS_TIERS = {
 };
 
 const FREE_MODULES = ['sv', 'id'];
+const VALID_MODULE_IDS = new Set(['sv', 'ir', 'ar', 'id', 'gr', 'ns', 'sil', 'md', 'fo', 'wa', 'vocab', 'aud']);
 const SEO_SLUGS = [
   'pricing',
   'about',
@@ -94,10 +100,83 @@ const SEO_LASTMOD = {
 };
 
 const FUNNEL_EVENTS = new Set(['landing', 'puzzle1_done', 'puzzle2_done', 'checkout_click', 'paid']);
+const ALLOWED_FUNNEL_SLUGS = new Set(['home', 'direct', 'module-sv', 'module-id', ...SEO_SLUGS]);
+
+// Isolate-level zero-KV-write sliding window rate limiter (protects KV write budget from bot floods)
+const MEM_RL = new Map();
+function checkMemoryRateLimit(key, limit, windowMs) {
+  const now = Date.now();
+  if (MEM_RL.size > 4000) {
+    for (const [k, rec] of MEM_RL) {
+      if (now >= rec.resetAt) MEM_RL.delete(k);
+    }
+  }
+  const cur = MEM_RL.get(key);
+  if (!cur || now >= cur.resetAt) {
+    MEM_RL.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (cur.count >= limit) return false;
+  cur.count += 1;
+  return true;
+}
+
+function normalizeClientIp(request) {
+  const raw = String(request?.headers?.get('CF-Connecting-IP') || 'anon').trim();
+  if (!raw || raw === 'anon') return 'anon';
+  // Collapse IPv6 addresses to /56 prefix so single residential connections cannot bypass limits by rotating host bits
+  if (raw.includes(':')) {
+    const clean = raw.toLowerCase().split('%')[0];
+    const parts = clean.split(':');
+    const prefix = parts.slice(0, 4).join(':');
+    return `v6:${prefix}`;
+  }
+  return raw;
+}
+
+function isAllowedOrigin(request, env, url) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true; // Non-CORS / same-origin navigation / curl / server-side
+  try {
+    const o = new URL(origin);
+    if (o.origin === url.origin) return true;
+    if (env.PUBLIC_URL && o.origin === new URL(env.PUBLIC_URL).origin) return true;
+    if (o.hostname === 'localhost' || o.hostname === '127.0.0.1') return true;
+  } catch (_) {}
+  return false;
+}
+
+function extractVipCode(request, url) {
+  const hdr = request.headers.get('X-Vip-Code') || '';
+  if (hdr) return hdr.trim();
+  const auth = request.headers.get('Authorization') || '';
+  if (auth.startsWith('Bearer ')) return auth.slice(7).trim();
+  return (url.searchParams.get('vip') || '').trim();
+}
+
+async function sha256Short(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str || '')));
+  return [...new Uint8Array(buf)].slice(0, 10).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
 function sanitizeSlug(raw) {
   const s = String(raw || '').trim().toLowerCase().replace(/^\/+/, '').replace(/\/+$/, '').replace(/[^a-z0-9_-]/g, '-').slice(0, 80);
-  return s || 'direct';
+  if (!s) return 'direct';
+  return ALLOWED_FUNNEL_SLUGS.has(s) ? s : 'other';
+}
+
+function sanitizeFamilyScores(rawScores) {
+  const out = {};
+  if (!rawScores || typeof rawScores !== 'object' || Array.isArray(rawScores)) return out;
+  for (const [modId, val] of Object.entries(rawScores)) {
+    if (!VALID_MODULE_IDS.has(modId) || !val || typeof val !== 'object') continue;
+    const score = Number(val.score);
+    if (!Number.isFinite(score)) continue;
+    const entry = { score: Math.max(0, Math.min(100, Math.round(score))) };
+    if (Number.isFinite(Number(val.completedAt))) entry.completedAt = Number(val.completedAt);
+    out[modId] = entry;
+  }
+  return out;
 }
 
 async function recordFunnelEvent(env, rawSlug, event, revenueCents = 0) {
@@ -214,19 +293,29 @@ async function mintPaidPassForSession(env, session) {
   const tier = PASS_TIERS[tierKey];
   const code = makePassCode();
   const email = String(session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
+  const paymentIntent = typeof session.payment_intent === 'string'
+    ? session.payment_intent
+    : (session.payment_intent?.id || '');
   const record = {
     code,
     tier: tierKey,
     aiCreditsRemaining: tier.aiCredits,
     aiCreditsTotal: tier.aiCredits,
     maxProfiles: tier.maxProfiles,
+    maxDevices: tier.maxDevices,
+    devices: [],
+    revoked: false,
     email,
     amountTotal: typeof session.amount_total === 'number' ? session.amount_total : tier.amountCents,
     sessionId: session.id,
+    paymentIntent,
     createdAt: Date.now()
   };
   await env.STORE.put(`pass:${code}`, JSON.stringify(record));
   await env.STORE.put(`stripe_session:${session.id}`, code, { expirationTtl: 86400 * 60 });
+  if (paymentIntent) {
+    await env.STORE.put(`pi:${paymentIntent}`, code);
+  }
 
   // Index by customer email & recent sales audit log (non-blocking best-effort)
   try {
@@ -249,7 +338,24 @@ async function mintPaidPassForSession(env, session) {
   return record;
 }
 
-async function resolvePass(env, token) {
+async function revokePassCode(env, code, reason = 'refunded') {
+  if (!env.STORE || !code) return false;
+  const raw = await env.STORE.get(`pass:${code}`);
+  if (!raw) return false;
+  try {
+    const rec = JSON.parse(raw);
+    rec.revoked = true;
+    rec.revokedReason = reason;
+    rec.revokedAt = Date.now();
+    rec.aiCreditsRemaining = 0;
+    await env.STORE.put(`pass:${code}`, JSON.stringify(rec));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function resolvePass(env, token, request = null) {
   if (!token) return null;
   if (await isValidVipToken(env, token)) {
     return {
@@ -266,7 +372,34 @@ async function resolvePass(env, token) {
   const raw = await env.STORE.get(`pass:${normalized}`);
   if (!raw) return null;
   const rec = JSON.parse(raw);
-  return { active: true, ...rec };
+  if (rec.revoked) {
+    return { active: false, revoked: true, error: 'This pass code was refunded or deactivated.' };
+  }
+
+  // Enforce generous per-tier soft device activation cap (Solo=4, Family=10, Coach=25) to prevent public code sharing
+  const tierDef = PASS_TIERS[rec.tier] || PASS_TIERS.solo;
+  const maxDevices = Number(rec.maxDevices || tierDef.maxDevices || 4);
+  if (request) {
+    const rawDev = String(request.headers.get('X-Device-Id') || '').trim();
+    const fallbackSeed = `${normalizeClientIp(request)}|${String(request.headers.get('User-Agent') || '').slice(0, 120)}`;
+    const devHash = await sha256Short(rawDev ? `id:${rawDev}` : `fp:${fallbackSeed}`);
+    const devices = Array.isArray(rec.devices) ? rec.devices : [];
+    if (!devices.includes(devHash)) {
+      if (devices.length >= maxDevices) {
+        return {
+          active: false,
+          deviceLimitReached: true,
+          maxDevices,
+          error: `This ${rec.tier} pass has reached its ${maxDevices}-device activation limit. Contact hello@specmymind.com if you need a reset.`
+        };
+      }
+      rec.devices = [...devices, devHash];
+      await env.STORE.put(`pass:${normalized}`, JSON.stringify(rec));
+    }
+  }
+
+  const { devices: _hiddenDevices, ...publicRec } = rec;
+  return { active: true, ...publicRec, maxDevices };
 }
 
 function sanitizeRoomCode(raw) {
@@ -284,6 +417,7 @@ function resolveCheckoutOrigin(request, env, url) {
 
 async function handleApi(request, env, url) {
   const { pathname } = url;
+  const clientIp = normalizeClientIp(request);
 
   // 1. Runtime capability discovery
   if (pathname === '/api/info' && request.method === 'GET') {
@@ -301,12 +435,27 @@ async function handleApi(request, env, url) {
     });
   }
 
-  // 2. VIP Host Code login (for owner & family free unlimited access)
+  // 2. VIP Host Code login (with brute-force lockout: 5 failed tries per IP / 15 min)
   if (pathname === '/api/vip-login' && request.method === 'POST') {
     if (!env.VIP_HOST_CODE) return json({ error: 'VIP access is not configured' }, 404);
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    const failKey = `vip_fail:${clientIp}`;
+    if (!checkMemoryRateLimit(`vip_try:${clientIp}`, 12, 15 * 60 * 1000)) {
+      return json({ error: 'Too many VIP attempts. Please wait 15 minutes and try again.' }, 429);
+    }
+    let fails = 0;
+    if (env.STORE) {
+      fails = Number((await env.STORE.get(failKey)) || 0);
+      if (fails >= 5) {
+        return json({ error: 'Too many failed VIP attempts. Locked for 15 minutes.' }, 429);
+      }
+    }
     const body = await request.json().catch(() => ({}));
     const code = String(body.code || '').trim();
     if (!timingSafeEqual(code, env.VIP_HOST_CODE)) {
+      if (env.STORE) {
+        await env.STORE.put(failKey, String(fails + 1), { expirationTtl: 900 });
+      }
       return json({ error: 'Invalid VIP code' }, 403);
     }
     const token = await mintVipToken(env);
@@ -316,6 +465,10 @@ async function handleApi(request, env, url) {
   // 3. Create Stripe Checkout Session (One-Time Lifetime Pass — Cards, Apple Pay, Google Pay, Link)
   if (pathname === '/api/checkout' && request.method === 'POST') {
     if (!env.STRIPE_SECRET_KEY) return json({ error: 'Stripe Checkout is not configured yet' }, 503);
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`co:${clientIp}`, 10, 3600 * 1000)) {
+      return json({ error: 'Too many checkout requests. Please wait a bit before trying again.' }, 429);
+    }
     const body = await request.json().catch(() => ({}));
     const tierKey = PASS_TIERS[body.tier] ? body.tier : 'family';
     const tier = PASS_TIERS[tierKey];
@@ -360,7 +513,7 @@ async function handleApi(request, env, url) {
     return json({ ok: true, url: j.url, sessionId: j.id });
   }
 
-  // 4. Stripe Webhook -> Mint Permanent Lifetime Pass in KV
+  // 4. Stripe Webhook -> Mint Permanent Lifetime Pass & Auto-Revoke on Refund/Dispute
   if (pathname === '/api/stripe-webhook' && request.method === 'POST') {
     const rawBody = await request.text();
     const sig = request.headers.get('Stripe-Signature');
@@ -371,6 +524,13 @@ async function handleApi(request, env, url) {
       const sess = event.data?.object;
       if (sess && (sess.payment_status === 'paid' || sess.payment_status === 'no_payment_required' || !sess.payment_status)) {
         await mintPaidPassForSession(env, sess);
+      }
+    } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
+      const obj = event.data?.object || {};
+      const pi = typeof obj.payment_intent === 'string' ? obj.payment_intent : (obj.payment_intent?.id || '');
+      if (pi && env.STORE) {
+        const code = await env.STORE.get(`pi:${pi}`);
+        if (code) await revokePassCode(env, code, event.type);
       }
     }
     return json({ received: true });
@@ -402,16 +562,35 @@ async function handleApi(request, env, url) {
     return json({ error: 'Payment not confirmed yet. Please retry in a moment.' }, 404);
   }
 
-  // 6. Pass Status Check & Owner Sales Audit Export
+  // 6. Pass Status Check, Server-Gated Unlocked Bundle & Owner Sales Audit Export
   if (pathname === '/api/pass/status' && request.method === 'GET') {
     const token = request.headers.get('X-Pass-Token') || url.searchParams.get('token') || '';
-    const pass = await resolvePass(env, token);
+    const pass = await resolvePass(env, token, request);
     if (!pass) return json({ active: false });
     return json(pass);
   }
 
+  // 6b. P1 Server-Gated Unlocked Bundle (all 68 careers + 7 paid puzzle item banks)
+  // Delivered ONLY after server-side Lifetime Pass / VIP verification (never shipped in static index.html)
+  if (pathname === '/api/bundle/unlocked' && request.method === 'GET') {
+    const token = request.headers.get('X-Pass-Token') || '';
+    const pass = await resolvePass(env, token, request);
+    if (!pass || !pass.active) {
+      return json(
+        { ok: false, error: pass?.error || 'Active Lifetime Pass or VIP token required' },
+        pass?.revoked || pass?.deviceLimitReached ? 403 : 402
+      );
+    }
+    return json({
+      ok: true,
+      tier: pass.tier,
+      careers: UNLOCKED_CAREERS,
+      items: PAID_PUZZLE_BANKS
+    });
+  }
+
   if (pathname === '/api/passes/export' && request.method === 'GET') {
-    const vip = url.searchParams.get('vip') || '';
+    const vip = extractVipCode(request, url);
     if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
       return json({ error: 'Unauthorized' }, 401);
     }
@@ -419,12 +598,16 @@ async function handleApi(request, env, url) {
     return json({ ok: true, passes: raw ? JSON.parse(raw) : [] });
   }
 
-  // 7. Metered AI Aptitude Counselor (Gemini 2.5 Flash — <$0.02 per full user debrief!)
+  // 7. Metered AI Aptitude Counselor (Gemini 2.5 Flash — decrements BEFORE calling Gemini to close race)
   if (pathname === '/api/counselor' && request.method === 'POST') {
     if (!env.GEMINI_API_KEY) return json({ error: 'AI Counselor is not configured on this deployment' }, 503);
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`ai:${clientIp}`, 20, 3600 * 1000)) {
+      return json({ error: 'Rate limit reached. Please wait a bit before asking another question.' }, 429);
+    }
     const token = request.headers.get('X-Pass-Token') || '';
-    const pass = await resolvePass(env, token);
-    if (!pass) return json({ error: 'Lifetime Pass or VIP code required for AI Career Counselor' }, 402);
+    const pass = await resolvePass(env, token, request);
+    if (!pass || !pass.active) return json({ error: pass?.error || 'Lifetime Pass or VIP code required for AI Career Counselor' }, 402);
     if (pass.tier !== 'vip' && pass.aiCreditsRemaining <= 0) {
       return json({ error: 'AI Counselor credits exhausted for this pass' }, 402);
     }
@@ -434,6 +617,19 @@ async function handleApi(request, env, url) {
     const profileSummary = String(body.profileSummary || '').trim().slice(0, 4000);
     const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
     if (!question) return json({ error: 'Missing question' }, 400);
+
+    // Decrement credit BEFORE calling Gemini so concurrent requests cannot race past credit cap
+    let remaining = pass.aiCreditsRemaining;
+    if (pass.tier !== 'vip' && env.STORE) {
+      const rawPass = await env.STORE.get(`pass:${pass.code}`);
+      const stored = rawPass ? JSON.parse(rawPass) : pass;
+      if ((stored.aiCreditsRemaining || 0) <= 0) {
+        return json({ error: 'AI Counselor credits exhausted for this pass' }, 402);
+      }
+      remaining = Math.max(0, (stored.aiCreditsRemaining || 1) - 1);
+      stored.aiCreditsRemaining = remaining;
+      await env.STORE.put(`pass:${pass.code}`, JSON.stringify(stored));
+    }
 
     const systemPrompt = [
       'You are an expert, empathetic career & aptitude counselor interpreting results from SpecMyMind (a performance-based cognitive aptitude battery).',
@@ -472,21 +668,16 @@ async function handleApi(request, env, url) {
     if (!gRes.ok) return json({ error: gj?.error?.message || 'AI provider error' }, 502);
     const reply = gj?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || 'No response generated.';
 
-    // Decrement credit on non-VIP passes
-    let remaining = pass.aiCreditsRemaining;
-    if (pass.tier !== 'vip' && env.STORE) {
-      remaining = Math.max(0, (pass.aiCreditsRemaining || 1) - 1);
-      const updated = { ...pass, aiCreditsRemaining: remaining };
-      delete updated.active;
-      await env.STORE.put(`pass:${pass.code}`, JSON.stringify(updated));
-    }
-
     return json({ ok: true, reply, aiCreditsRemaining: remaining });
   }
 
-  // 8. QR Family Sync Room (Pure KV, 7-day TTL, Zero Durable Objects!)
+  // 8. QR Family Sync Room (Pure KV, 7-day TTL, schema-validated scores + rate limited)
   if (pathname === '/api/family/create' && request.method === 'POST') {
     if (!env.STORE) return json({ error: 'KV store not configured' }, 503);
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`fam_c:${clientIp}`, 15, 3600 * 1000)) {
+      return json({ error: 'Too many family rooms created. Please try again later.' }, 429);
+    }
     const body = await request.json().catch(() => ({}));
     const code = randomCode(6);
     const room = {
@@ -513,8 +704,12 @@ async function handleApi(request, env, url) {
     }
 
     if (request.method === 'POST' && isSync) {
+      if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+      if (!checkMemoryRateLimit(`fam_s:${clientIp}`, 60, 3600 * 1000)) {
+        return json({ error: 'Too many sync updates. Please wait a moment.' }, 429);
+      }
       const body = await request.json().catch(() => ({}));
-      const memberId = String(body.id || randomCode(6)).slice(0, 32);
+      const memberId = String(body.id || randomCode(6)).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || randomCode(6);
       const existingCount = Object.keys(room.members || {}).length;
       if (!room.members[memberId] && existingCount >= 15) {
         return json({ error: 'Family room member limit (15) reached' }, 400);
@@ -524,7 +719,7 @@ async function handleApi(request, env, url) {
         name: String(body.name || 'Member').slice(0, 40),
         note: String(body.note || '').slice(0, 60),
         colorVar: String(body.colorVar || '--chart-1').slice(0, 16),
-        scores: body.scores && typeof body.scores === 'object' ? body.scores : {},
+        scores: sanitizeFamilyScores(body.scores),
         syncedAt: Date.now()
       };
       await env.STORE.put(`family:${code}`, JSON.stringify(room), { expirationTtl: 86400 * 7 });
@@ -532,14 +727,17 @@ async function handleApi(request, env, url) {
     }
   }
 
-  // 9. Anonymized Empirical Norm Collector (Zero PII — builds real population percentiles over time!)
+  // 9. Anonymized Empirical Norm Collector (Zero PII — rate limited & same-origin)
   if (pathname === '/api/norms/submit' && request.method === 'POST') {
     if (!env.STORE) return json({ ok: true, stored: false });
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`norm:${clientIp}`, 30, 3600 * 1000)) {
+      return json({ ok: true, throttled: true });
+    }
     const body = await request.json().catch(() => ({}));
     const modId = String(body.moduleId || '').toLowerCase();
     const score = Number(body.score);
-    const validMods = ['sv', 'ir', 'ar', 'id', 'gr', 'ns', 'sil', 'md', 'fo', 'wa', 'vocab', 'aud'];
-    if (!validMods.includes(modId) || !Number.isFinite(score) || score < 0 || score > 100) {
+    if (!VALID_MODULE_IDS.has(modId) || !Number.isFinite(score) || score < 0 || score > 100) {
       return json({ error: 'Invalid norm submission' }, 400);
     }
     const bucket = Math.min(19, Math.max(0, Math.floor(score / 5))); // 20 buckets (0-4 .. 95-100)
@@ -554,9 +752,8 @@ async function handleApi(request, env, url) {
 
   if (pathname === '/api/norms/stats' && request.method === 'GET') {
     if (!env.STORE) return json({ ok: true, modules: {} });
-    const mods = ['sv', 'ir', 'ar', 'id', 'gr', 'ns', 'sil', 'md', 'fo', 'wa', 'vocab', 'aud'];
     const out = {};
-    for (const m of mods) {
+    for (const m of VALID_MODULE_IDS) {
       const raw = await env.STORE.get(`norms:${m}`);
       if (raw) out[m] = JSON.parse(raw);
     }
@@ -565,7 +762,12 @@ async function handleApi(request, env, url) {
 
   // 10. Optional Delayed-Funnel Email Capture + VIP Export
   if (pathname === '/api/waitlist' && request.method === 'POST') {
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`wl:${clientIp}`, 5, 3600 * 1000)) {
+      return json({ error: 'Too many requests. Please try again later.' }, 429);
+    }
     const body = await request.json().catch(() => ({}));
+    if (String(body.website || '').trim()) return json({ ok: true });
     const email = String(body.email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email' }, 400);
     if (env.STORE) {
@@ -573,14 +775,14 @@ async function handleApi(request, env, url) {
       const list = raw ? JSON.parse(raw) : [];
       if (!list.some(x => x.email === email)) {
         list.push({ email, archetype: String(body.archetype || '').slice(0, 60), ts: Date.now() });
-        await env.STORE.put('waitlist:emails', JSON.stringify(list));
+        await env.STORE.put('waitlist:emails', JSON.stringify(list.slice(-2000)));
       }
     }
     return json({ ok: true });
   }
 
   if (pathname === '/api/waitlist/export' && request.method === 'GET') {
-    const vip = url.searchParams.get('vip') || '';
+    const vip = extractVipCode(request, url);
     if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
       return json({ error: 'Unauthorized' }, 401);
     }
@@ -590,6 +792,10 @@ async function handleApi(request, env, url) {
 
   // 11. Contact & Support Form Submission + VIP Export
   if (pathname === '/api/contact' && request.method === 'POST') {
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`ct:${clientIp}`, 5, 3600 * 1000)) {
+      return json({ error: 'Too many contact submissions. Please wait an hour or email hello@specmymind.com directly.' }, 429);
+    }
     const body = await request.json().catch(() => ({}));
     // Silent honeypot for automated bots
     if (String(body.website || '').trim()) {
@@ -613,7 +819,7 @@ async function handleApi(request, env, url) {
   }
 
   if (pathname === '/api/contact/export' && request.method === 'GET') {
-    const vip = url.searchParams.get('vip') || '';
+    const vip = extractVipCode(request, url);
     if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
       return json({ error: 'Unauthorized' }, 401);
     }
@@ -621,8 +827,12 @@ async function handleApi(request, env, url) {
     return json({ ok: true, messages: raw ? JSON.parse(raw) : [] });
   }
 
-  // 12. First-Party Zero-Cookie SEO-to-Stripe Funnel Attribution
+  // 12. First-Party Zero-Cookie SEO-to-Stripe Funnel Attribution (same-origin + allowlisted slugs + rate-limited)
   if (pathname === '/api/funnel/event' && request.method === 'POST') {
+    if (!isAllowedOrigin(request, env, url)) return json({ error: 'Invalid origin' }, 403);
+    if (!checkMemoryRateLimit(`fn:${clientIp}`, 30, 3600 * 1000)) {
+      return json({ ok: true, throttled: true });
+    }
     const body = await request.json().catch(() => ({}));
     const ev = String(body.event || '').trim();
     if (!['landing', 'puzzle1_done', 'puzzle2_done', 'checkout_click'].includes(ev)) {
@@ -633,7 +843,7 @@ async function handleApi(request, env, url) {
   }
 
   if (pathname === '/api/analytics/funnel' && request.method === 'GET') {
-    const vip = url.searchParams.get('vip') || '';
+    const vip = extractVipCode(request, url);
     if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
       return json({ error: 'Unauthorized' }, 401);
     }
@@ -658,7 +868,7 @@ async function handleApi(request, env, url) {
 
   // 13. IndexNow Instant Indexing Ping (Bing / ChatGPT Search / Yandex)
   if (pathname === '/api/seo/ping-indexnow' && request.method === 'POST') {
-    const vip = url.searchParams.get('vip') || '';
+    const vip = extractVipCode(request, url);
     if (!env.VIP_HOST_CODE || !timingSafeEqual(vip, env.VIP_HOST_CODE)) {
       return json({ error: 'Unauthorized' }, 401);
     }

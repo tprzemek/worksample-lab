@@ -5,6 +5,7 @@
   'use strict';
 
   const PASS_TOKEN_KEY = 'worksample_lab_pass_token';
+  const DEVICE_ID_KEY = 'smm_device_id_v1';
   const ROOM_CODE_KEY = 'worksample_lab_family_room';
   const PROFILE_KEY = 'worksample_lab_profiles_v1';
   const SUBMITTED_NORMS_KEY = 'worksample_lab_norms_sent_v1';
@@ -21,11 +22,28 @@
   };
 
   let passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+  let bundleHydratedForToken = '';
   const freePreviewMode = new URLSearchParams(window.location.search).get('free_preview') === '1';
   let activeRoomCode = localStorage.getItem(ROOM_CODE_KEY) || '';
   let counselorHistory = [];
   let modalOpen = null; // null | 'pass' | 'family' | 'counselor'
   let passModalNotice = '';
+
+  function getDeviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (!id || id.length < 12) {
+        const bytes = new Uint8Array(16);
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+        else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+        id = 'dev_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+      return id;
+    } catch (_) {
+      return 'dev_ephemeral';
+    }
+  }
 
   function getStoredProfiles() {
     try {
@@ -63,21 +81,51 @@
     return !(apiInfo.freeModules || ['sv', 'id']).includes(modId);
   }
 
+  async function hydrateUnlockedBundle(token) {
+    if (!token || bundleHydratedForToken === token) return true;
+    try {
+      const bRes = await fetch('/api/bundle/unlocked', {
+        headers: { 'X-Pass-Token': token, 'X-Device-Id': getDeviceId() }
+      });
+      if (bRes.ok) {
+        const bundle = await bRes.json();
+        if (typeof window.__SMM_HYDRATE_BUNDLE__ === 'function' && window.__SMM_HYDRATE_BUNDLE__(bundle)) {
+          bundleHydratedForToken = token;
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
   async function refreshPassStatus() {
     if (freePreviewMode) {
       passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+      bundleHydratedForToken = '';
+      if (typeof window.__SMM_CLEAR_BUNDLE__ === 'function') window.__SMM_CLEAR_BUNDLE__();
       return;
     }
     const token = localStorage.getItem(PASS_TOKEN_KEY);
     if (!token || apiInfo.mode !== 'worker') {
       passState = { active: false, tier: null, code: null, aiCreditsRemaining: 0, maxProfiles: 6 };
+      bundleHydratedForToken = '';
+      if (typeof window.__SMM_CLEAR_BUNDLE__ === 'function') window.__SMM_CLEAR_BUNDLE__();
       return;
     }
     try {
-      const res = await fetch('/api/pass/status', { headers: { 'X-Pass-Token': token } });
+      const res = await fetch('/api/pass/status', {
+        headers: { 'X-Pass-Token': token, 'X-Device-Id': getDeviceId() }
+      });
       if (res.ok) {
         const j = await res.json();
-        passState = j.active ? j : { active: false };
+        if (j.active) {
+          passState = j;
+          await hydrateUnlockedBundle(token);
+        } else {
+          passState = { active: false, revoked: !!j.revoked, deviceLimitReached: !!j.deviceLimitReached };
+          bundleHydratedForToken = '';
+          if (typeof window.__SMM_CLEAR_BUNDLE__ === 'function') window.__SMM_CLEAR_BUNDLE__();
+        }
       }
     } catch (_) {}
   }
@@ -573,8 +621,10 @@
         msg.textContent = 'Checking code...';
         // Try as Pass Code first, then VIP Host Code
         try {
-          const sRes = await fetch(`/api/pass/status?token=${encodeURIComponent(code)}`);
-          const sj = await sRes.json();
+          const sRes = await fetch('/api/pass/status', {
+            headers: { 'X-Pass-Token': code, 'X-Device-Id': getDeviceId() }
+          });
+          const sj = await sRes.json().catch(() => ({}));
           if (sj.active) {
             localStorage.setItem(PASS_TOKEN_KEY, code.toUpperCase());
             await refreshPassStatus();
@@ -584,12 +634,24 @@
             window.location.reload();
             return;
           }
+          if (sj.revoked) {
+            msg.textContent = 'This pass code was refunded or deactivated.';
+            return;
+          }
+          if (sj.deviceLimitReached) {
+            msg.textContent = sj.error || 'This pass has reached its maximum device activations. Contact hello@specmymind.com for help.';
+            return;
+          }
           const vRes = await fetch('/api/vip-login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ code })
           });
-          const vj = await vRes.json();
+          const vj = await vRes.json().catch(() => ({}));
+          if (vRes.status === 429) {
+            msg.textContent = vj.error || 'Too many attempts. Please wait 15 minutes and try again.';
+            return;
+          }
           if (vRes.ok && vj.token) {
             localStorage.setItem(PASS_TOKEN_KEY, vj.token);
             await refreshPassStatus();

@@ -1073,183 +1073,61 @@
     }
 
     // =========================================================================
-    // 5. STATIC TEST BANK DATA
+    // 5. FREE STARTER PROMPTS & SERVER-GATED PAID TEST BANKS
+    // Paid banks & full 68-role catalog are served exclusively by GET /api/bundle/unlocked
+    // after server-side Lifetime Pass / VIP verification.
     // =========================================================================
-    const INDUCTIVE_ITEMS = [
-      {
-        cards: ['Sundial', 'Hourglass', 'Stopwatch', 'Compass', 'Scale', 'Ruler'],
-        answer: ['Sundial', 'Hourglass', 'Stopwatch'],
-        principle: 'Devices that measure time'
-      },
-      {
-        cards: ['Whale', 'Bat', 'Dolphin', 'Eagle', 'Shark', 'Beetle'],
-        answer: ['Whale', 'Bat', 'Dolphin'],
-        principle: 'Mammals'
-      },
-      {
-        cards: ['Bridge', 'Tunnel', 'Ferry', 'Lighthouse', 'Dam', 'Aqueduct'],
-        answer: ['Bridge', 'Tunnel', 'Ferry'],
-        principle: 'Carry travelers across water'
-      },
-      {
-        cards: ['Stethoscope', 'Microscope', 'Telescope', 'Compass', 'Metronome', 'Thermostat'],
-        answer: ['Stethoscope', 'Microscope', 'Telescope'],
-        principle: 'Amplify human senses to observe'
-      },
-      {
-        cards: ['Volcano', 'Geyser', 'Hot Spring', 'Glacier', 'Canyon', 'Atoll'],
-        answer: ['Volcano', 'Geyser', 'Hot Spring'],
-        principle: 'Driven by geothermal heat'
-      },
-      {
-        cards: ['Violin', 'Harp', 'Cello', 'Trumpet', 'Flute', 'Timpani'],
-        answer: ['Violin', 'Harp', 'Cello'],
-        principle: 'Stringed musical instruments'
-      },
-      {
-        cards: ['Barcode', 'Morse Code', 'Braille', 'Prism', 'Pendulum', 'Compass'],
-        answer: ['Barcode', 'Morse Code', 'Braille'],
-        principle: 'Systems that encode text/data'
-      },
-      {
-        cards: ['Origami', 'Papier-Mâché', 'Confetti', 'Pottery', 'Tapestry', 'Mosaic'],
-        answer: ['Origami', 'Papier-Mâché', 'Confetti'],
-        principle: 'Crafts made from paper'
-      },
-      {
-        cards: ['Camel', 'Cactus', 'Scorpion', 'Penguin', 'Kelp', 'Sloth'],
-        answer: ['Camel', 'Cactus', 'Scorpion'],
-        principle: 'Adapted to desert ecosystems'
-      },
-      {
-        cards: ['Thermos', 'Igloo', 'Wetsuit', 'Umbrella', 'Sunglasses', 'Earplugs'],
-        answer: ['Thermos', 'Igloo', 'Wetsuit'],
-        principle: 'Insulate to retain body/internal heat'
-      }
-    ];
-
-    const ANALYTICAL_ITEMS = [
-      {
-        type: 'Sequence',
-        prompt: 'Arrange the scientific research lifecycle from earliest stage (1) to final stage (5).',
-        clues: ['Order by logical causal dependency from start to finish.'],
-        correctOrder: ['Hypothesis Formation', 'Controlled Experiment', 'Data Collection', 'Statistical Analysis', 'Peer-Reviewed Publication']
-      },
-      {
-        type: 'Hierarchy',
-        prompt: 'Order these biological levels of organization from smallest scale (1) to largest scale (6).',
-        clues: ['Each level is physically composed of the level directly before it.'],
-        correctOrder: ['Atom', 'Molecule', 'Organelle', 'Cell', 'Tissue', 'Organ']
-      },
-      {
-        type: 'Systems Pipeline',
-        prompt: 'Arrange this real-time telemetry pipeline from raw physical event (1) to operator action (5).',
-        clues: ['Follow the exact data flow from measurement to alert.'],
-        correctOrder: ['Sensor Capture', 'Data Ingestion', 'Cleaning & Normalization', 'Model Inference', 'Dashboard Alert']
-      },
-      {
-        type: 'Deductive Ordering',
-        prompt: 'Order the four conference speakers from 1st (earliest) to 4th (latest).',
-        clues: [
-          'Speaker C presents immediately before Speaker A.',
-          'Speaker D does not speak first or last.',
-          'Speaker B speaks after Speaker A.'
-        ],
-        correctOrder: ['Speaker C', 'Speaker A', 'Speaker D', 'Speaker B']
-      },
-      {
-        type: 'Deductive Ranking',
-        prompt: 'Rank the five engineering initiatives from Priority 1 (highest) to Priority 5 (lowest).',
-        clues: [
-          'Beta is higher priority than Gamma, and lower priority than Delta.',
-          'Echo is ranked immediately below Gamma.',
-          'Alpha is neither 1st nor 5th, and sits directly between Delta and Beta.'
-        ],
-        correctOrder: ['Delta', 'Alpha', 'Beta', 'Gamma', 'Echo']
-      },
-      {
-        type: 'Deductive Floor Map',
-        prompt: 'Assign the five departments from Floor 1 (bottom) to Floor 5 (top).',
-        clues: [
-          'R&D is two floors above Design (exactly one floor separates them).',
-          'Finance is immediately above Legal.',
-          'Ops is immediately below R&D.',
-          'Legal is on a higher floor than R&D.'
-        ],
-        correctOrder: ['Design', 'Ops', 'R&D', 'Legal', 'Finance']
-      }
-    ];
-
     const IDEA_FLOW_PROMPTS = [
       'Imagine every rooftop in your city suddenly became open public space. Write every idea that comes to mind — uses, businesses, problems, designs, rules, and cultural shifts.',
       'What would change in daily life, architecture, careers, and entertainment if humans only needed 20 minutes of sleep per night?',
       'Brainstorm as many unusual products, emergencies, art projects, or everyday uses as you can for a roll of flexible, transparent solar film.'
     ];
 
-    const NUMBER_SERIES_ITEMS = [
-      { seq: [4, 9, 14, 19, 24], ans: 29, hint: '+5' },
-      { seq: [3, 6, 12, 24, 48], ans: 96, hint: '×2' },
-      { seq: [2, 5, 10, 17, 26], ans: 37, hint: '+3, +5, +7, +9, +11' },
-      { seq: [80, 74, 67, 59, 50], ans: 40, hint: '-6, -7, -8, -9, -10' },
-      { seq: [2, 6, 12, 20, 30], ans: 42, hint: '+4, +6, +8, +10, +12' },
-      { seq: [5, 11, 23, 47, 95], ans: 191, hint: '×2 + 1' },
-      { seq: [10, 13, 11, 14, 12, 15], ans: 13, hint: '+3, -2 alternating' },
-      { seq: [3, 4, 7, 11, 18, 29], ans: 47, hint: 'sum of prior two' },
-      { seq: [2, 10, 4, 13, 8, 16, 16], ans: 19, hint: 'interleaved ×2 and +3' },
-      { seq: [1, 2, 6, 24, 120], ans: 720, hint: 'factorial ×2, ×3, ×4, ×5, ×6' }
-    ];
+    const FREE_MODULE_IDS = new Set(['sv', 'id']);
+    let UNLOCKED_BUNDLE_LOADED = false;
+    const PREVIEW_CAREERS_SNAPSHOT = CAREERS.slice();
+    let INDUCTIVE_ITEMS = [];
+    let ANALYTICAL_ITEMS = [];
+    let NUMBER_SERIES_ITEMS = [];
+    let WORD_ENCODING_PAIRS = [];
+    let DESIGN_PATTERNS = [];
+    let WORD_ASSOC_ITEMS = [];
+    let VOCAB_ITEMS = [];
 
-    const WORD_ENCODING_PAIRS = [
-      { en: 'Anchor', codeWord: 'KALDOR' },
-      { en: 'Meadow', codeWord: 'VEMIN' },
-      { en: 'Lantern', codeWord: 'TROSAL' },
-      { en: 'Canyon', codeWord: 'BRELAK' },
-      { en: 'Feather', codeWord: 'NUVIO' },
-      { en: 'Compass', codeWord: 'ZORENT' },
-      { en: 'Harbor', codeWord: 'PELMAR' },
-      { en: 'Glacier', codeWord: 'SOVIK' },
-      { en: 'Orchard', codeWord: 'DALVEN' },
-      { en: 'Summit', codeWord: 'RONTEX' }
-    ];
+    window.__SMM_HYDRATE_BUNDLE__ = function(bundle) {
+      if (!bundle || typeof bundle !== 'object' || !bundle.items) return false;
+      const it = bundle.items;
+      if (Array.isArray(bundle.careers) && bundle.careers.length > CAREERS.length) {
+        CAREERS = bundle.careers;
+      }
+      if (Array.isArray(it.INDUCTIVE_ITEMS)) INDUCTIVE_ITEMS = it.INDUCTIVE_ITEMS;
+      if (Array.isArray(it.ANALYTICAL_ITEMS)) ANALYTICAL_ITEMS = it.ANALYTICAL_ITEMS;
+      if (Array.isArray(it.NUMBER_SERIES_ITEMS)) NUMBER_SERIES_ITEMS = it.NUMBER_SERIES_ITEMS;
+      if (Array.isArray(it.WORD_ENCODING_PAIRS)) WORD_ENCODING_PAIRS = it.WORD_ENCODING_PAIRS;
+      if (Array.isArray(it.DESIGN_PATTERNS)) DESIGN_PATTERNS = it.DESIGN_PATTERNS;
+      if (Array.isArray(it.WORD_ASSOC_ITEMS)) WORD_ASSOC_ITEMS = it.WORD_ASSOC_ITEMS;
+      if (Array.isArray(it.VOCAB_ITEMS)) VOCAB_ITEMS = it.VOCAB_ITEMS;
+      UNLOCKED_BUNDLE_LOADED = INDUCTIVE_ITEMS.length > 0 && ANALYTICAL_ITEMS.length > 0 && NUMBER_SERIES_ITEMS.length > 0;
+      if (state.view === 'profile' || state.view === 'home') render();
+      return UNLOCKED_BUNDLE_LOADED;
+    };
 
-    // Visual Design Recall: edges on 4x4 grid (node indices 0..15)
-    const DESIGN_PATTERNS = [
-      { edges: [[0,1],[1,5],[5,6],[6,10],[10,9]] },
-      { edges: [[1,2],[2,6],[6,9],[9,5],[5,1],[6,11]] },
-      { edges: [[0,4],[4,9],[9,10],[10,6],[6,2],[9,13]] },
-      { edges: [[0,5],[5,2],[2,7],[7,10],[10,13],[13,8],[5,9]] }
-    ];
-
-    // Word Association (obj: +1 common/generalist, 0 moderate, -1 subjective/lateral)
-    const WORD_ASSOC_ITEMS = [
-      { cue: 'TABLE', opts: [{w:'Chair',v:1},{w:'Dinner',v:1},{w:'Wood',v:0},{w:'Cloth',v:0},{w:'Periodic',v:-1},{w:'Horizon',v:-1}] },
-      { cue: 'OCEAN', opts: [{w:'Water',v:1},{w:'Waves',v:1},{w:'Blue',v:0},{w:'Ship',v:0},{w:'Abyss',v:-1},{w:'Pressure',v:-1}] },
-      { cue: 'DOCTOR', opts: [{w:'Hospital',v:1},{w:'Nurse',v:1},{w:'Medicine',v:0},{w:'Health',v:0},{w:'Oath',v:-1},{w:'Microscope',v:-1}] },
-      { cue: 'LIGHT', opts: [{w:'Dark',v:1},{w:'Sun',v:1},{w:'Lamp',v:0},{w:'Bright',v:0},{w:'Prism',v:-1},{w:'Velocity',v:-1}] },
-      { cue: 'MUSIC', opts: [{w:'Song',v:1},{w:'Dance',v:1},{w:'Guitar',v:0},{w:'Rhythm',v:0},{w:'Counterpoint',v:-1},{w:'Resonance',v:-1}] },
-      { cue: 'MOUNTAIN', opts: [{w:'Climb',v:1},{w:'Snow',v:1},{w:'Peak',v:0},{w:'Trail',v:0},{w:'Tectonic',v:-1},{w:'Solitude',v:-1}] },
-      { cue: 'BRIDGE', opts: [{w:'River',v:1},{w:'Cross',v:1},{w:'Steel',v:0},{w:'Road',v:0},{w:'Tension',v:-1},{w:'Metaphor',v:-1}] },
-      { cue: 'CLOCK', opts: [{w:'Time',v:1},{w:'Alarm',v:1},{w:'Watch',v:0},{w:'Hands',v:0},{w:'Entropy',v:-1},{w:'Pendulum',v:-1}] },
-      { cue: 'BOOK', opts: [{w:'Read',v:1},{w:'Library',v:1},{w:'Pages',v:0},{w:'Story',v:0},{w:'Binding',v:-1},{w:'Footnote',v:-1}] },
-      { cue: 'FIRE', opts: [{w:'Hot',v:1},{w:'Smoke',v:1},{w:'Camp',v:0},{w:'Flame',v:0},{w:'Oxidation',v:-1},{w:'Forge',v:-1}] },
-      { cue: 'CITY', opts: [{w:'Traffic',v:1},{w:'Buildings',v:1},{w:'Street',v:0},{w:'Lights',v:0},{w:'Grid',v:-1},{w:'Labyrinth',v:-1}] },
-      { cue: 'KEY', opts: [{w:'Lock',v:1},{w:'Door',v:1},{w:'House',v:0},{w:'Metal',v:0},{w:'Cipher',v:-1},{w:'Minor',v:-1}] }
-    ];
-
-    const VOCAB_ITEMS = [
-      { word: 'CANDID', ans: 'Frank and honest', choices: ['Frank and honest', 'Cautiously polite', 'Brightly colored', 'Carefully planned'] },
-      { word: 'PRAGMATIC', ans: 'Practical and realistic', choices: ['Practical and realistic', 'Overly dramatic', 'Rigidly traditional', 'Deeply mysterious'] },
-      { word: 'AMBIGUOUS', ans: 'Open to multiple meanings', choices: ['Open to multiple meanings', 'Eager to succeed', 'Completely balanced', 'Unusually generous'] },
-      { word: 'MITIGATE', ans: 'Make less severe', choices: ['Make less severe', 'Move permanently', 'Argue fiercely', 'Examine closely'] },
-      { word: 'EPHEMERAL', ans: 'Lasting a very short time', choices: ['Lasting a very short time', 'Glowing faintly', 'Essential to survival', 'Floating in air'] },
-      { word: 'CORROBORATE', ans: 'Confirm with evidence', choices: ['Confirm with evidence', 'Work together on a task', 'Wear away gradually', 'Exaggerate a claim'] },
-      { word: 'LACONIC', ans: 'Using very few words', choices: ['Using very few words', 'Lacking energy', 'Fond of luxury', 'Filled with sorrow'] },
-      { word: 'EQUIVOCATE', ans: 'Use vague language to avoid committing', choices: ['Use vague language to avoid committing', 'Treat two sides equally', 'Calculate precisely', 'Speak with great clarity'] },
-      { word: 'OBDURATE', ans: 'Stubbornly resistant to persuasion', choices: ['Stubbornly resistant to persuasion', 'Difficult to see clearly', 'Overly obedient', 'Long out of date'] },
-      { word: 'PERSPICACIOUS', ans: 'Having keen insight and judgment', choices: ['Having keen insight and judgment', 'Prone to sweating easily', 'Relentlessly talkative', 'Overly suspicious'] },
-      { word: 'DISSEMBLE', ans: 'Conceal true motives or feelings', choices: ['Conceal true motives or feelings', 'Take a machine apart', 'Gather a large crowd', 'Distribute widely'] },
-      { word: 'INELUCTABLE', ans: 'Impossible to avoid or escape', choices: ['Impossible to avoid or escape', 'Unable to be read', 'Resistant to electricity', 'Unworthy of election'] }
-    ];
+    window.__SMM_CLEAR_BUNDLE__ = function() {
+      UNLOCKED_BUNDLE_LOADED = false;
+      CAREERS = PREVIEW_CAREERS_SNAPSHOT.slice();
+      INDUCTIVE_ITEMS = [];
+      ANALYTICAL_ITEMS = [];
+      NUMBER_SERIES_ITEMS = [];
+      WORD_ENCODING_PAIRS = [];
+      DESIGN_PATTERNS = [];
+      WORD_ASSOC_ITEMS = [];
+      VOCAB_ITEMS = [];
+      if (state.view === 'test' && state.activeModuleId && !FREE_MODULE_IDS.has(state.activeModuleId)) {
+        state.view = 'home';
+        state.activeModuleId = null;
+      }
+      render();
+    };
 
     // =========================================================================
     // 6. MAIN ROUTER, EXAMINEE SWITCHER & TOP CHROME
@@ -1258,6 +1136,12 @@
 
     function navigate(view, moduleId = null, guided = false) {
       if (view === 'test' && moduleId && window.WLCloud && typeof window.WLCloud.canStartModule === 'function' && !window.WLCloud.canStartModule(moduleId)) {
+        return;
+      }
+      if (view === 'test' && moduleId && !FREE_MODULE_IDS.has(moduleId) && !UNLOCKED_BUNDLE_LOADED) {
+        if (window.WLCloud && typeof window.WLCloud.openPassModal === 'function') {
+          window.WLCloud.openPassModal('Verify your Lifetime Pass to load all 11 puzzles & all 68 Career & Salary Matches.');
+        }
         return;
       }
       clearSessionHooks();
@@ -1844,7 +1728,7 @@
                   <div class="space-y-0.5">
                     <div class="font-mono text-[11px] font-semibold" style="color: var(--success)">02</div>
                     <div class="text-xs font-semibold text-[var(--foreground)]">Archetype &amp; pay</div>
-                    <div class="text-[11px] text-[var(--muted-foreground)]">${CAREERS.length} career role matches</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)]">${typeof TOTAL_CAREERS_COUNT === 'number' ? TOTAL_CAREERS_COUNT : CAREERS.length} career role matches</div>
                   </div>
                   <div class="space-y-0.5">
                     <div class="font-mono text-[11px] font-semibold" style="color: var(--warning)">03</div>
@@ -5042,10 +4926,10 @@
           <div class="absolute inset-0 flex items-center justify-center p-4 sm:p-6" style="background: linear-gradient(180deg, color-mix(in srgb, var(--background) 35%, transparent) 0%, color-mix(in srgb, var(--background) 92%, transparent) 60%);">
             <div class="card-surface rounded-3xl p-6 sm:p-7 max-w-lg w-full text-center space-y-3.5 shadow-xl border-2 border-[var(--primary)]">
               <div class="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-[var(--primary)] text-white">
-                &#128274; ${Math.max(0, rankedCareers.length - 1)} More Career &amp; Salary Matches Locked
+                &#128274; ${Math.max(0, (typeof TOTAL_CAREERS_COUNT === 'number' ? TOTAL_CAREERS_COUNT : rankedCareers.length) - 1)} More Career &amp; Salary Matches Locked
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-semibold text-[var(--foreground)] leading-snug">
-                Unlock All ${rankedCareers.length} Career Matches &amp; Remaining ${Math.max(1, CORE_IDS.length - doneCore)} Puzzles
+                Unlock All ${typeof TOTAL_CAREERS_COUNT === 'number' ? TOTAL_CAREERS_COUNT : rankedCareers.length} Career Matches &amp; Remaining ${Math.max(1, CORE_IDS.length - doneCore)} Puzzles
               </h3>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
                 Get full fit scores across all 68 careers, U.S. pay &amp; growth filters, Entry-Path filters (Degree, Portfolio, Trade), and your printable PDF dossier — one-time payment, zero subscriptions.
@@ -6096,6 +5980,11 @@
       if (state.view === 'profile') return renderProfile();
       if (state.view === 'compare') return renderCompare();
       if (state.view === 'test' && RUNNERS[state.activeModuleId]) {
+        if (!FREE_MODULE_IDS.has(state.activeModuleId) && !UNLOCKED_BUNDLE_LOADED) {
+          state.view = 'home';
+          state.activeModuleId = null;
+          return renderHome();
+        }
         return RUNNERS[state.activeModuleId]();
       }
       renderHome();

@@ -477,6 +477,109 @@ assert.equal(exportedContacts.messages.length, 1);
 assert.equal(exportedContacts.messages[0].email, 'alex@example.com');
 console.log('   ✓ Contact form API (/api/contact + VIP export) & /pricing, /about, /contact pages OK');
 
+// P0 + P1 Security & Anti-Abuse Verification Suite
+console.log('3. Testing P0 + P1 Security & Anti-Abuse controls...');
+assert.ok(!indexHtml.includes('PERSPICACIOUS') && !indexHtml.includes('KALDOR') && !indexHtml.includes('Actuary / Quantitative Risk Analyst'),
+  'P1: Static index.html must NOT embed paid puzzle banks or locked careers');
+
+// /api/bundle/unlocked gated behind valid pass / VIP
+const unauthBundle = await req('/api/bundle/unlocked');
+assert.equal(unauthBundle.status, 402, 'GET /api/bundle/unlocked must reject unauthenticated callers with 402');
+const vipBundleRes = await req('/api/bundle/unlocked', { headers: { 'X-Pass-Token': vipJson.token } });
+assert.equal(vipBundleRes.status, 200);
+const vipBundle = await vipBundleRes.json();
+assert.equal(vipBundle.careers.length, 68, 'Unlocked bundle must return all 68 careers');
+assert.equal(vipBundle.items.INDUCTIVE_ITEMS.length, 10);
+assert.equal(vipBundle.items.VOCAB_ITEMS.length, 12);
+
+// Soft device activation cap on Solo pass (maxDevices = 4 -> 5th device blocked)
+const soloPayload = JSON.stringify({
+  type: 'checkout.session.completed',
+  data: {
+    object: {
+      id: 'cs_test_solo_cap',
+      payment_status: 'paid',
+      payment_intent: 'pi_test_solo_cap',
+      amount_total: 2900,
+      metadata: { tier: 'solo' },
+      customer_details: { email: 'solo@example.com' }
+    }
+  }
+});
+const soloSigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}.${soloPayload}`));
+const soloSigHex = [...new Uint8Array(soloSigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+assert.equal((await req('/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': `t=${ts},v1=${soloSigHex}` }, body: soloPayload })).status, 200);
+const soloClaim = await (await req('/api/pass/claim?session_id=cs_test_solo_cap')).json();
+const soloCode = soloClaim.pass.code;
+for (let d = 1; d <= 4; d++) {
+  const st = await (await req('/api/pass/status', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': `dev_solo_${d}` } })).json();
+  assert.equal(st.active, true, `Solo pass device #${d} should activate`);
+}
+const dev5 = await (await req('/api/pass/status', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': 'dev_solo_5' } })).json();
+assert.equal(dev5.active, false);
+assert.equal(dev5.deviceLimitReached, true, '5th distinct device on Solo pass must hit device limit');
+const dev5Bundle = await req('/api/bundle/unlocked', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': 'dev_solo_5' } });
+assert.equal(dev5Bundle.status, 403, 'Device-capped caller must be rejected from /api/bundle/unlocked with 403');
+// Existing device #1 still works!
+const dev1Again = await (await req('/api/pass/status', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': 'dev_solo_1' } })).json();
+assert.equal(dev1Again.active, true, 'Previously activated device #1 must continue working');
+
+// Stripe charge.refunded webhook immediately revokes pass
+const refundPayload = JSON.stringify({
+  type: 'charge.refunded',
+  data: { object: { id: 'ch_test_1', payment_intent: 'pi_test_solo_cap' } }
+});
+const refSigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}.${refundPayload}`));
+const refSigHex = [...new Uint8Array(refSigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+assert.equal((await req('/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': `t=${ts},v1=${refSigHex}` }, body: refundPayload })).status, 200);
+const revokedSt = await (await req('/api/pass/status', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': 'dev_solo_1' } })).json();
+assert.equal(revokedSt.active, false);
+assert.equal(revokedSt.revoked, true, 'Refunded pass must be immediately revoked');
+assert.equal((await req('/api/bundle/unlocked', { headers: { 'X-Pass-Token': soloCode, 'X-Device-Id': 'dev_solo_1' } })).status, 403);
+
+// VIP brute-force lockout (5 bad tries from an IP -> 6th returns 429)
+for (let i = 0; i < 5; i++) {
+  const r = await req('/api/vip-login', {
+    method: 'POST',
+    headers: { 'CF-Connecting-IP': '198.51.100.77' },
+    body: JSON.stringify({ code: `guess_${i}` })
+  });
+  assert.equal(r.status, 403);
+}
+const lockedVip = await req('/api/vip-login', {
+  method: 'POST',
+  headers: { 'CF-Connecting-IP': '198.51.100.77' },
+  body: JSON.stringify({ code: 'FamilyTest2026!' })
+});
+assert.equal(lockedVip.status, 429, '6th VIP attempt after 5 failures must be locked out with HTTP 429');
+
+// Cross-origin CSRF rejected + arbitrary funnel slug collapsed to "other" + Family scores schema sanitized
+const csrfRes = await req('/api/checkout', {
+  method: 'POST',
+  headers: { Origin: 'https://evil-attacker.example' },
+  body: JSON.stringify({ tier: 'solo' })
+});
+assert.equal(csrfRes.status, 403, 'Cross-origin POST /api/checkout must be blocked with 403');
+
+await req('/api/funnel/event', {
+  method: 'POST',
+  headers: { 'CF-Connecting-IP': '198.51.100.88' },
+  body: JSON.stringify({ slug: 'injected-garbage-slug-9999', event: 'landing' })
+});
+const funnelAfter = await (await req('/api/analytics/funnel', { headers: { 'X-Vip-Code': 'FamilyTest2026!' } })).json();
+assert.ok(!funnelAfter.pages.some(p => p.slug === 'injected-garbage-slug-9999'), 'Unknown funnel slugs must not pollute funnel:stats');
+assert.ok(funnelAfter.pages.some(p => p.slug === 'other'), 'Unknown funnel slugs must collapse into "other"');
+
+await req(`/api/family/${room.code}/sync`, {
+  method: 'POST',
+  body: JSON.stringify({ id: 'm3', name: 'Kid', scores: { sv: { score: 999, extraJunk: 'x' }, __proto__: { hacked: true }, evilKey: { score: 50 } } })
+});
+const pulled2 = await (await req(`/api/family/${room.code}`)).json();
+const m3 = pulled2.members.find(m => m.id === 'm3');
+assert.equal(m3.scores.sv.score, 100, 'Family sync must clamp score to 0..100');
+assert.equal(m3.scores.evilKey, undefined, 'Family sync must strip unknown score keys');
+console.log('   ✓ P0 + P1 security controls verified (Server-gated bundle, 4-device Solo cap, Refund revocation, VIP 429 lockout, CSRF block, Slug allowlist, Family schema sanitizer)');
+
 // DataForSEO research script dry-run syntax & budget-cap sanity check
 execSync('node scripts/seo-research.mjs --dry-run', { cwd: __dirname, stdio: 'pipe' });
 console.log('   ✓ scripts/seo-research.mjs --dry-run OK');
