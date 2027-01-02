@@ -449,6 +449,20 @@ const pricingPage = await req('/pricing');
 assert.equal(pricingPage.status, 200);
 const pricingHtml = await pricingPage.text();
 assert.ok(pricingHtml.includes('data-pricing-buy="family"') && pricingHtml.includes('"@type":"Product"'));
+const pricingLdMatch = pricingHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+assert.ok(pricingLdMatch, '/pricing missing JSON-LD structured data');
+const pricingGraph = JSON.parse(pricingLdMatch[1])['@graph'] || [];
+const productNode = pricingGraph.find(n => n['@type'] === 'Product');
+assert.ok(productNode && Array.isArray(productNode.image) && productNode.image.length >= 1, '/pricing Product JSON-LD missing image');
+assert.ok(Array.isArray(productNode.offers) && productNode.offers.length === 4, '/pricing Product JSON-LD missing 4 offers');
+for (const offer of productNode.offers) {
+  assert.equal(offer.hasMerchantReturnPolicy?.['@type'], 'MerchantReturnPolicy', 'Offer missing hasMerchantReturnPolicy');
+  assert.equal(offer.hasMerchantReturnPolicy?.returnPolicyCategory, 'https://schema.org/MerchantReturnNotPermitted');
+  assert.equal(offer.shippingDetails?.['@type'], 'OfferShippingDetails', 'Offer missing shippingDetails');
+  assert.equal(offer.shippingDetails?.shippingRate?.value, '0');
+  assert.equal(offer.shippingDetails?.deliveryTime?.handlingTime?.unitCode, 'DAY');
+  assert.equal(offer.shippingDetails?.deliveryTime?.transitTime?.unitCode, 'DAY');
+}
 const aboutPage = await req('/about');
 assert.equal(aboutPage.status, 200);
 const aboutHtml = await aboutPage.text();

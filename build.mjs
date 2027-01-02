@@ -65,6 +65,7 @@ const ldJson = JSON.stringify({
   name: 'SpecMyMind',
   alternateName: 'Spec My Mind',
   url: `${BASE_URL}/`,
+  image: `${BASE_URL}/img/og-card.png`,
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any (Web Browser)',
   isAccessibleForFree: true,

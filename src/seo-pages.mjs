@@ -1721,19 +1721,59 @@ ${renderBrandMetaTags(baseUrl, 'Contact &amp; Support | SpecMyMind', 'Direct sup
 
 export function renderPricingPageHtml(baseUrl) {
   const canonical = `${baseUrl}/pricing`;
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'US',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    merchantReturnLink: `${baseUrl}/about#privacy`
+  };
+  const digitalDelivery = {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: '0',
+      currency: 'USD'
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: 'US'
+    },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: 0,
+        unitCode: 'DAY'
+      },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: 0,
+        unitCode: 'DAY'
+      }
+    }
+  };
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Product',
         name: 'SpecMyMind Cognitive Aptitude Battery',
+        url: canonical,
+        sku: 'SPECMYMIND-BATTERY',
+        image: [
+          `${baseUrl}/img/og-card.png`,
+          `${baseUrl}/img/spatial-inventor.jpg`,
+          `${baseUrl}/img/idea-strategist.jpg`
+        ],
         description: '11 timed cognitive worksample puzzles, 68-role whole-spectrum Career & U.S. Salary Explorer, multi-profile family comparison, and QR Family Sync. One-time payment, no subscriptions.',
         brand: { '@type': 'Brand', name: 'SpecMyMind' },
         offers: [
-          { '@type': 'Offer', name: 'Free Starter (2 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/` },
-          { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
-          { '@type': 'Offer', name: 'Family / Partner Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
-          { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical }
+          { '@type': 'Offer', name: 'Free Starter (2 Puzzles + 2x2 Archetype)', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${baseUrl}/`, hasMerchantReturnPolicy: returnPolicy, shippingDetails: digitalDelivery },
+          { '@type': 'Offer', name: 'Solo Lifetime Pass', price: '29', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical, hasMerchantReturnPolicy: returnPolicy, shippingDetails: digitalDelivery },
+          { '@type': 'Offer', name: 'Family / Partner Lifetime Pack (Up to 6)', price: '49', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical, hasMerchantReturnPolicy: returnPolicy, shippingDetails: digitalDelivery },
+          { '@type': 'Offer', name: 'Coach / Counselor Pack (15 Seats)', price: '149', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical, hasMerchantReturnPolicy: returnPolicy, shippingDetails: digitalDelivery }
         ]
       },
       {
